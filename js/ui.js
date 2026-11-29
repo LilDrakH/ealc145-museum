@@ -1,0 +1,257 @@
+// HTML overlay: artwork placards, branching diagram, HUD (room label, prompt, mini-map), touch controls.
+const UI = (() => {
+  let data = null;
+  let byId = {}, roomsById = {};
+  let isOpenFlag = false;
+  const listeners = { open: [], close: [] };
+  const $ = (s) => document.querySelector(s);
+  const touch = { up: false, down: false, left: false, right: false, action: false };
+  const isTouch = ('ontouchstart' in window) || window.matchMedia('(pointer: coarse)').matches;
+
+  function init(d) {
+    data = d;
+    byId = {}; roomsById = {};
+    d.artworks.forEach((a) => { byId[a.id] = a; });
+    d.rooms.forEach((r) => { roomsById[r.id] = r; });
+
+    $('#overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') close(); });
+    $('#overlay .close').addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpenFlag) { e.preventDefault(); close(); }
+    });
+    setupTouch();
+    if (d._problems && d._problems.length) {
+      warn('Heads up: some entries in data/exhibits.json need fixing (they may not show up):\n• ' + d._problems.join('\n• '));
+    }
+  }
+
+  // ------------------------------------------------------------ overlay
+  function show(html, accent) {
+    const ov = $('#overlay');
+    const body = $('#overlay .placard-body');
+    body.innerHTML = html;
+    $('#overlay .placard').style.setProperty('--accent', accent || '#a3202b');
+    ov.classList.remove('hidden');
+    $('#overlay .placard').scrollTop = 0;
+    $('#overlay .placard').focus({ preventScroll: true });
+    body.querySelectorAll('[data-open]').forEach((el) => {
+      const go = (e) => { e.preventDefault(); openArtwork(el.getAttribute('data-open')); };
+      el.addEventListener('click', go);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+    });
+    if (!isOpenFlag) { isOpenFlag = true; listeners.open.forEach((f) => f()); }
+  }
+
+  function close() {
+    if (!isOpenFlag) return;
+    $('#overlay').classList.add('hidden');
+    isOpenFlag = false;
+    listeners.close.forEach((f) => f());
+  }
+
+  function openArtwork(id) {
+    const a = byId[id];
+    if (!a) return;
+    const room = roomsById[a.room] || {};
+    const theme = getTheme(room.theme);
+    const F = Common.fmt, E = Common.esc;
+    const badge = a.role === 'original' ? 'Original Work' : 'Modern Reimagining';
+    const html = `
+      <div class="room-tag">${F(room.name || '')}</div>
+      <div class="placard-grid">
+        <figure class="art-frame">
+          <a href="${E(a.image)}" target="_blank" rel="noopener" title="Open full-size image">
+            <img src="${E(a.image)}" alt="${E(a.alt || Common.plain(a.title))}" onerror="this.closest('figure').classList.add('missing')">
+          </a>
+          <div class="missing-note">Image not found:<br><code>${E(a.image)}</code></div>
+          <figcaption><a href="${E(a.image)}" target="_blank" rel="noopener">Open full-size image ↗</a></figcaption>
+        </figure>
+        <div class="label">
+          <div class="badge ${a.role === 'original' ? 'original' : 'modern'}">${badge}</div>
+          <h2 class="art-title">${F(a.title)}</h2>
+          <p class="creator">${F(a.creator)}</p>
+          <p class="meta">${[a.date, a.medium].filter(Boolean).map(F).join(' &middot; ')}</p>
+          <p class="caption">${F(a.caption)}</p>
+          <section class="note">
+            <h3>Curator's Note</h3>
+            <p>${F(a.curatorNote)}</p>
+          </section>
+          <section class="citation">
+            <h4>Citation</h4>
+            <p>${F(a.citation)}</p>
+          </section>
+        </div>
+      </div>
+      ${a.role === 'original' ? diagram(a) : backlink(a)}`;
+    show(html, theme.accent);
+  }
+
+  function backlink(a) {
+    const originals = data.artworks.filter((o) => o.room === a.room && o.role === 'original');
+    if (!originals.length) return '';
+    return `<div class="branch-from">Branches from: ${originals.map((o) =>
+      `<a href="#" data-open="${Common.esc(o.id)}">${Common.fmt(o.title)}</a>`).join(' · ')}
+      <span class="hint">(see the family tree at the centerpiece)</span></div>`;
+  }
+
+  // Branching diagram: originals in the middle, lines out to each modern version.
+  function diagram(current) {
+    const arts = data.artworks.filter((x) => x.room === current.room);
+    const O = arts.filter((x) => x.role === 'original');
+    const M = arts.filter((x) => x.role !== 'original');
+    const NW = 150, NH = 104, VW = 720;
+    const rowsM = Math.max(1, Math.ceil(M.length / 2));
+    const VH = Math.max(O.length * (NH + 16), rowsM * (NH + 24)) + 30;
+    const E = Common.esc;
+    const node = (a, cx, cy) => {
+      const t = Common.plain(a.title);
+      const short = t.length > 22 ? t.slice(0, 21) + '…' : t;
+      const dRaw = Common.plain(a.date || '').split(/[;(]/)[0].trim();
+      const date = dRaw.length > 26 ? dRaw.slice(0, 25) + '…' : dRaw;
+      const clip = 'c_' + a.id.replace(/[^a-z0-9]/gi, '');
+      return `<g class="node ${a.id === current.id ? 'current' : ''} ${a.role}" data-open="${E(a.id)}" tabindex="0" role="button" aria-label="${E(t)}">
+        <clipPath id="${clip}"><rect x="${cx - NW / 2 + 6}" y="${cy - NH / 2 + 6}" width="${NW - 12}" height="${NH - 36}" rx="3"/></clipPath>
+        <rect class="box" x="${cx - NW / 2}" y="${cy - NH / 2}" width="${NW}" height="${NH}" rx="6"/>
+        <image href="${E(a.image)}" x="${cx - NW / 2 + 6}" y="${cy - NH / 2 + 6}" width="${NW - 12}" height="${NH - 36}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})"/>
+        <text x="${cx}" y="${cy + NH / 2 - 17}" text-anchor="middle" class="t1">${E(short)}</text>
+        <text x="${cx}" y="${cy + NH / 2 - 5}" text-anchor="middle" class="t2">${E(date)}</text>
+      </g>`;
+    };
+    const cx = VW / 2;
+    const oy = (i) => VH / 2 + (i - (O.length - 1) / 2) * (NH + 16);
+    const mpos = M.map((a, i) => {
+      const left = i % 2 === 0, row = Math.floor(i / 2);
+      const n = left ? Math.ceil(M.length / 2) : Math.floor(M.length / 2);
+      const y = VH / 2 + (row - (n - 1) / 2) * (NH + 24);
+      return { a, x: left ? NW / 2 + 10 : VW - NW / 2 - 10, y };
+    });
+    const root = { x: cx, y: VH / 2 };
+    const lines = mpos.map((p) => {
+      const sx = p.x < cx ? cx - NW / 2 : cx + NW / 2;
+      const ex = p.x < cx ? p.x + NW / 2 : p.x - NW / 2;
+      const mx = (sx + ex) / 2;
+      return `<path class="branch" d="M${sx},${root.y} C${mx},${root.y} ${mx},${p.y} ${ex},${p.y}"/>`;
+    }).join('');
+    const olinks = O.length > 1 ? `<line class="trunk" x1="${cx}" y1="${oy(0)}" x2="${cx}" y2="${oy(O.length - 1)}"/>` : '';
+    return `<section class="tree">
+      <h3>Family tree: how this story branches</h3>
+      <p class="hint">The original${O.length > 1 ? 's' : ''} in the middle; later versions branch out. Click any work to open it.</p>
+      <svg viewBox="0 0 ${VW} ${VH}" class="tree-svg" role="group" aria-label="Branching diagram">
+        ${olinks}${lines}
+        ${O.map((a, i) => node(a, cx, oy(i))).join('')}
+        ${mpos.map((p) => node(p.a, p.x, p.y)).join('')}
+      </svg>
+    </section>`;
+  }
+
+  function openInfo(title, html, accent) {
+    show(`<div class="info"><h2 class="art-title">${Common.fmt(title)}</h2>${html}</div>`, accent);
+  }
+
+  // ------------------------------------------------------------ HUD
+  function setRoomLabel(name) { $('#room-label').textContent = name; }
+
+  let lastPrompt = null;
+  function setPrompt(textStr, isAction) {
+    const key = textStr ? textStr + (isAction ? '1' : '0') : null;
+    if (key === lastPrompt) return;
+    lastPrompt = key;
+    const el = $('#prompt');
+    if (!textStr) { el.classList.add('hidden'); return; }
+    const k = isTouch ? 'Tap A' : 'Press E';
+    el.innerHTML = isAction ? `<span class="key">${k}</span> ${Common.esc(textStr)}` : Common.esc(textStr);
+    el.classList.remove('hidden');
+  }
+
+  let toastTimer = null;
+  function toast(title, body, ms = 4200) {
+    const el = $('#toast');
+    el.innerHTML = `<strong>${Common.esc(title)}</strong>${body ? `<span>${Common.esc(body)}</span>` : ''}`;
+    el.classList.remove('hidden');
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.classList.remove('show'); el.classList.add('hidden'); }, ms);
+  }
+
+  function warn(msg) {
+    const el = $('#warning');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    el.onclick = () => el.classList.add('hidden');
+  }
+
+  function fatal(msg) {
+    const el = $('#fatal');
+    el.querySelector('pre').textContent = msg;
+    el.classList.remove('hidden');
+  }
+
+  // Mini-map: a schematic of the museum with the current room highlighted.
+  function minimapLayout() {
+    const rooms = data.rooms.slice(0, 4);
+    const L = { lobby: [20, 30, 92, 20], archive: [116, 31, 13, 18], outside: [44, 58, 44, 16] };
+    const xs = [6, 34, 70, 98];
+    rooms.forEach((r, i) => { L[r.id] = [xs[i], 4, 26, 20]; });
+    return L;
+  }
+
+  function drawMinimap(roomId, fx, fy, visited) {
+    const c = $('#minimap');
+    if (!c || !data) return;
+    const x = c.getContext('2d');
+    const L = minimapLayout();
+    x.clearRect(0, 0, c.width, c.height);
+    x.fillStyle = 'rgba(10,8,6,0.78)';
+    x.fillRect(0, 0, c.width, c.height);
+    // connectors
+    x.fillStyle = '#6b5a44';
+    data.rooms.slice(0, 4).forEach((r) => { const b = L[r.id]; x.fillRect(b[0] + b[2] / 2 - 1, b[1] + b[3], 2, 30 - b[1] - b[3]); });
+    x.fillRect(112, 39, 4, 2); x.fillRect(65, 50, 2, 8);
+    for (const [id, b] of Object.entries(L)) {
+      const r = data.rooms.find((rr) => rr.id === id);
+      const th = r ? getTheme(r.theme) : (id === 'outside' ? THEMES.outside : id === 'archive' ? THEMES.archive : THEMES.lobby);
+      const col = id === 'outside' ? '#5d9c48' : id === 'lobby' ? '#d8ccb4' : th.accent;
+      x.fillStyle = id === roomId ? '#fff4c8' : col;
+      x.globalAlpha = id === roomId || visited.has(id) ? 1 : 0.55;
+      x.fillRect(b[0], b[1], b[2], b[3]);
+      x.globalAlpha = 1;
+      if (id === roomId) {
+        x.strokeStyle = '#f0b832'; x.lineWidth = 2;
+        x.strokeRect(b[0] - 1, b[1] - 1, b[2] + 2, b[3] + 2);
+        x.fillStyle = '#a3202b';
+        const px = b[0] + Math.max(1, Math.min(b[2] - 3, fx * b[2] - 1));
+        const py = b[1] + Math.max(1, Math.min(b[3] - 3, fy * b[3] - 1));
+        x.fillRect(Math.round(px), Math.round(py), 3, 3);
+      } else if (visited.has(id) && r) {
+        x.fillStyle = '#ffffff';
+        x.fillRect(b[0] + b[2] - 6, b[1] + 3, 1, 2); x.fillRect(b[0] + b[2] - 5, b[1] + 4, 1, 2); x.fillRect(b[0] + b[2] - 4, b[1] + 2, 1, 3);
+      }
+    }
+  }
+
+  // ------------------------------------------------------------ touch
+  function setupTouch() {
+    const pad = $('#touch');
+    if (!isTouch) return;
+    pad.classList.remove('hidden');
+    pad.querySelectorAll('[data-dir]').forEach((b) => {
+      const d = b.getAttribute('data-dir');
+      const on = (e) => { e.preventDefault(); touch[d] = true; b.classList.add('on'); };
+      const off = (e) => { e.preventDefault(); touch[d] = false; b.classList.remove('on'); };
+      b.addEventListener('pointerdown', on);
+      b.addEventListener('pointerup', off);
+      b.addEventListener('pointerleave', off);
+      b.addEventListener('pointercancel', off);
+    });
+    const a = pad.querySelector('[data-action]');
+    a.addEventListener('pointerdown', (e) => { e.preventDefault(); touch.action = true; });
+  }
+
+  function consumeAction() { const v = touch.action; touch.action = false; return v; }
+
+  return {
+    init, openArtwork, openInfo, close, isOpen: () => isOpenFlag,
+    onOpen: (f) => listeners.open.push(f), onClose: (f) => listeners.close.push(f),
+    setRoomLabel, setPrompt, toast, warn, fatal, drawMinimap, touch, consumeAction, isTouch,
+  };
+})();

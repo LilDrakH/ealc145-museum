@@ -1,0 +1,213 @@
+{
+  "gallery": {
+    "title": "Then and Now: Reimagining Chinese Stories Across Time",
+    "museumName": "EALC 145 MUSEUM",
+    "course": "EALC 145 · University of Southern California",
+    "curators": "[PLACEHOLDER: group member names]",
+    "statement": "[PLACEHOLDER: theme statement] Stories travel. A folk ballad, a historian's account, a novel or a ghost tale written centuries ago does not stay fixed; it is retold on the stage, in film, and now in video games. Each room in this gallery starts with an ORIGINAL work at its far end and traces how later artists kept, changed or added to it. The painted paths on the floor branch out from each original to its modern versions, like a family tree.",
+    "welcome": "Welcome to *Then and Now*. Walk up the path and through the doors to enter the museum."
+  },
+
+  "rooms": [
+    {
+      "id": "mulan",
+      "name": "Mulan",
+      "shortName": "MULAN",
+      "theme": "mulan",
+      "description": "[PLACEHOLDER] From a Northern Dynasties folk ballad, to a Ming drama, to a Disney film: the daughter who goes to war in her father's place."
+    },
+    {
+      "id": "journey",
+      "name": "Journey to the West",
+      "shortName": "JOURNEY",
+      "theme": "journey",
+      "description": "[PLACEHOLDER] The Monkey King's journey from a Ming novel and its woodblock prints to a 2013 film and a 2024 video game."
+    },
+    {
+      "id": "qin",
+      "name": "The First Emperor and Jing Ke",
+      "shortName": "QIN",
+      "theme": "qin",
+      "description": "[PLACEHOLDER] Sima Qian's history of the First Emperor and the assassin Jing Ke, the Terracotta Army, and Zhang Yimou's film Hero."
+    },
+    {
+      "id": "nie",
+      "name": "Nie Xiaoqian",
+      "shortName": "GHOST",
+      "theme": "ghost",
+      "description": "[PLACEHOLDER] Pu Songling's ghost story of Nie Xiaoqian and its 1987 Hong Kong film adaptation, A Chinese Ghost Story."
+    }
+  ],
+
+  "artworks": [
+    {
+      "id": "mulan-ballad",
+      "room": "mulan",
+      "role": "original",
+      "title": "The Ballad of Mulan (Mulan shi 木蘭詩)",
+      "creator": "Anonymous",
+      "date": "c. 5th–6th century CE (Northern Dynasties)",
+      "medium": "Folk ballad (yuefu poem)",
+      "image": "images/mulan/mulan-ballad.svg",
+      "caption": "[PLACEHOLDER caption] The earliest surviving telling of Mulan: a short folk ballad in which a young woman takes her father's place in the army, serves for years, and returns home to reveal who she is.",
+      "curatorNote": "[PLACEHOLDER] This is the root of the family tree. Note what the poem focuses on (duty to family, the return home) and what it leaves out (battle scenes, romance).",
+      "citation": "[PLACEHOLDER] \"The Ballad of Mulan.\" In *[Anthology title]*, translated by [Translator], [pages]. [City]: [Publisher], [Year]."
+    },
+    {
+      "id": "mulan-xuwei",
+      "room": "mulan",
+      "role": "original",
+      "title": "The Female Mulan Joins the Army in Place of Her Father (Ci Mulan tifu congjun)",
+      "creator": "Xu Wei (1521–1593)",
+      "date": "Ming dynasty, 16th century",
+      "medium": "Zaju play, with Ming–Qing woodblock illustrations",
+      "image": "images/mulan/mulan-xuwei.svg",
+      "caption": "[PLACEHOLDER caption] Xu Wei's short play, part of his collection *Four Cries of a Gibbon*, adapts the ballad for the stage. Ming–Qing illustrated editions show Mulan in costume.",
+      "curatorNote": "[PLACEHOLDER] What does the play keep from the ballad? What does it change or add (for example, foot-binding, marriage at the end)?",
+      "citation": "[PLACEHOLDER] Xu Wei. \"The Female Mulan Joins the Army in Place of Her Father.\" In *[Anthology title]*, translated by [Translator]. [City]: [Publisher], [Year]. Illustration: [artist], [title], [date], [collection]."
+    },
+    {
+      "id": "mulan-disney",
+      "room": "mulan",
+      "role": "modern",
+      "title": "Mulan",
+      "creator": "Walt Disney Feature Animation; dir. Tony Bancroft and Barry Cook",
+      "date": "1998",
+      "medium": "Animated feature film",
+      "image": "images/mulan/mulan-disney.svg",
+      "caption": "[PLACEHOLDER caption] Disney's animated musical retells Mulan for a global audience.",
+      "curatorNote": "[PLACEHOLDER] Keeps: Mulan replacing her father. Changes: [your analysis]. Adds: [e.g. Mushu, a romance plot, a single climactic battle].",
+      "citation": "[PLACEHOLDER] Bancroft, Tony, and Barry Cook, dirs. *Mulan*. Burbank, CA: Walt Disney Pictures, 1998."
+    },
+
+    {
+      "id": "journey-monkey",
+      "room": "journey",
+      "role": "original",
+      "title": "Journey to the West (Xiyou ji 西遊記), selections from Monkey",
+      "creator": "Attributed to Wu Cheng'en (c. 1500–1582); trans. Arthur Waley as *Monkey*",
+      "date": "1592 (earliest surviving edition); Waley translation 1942",
+      "medium": "Novel, with Ming woodblock illustrations",
+      "image": "images/journey/journey-monkey.svg",
+      "caption": "[PLACEHOLDER caption] The Ming novel follows the monk Tripitaka and his disciples, led by the rebellious Monkey (Sun Wukong), on a pilgrimage to India to bring back Buddhist scriptures.",
+      "curatorNote": "[PLACEHOLDER] This is the root of the family tree. Point out the traits of Monkey that later versions keep (trickery, the staff, the 72 transformations) and the Buddhist frame of the story.",
+      "citation": "[PLACEHOLDER] Wu Cheng'en. *Monkey*. Translated by Arthur Waley. New York: Grove Press, [Year]. Illustration: [title], woodblock print, [edition, date], [collection]."
+    },
+    {
+      "id": "journey-blackmyth",
+      "room": "journey",
+      "role": "modern",
+      "title": "Black Myth: Wukong",
+      "creator": "Game Science",
+      "date": "2024",
+      "medium": "Video game (action RPG)",
+      "image": "images/journey/journey-blackmyth.svg",
+      "caption": "[PLACEHOLDER caption] An action game in which the player, the \"Destined One,\" travels through landscapes drawn from the novel.",
+      "curatorNote": "[PLACEHOLDER] Keeps: [characters, places, monsters from the novel]. Changes: [the hero and the story frame]. Adds: [interactive combat, dark visual style].",
+      "citation": "[PLACEHOLDER] Game Science. *Black Myth: Wukong*. [Platform]. Shenzhen: Game Science, 2024."
+    },
+    {
+      "id": "journey-conquering",
+      "room": "journey",
+      "role": "modern",
+      "title": "Journey to the West: Conquering the Demons",
+      "creator": "Dir. Stephen Chow and Derek Kwok",
+      "date": "2013",
+      "medium": "Feature film",
+      "image": "images/journey/journey-conquering.svg",
+      "caption": "[PLACEHOLDER caption] A comic fantasy film that imagines Tang Sanzang as a young demon hunter before the journey begins.",
+      "curatorNote": "[PLACEHOLDER] Keeps: [...]. Changes: [it becomes a prequel]. Adds: [a romance with the demon hunter Miss Duan, slapstick comedy].",
+      "citation": "[PLACEHOLDER] Chow, Stephen, and Derek Kwok, dirs. *Journey to the West: Conquering the Demons*. Hong Kong: Bingo Movie Development, 2013."
+    },
+
+    {
+      "id": "qin-annals",
+      "room": "qin",
+      "role": "original",
+      "title": "Basic Annals of the First Emperor of Qin (Qin Shihuang benji)",
+      "creator": "Sima Qian (c. 145–86 BCE)",
+      "date": "c. 94 BCE, from the *Shiji* (Records of the Grand Historian)",
+      "medium": "Historical text",
+      "image": "images/qin/qin-annals.svg",
+      "caption": "[PLACEHOLDER caption] Sima Qian's account of how King Zheng of Qin unified the warring states and became the First Emperor in 221 BCE.",
+      "curatorNote": "[PLACEHOLDER] This is the root of the family tree. How does Sima Qian portray the emperor?",
+      "citation": "[PLACEHOLDER] Sima Qian. \"Basic Annals of the First Emperor of Qin.\" In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson. New York: Columbia University Press, [Year]."
+    },
+    {
+      "id": "qin-jingke",
+      "room": "qin",
+      "role": "original",
+      "title": "Biography of Jing Ke (from \"Biographies of the Assassins\")",
+      "creator": "Sima Qian (c. 145–86 BCE)",
+      "date": "c. 94 BCE, from the *Shiji*, chapter 86",
+      "medium": "Historical text",
+      "image": "images/qin/qin-jingke.svg",
+      "caption": "[PLACEHOLDER caption] The story of Jing Ke, sent by Prince Dan of Yan to assassinate the King of Qin in 227 BCE.",
+      "curatorNote": "[PLACEHOLDER] Which details (the map, the dagger, the farewell at the Yi River) reappear in later versions?",
+      "citation": "[PLACEHOLDER] Sima Qian. \"Biographies of the Assassins.\" In *Records of the Grand Historian*, translated by Burton Watson. New York: Columbia University Press, [Year]."
+    },
+    {
+      "id": "qin-terracotta",
+      "room": "qin",
+      "role": "original",
+      "title": "Terracotta Army",
+      "creator": "Qin dynasty artisans",
+      "date": "c. 210 BCE",
+      "medium": "Fired clay sculpture, from the mausoleum of the First Emperor, Lintong, Xi'an",
+      "image": "images/qin/qin-terracotta.svg",
+      "caption": "[PLACEHOLDER caption] Thousands of life-size clay soldiers buried near the First Emperor's tomb, discovered in 1974.",
+      "curatorNote": "[PLACEHOLDER] The Terracotta Army is the material record behind the texts: how does it shape the way modern films picture the Qin?",
+      "citation": "[PLACEHOLDER] *Terracotta Army*. c. 210 BCE. Fired clay. Emperor Qinshihuang's Mausoleum Site Museum, Xi'an. Photograph by [photographer], [Year], [source/URL]."
+    },
+    {
+      "id": "qin-hero",
+      "room": "qin",
+      "role": "modern",
+      "title": "Hero (Yingxiong 英雄)",
+      "creator": "Dir. Zhang Yimou",
+      "date": "2002",
+      "medium": "Feature film (wuxia)",
+      "image": "images/qin/qin-hero.svg",
+      "caption": "[PLACEHOLDER caption] A wuxia film in which a nameless swordsman tells the King of Qin how he defeated three assassins, told in color-coded versions.",
+      "curatorNote": "[PLACEHOLDER] Keeps: [an assassin who gets close to the King of Qin]. Changes: [the assassin's final choice]. Adds: [the idea of \"all under heaven\", stylized color].",
+      "citation": "[PLACEHOLDER] Zhang Yimou, dir. *Hero*. Beijing: Beijing New Picture Film Co., 2002."
+    },
+
+    {
+      "id": "nie-liaozhai",
+      "room": "nie",
+      "role": "original",
+      "title": "Nie Xiaoqian (聶小倩)",
+      "creator": "Pu Songling (1640–1715)",
+      "date": "c. 1679 (collection completed); first printed 1766",
+      "medium": "Classical tale from *Strange Stories from a Chinese Studio* (Liaozhai zhiyi), with Qing illustrated editions",
+      "image": "images/nie/nie-liaozhai.svg",
+      "caption": "[PLACEHOLDER caption] The scholar Ning Caichen stays at a ruined temple, where he meets Nie Xiaoqian, a ghost forced to lure men to their deaths.",
+      "curatorNote": "[PLACEHOLDER] This is the root of the family tree. Note how the tale ends (Xiaoqian lives with Ning's family) compared with the film.",
+      "citation": "[PLACEHOLDER] Pu Songling. \"Nie Xiaoqian.\" In *Strange Tales from a Chinese Studio*, translated by John Minford. London: Penguin, 2006. Illustration: [title], from [illustrated edition, date], [collection]."
+    },
+    {
+      "id": "nie-ghoststory",
+      "room": "nie",
+      "role": "modern",
+      "title": "A Chinese Ghost Story (Sinnui yauwan 倩女幽魂)",
+      "creator": "Dir. Ching Siu-tung; prod. Tsui Hark",
+      "date": "1987",
+      "medium": "Feature film",
+      "image": "images/nie/nie-ghoststory.svg",
+      "caption": "[PLACEHOLDER caption] The Hong Kong fantasy film that made the story famous across East Asia.",
+      "curatorNote": "[PLACEHOLDER] Keeps: [the scholar, the ghost, the temple]. Changes: [the ending]. Adds: [the Taoist swordsman Yin Chik-ha, the Tree Demon, action effects].",
+      "citation": "[PLACEHOLDER] Ching Siu-tung, dir. *A Chinese Ghost Story*. Hong Kong: Film Workshop / Cinema City, 1987."
+    }
+  ],
+
+  "bibliography": [
+    "[PLACEHOLDER] Add any other sources you used (secondary articles, course readings, websites) here. Each entry is one line of text. Use *asterisks* for italics."
+  ],
+
+  "credits": [
+    "Pixel art, sprites and game code: original work made for this project.",
+    "Game engine: *Phaser 3* (MIT License), https://phaser.io.",
+    "Fonts: *Press Start 2P* by CodeMan38, *EB Garamond* by Georg Duffner and Octavio Pardo, and *Source Sans 3* by Adobe, all under the SIL Open Font License, via Google Fonts."
+  ]
+}

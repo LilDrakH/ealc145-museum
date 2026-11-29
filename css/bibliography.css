@@ -1,0 +1,19 @@
+body.bib-page { overflow: auto; background: #1a120c; }
+.bib { max-width: 860px; margin: 40px auto; padding: 44px 52px 52px; background: var(--card); color: var(--ink);
+  border-top: 10px solid #a3202b; box-shadow: 0 30px 80px rgba(0,0,0,0.5); }
+@media (max-width: 700px) { .bib { margin: 0; padding: 28px 22px; } }
+.bib .kicker { font-size: 10px; color: #a3202b; letter-spacing: 2px; }
+.bib h1 { font-family: var(--serif); font-size: 46px; margin: 14px 0 6px; }
+.bib .course { font-family: var(--serif); font-size: 19px; color: var(--muted); margin: 0 0 22px; }
+.bib-nav { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.btn { display: inline-block; font-size: 10px; padding: 12px 14px 10px; color: #fff; background: #a3202b;
+  text-decoration: none; border: 3px solid #24161f; box-shadow: 0 4px 0 #24161f; }
+.btn.ghost { background: #fff; color: #24161f; }
+.btn:hover { filter: brightness(1.1); }
+.bib-room { margin-top: 34px; padding-top: 6px; border-top: 3px solid var(--accent, #c99a4a); }
+.bib-room h2 { font-family: var(--serif); font-size: 28px; margin: 14px 0 4px; }
+.bib-room h3 { font: 10px var(--pixel); letter-spacing: 1px; text-transform: uppercase; color: var(--accent, #a3202b); margin: 18px 0 8px; }
+.works { list-style: none; padding: 0; margin: 0; }
+.works li { font-family: var(--serif); font-size: 18px; line-height: 1.5; margin: 0 0 10px; padding-left: 2em; text-indent: -2em; }
+.credits li { font-size: 16px; }
+.err { white-space: pre-wrap; font: 15px/1.5 var(--sans); }
