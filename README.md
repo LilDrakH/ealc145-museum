@@ -63,9 +63,11 @@ Each artwork looks like this:
 |---|---|
 | `id` | A unique name with no spaces (used internally). |
 | `room` | Which room: `mulan`, `journey`, `qin` or `nie`. |
-| `role` | `"original"` (goes on the big centerpiece pedestal) or `"modern"` (goes on a side pedestal). |
-| `image` | Path to the picture file (see below). |
-| `caption`, `curatorNote`, `citation` | Placard text. |
+| `role` | `"original"` (placed next to the centerpiece) or `"modern"` (down the hall, with a painted path to it). |
+| `centerpiece` | `true` on the ONE work that goes on the big pedestal at the end of the room. |
+| `status` | Optional. `"planned release"` adds a "Coming soon" badge to the placard and the in-game frame. |
+| `image` | Path to the picture file (see below). If the file doesn't exist yet, the game shows "Image coming soon". |
+| `caption`, `curatorNote`, `citation` | Placard text. Leave `curatorNote` as `""` to hide that section. |
 
 **Formatting:** wrap a title in `*asterisks*` to make it *italic* (use this for book and film titles in
 citations). A blank line inside the text (`\n\n`) starts a new paragraph.
@@ -78,8 +80,8 @@ citations). A blank line inside the text (`\n\n`) starts a new paragraph.
 ### Add an artwork
 Copy one `{ ... }` block in the `"artworks"` list, paste it right after, put a comma between them,
 and change the fields. A new pedestal and a new painted floor branch appear automatically; rooms get
-longer when you add more modern works. The first `"original"` in a room is the centerpiece; any
-extra originals stand on smaller pedestals beside it.
+longer when you add more modern works. The work marked `"centerpiece": true` goes on the big pedestal
+(if none is marked, the first `"original"` does); other originals stand on smaller pedestals beside it.
 
 ### Swap in a real image
 1. Put the image in the matching folder, e.g. `images/journey/black-myth-poster.jpg`.
@@ -91,13 +93,21 @@ extra originals stand on smaller pedestals beside it.
 Keep file names lowercase with no spaces (GitHub Pages is case-sensitive: `Poster.JPG` ≠ `poster.jpg`).
 
 ### Other text
-- `"gallery"`: the title, course line, curator names and theme statement (shown on the lobby sign).
-- `"rooms"`: each room's name, short door label (max 8 letters), color theme and description.
-- `"bibliography"`: extra sources that aren't tied to one artwork (readings, articles, websites).
-- `"credits"`: font/engine credits. If you add any outside assets (e.g. CC0 art from Kenney.nl), credit them here.
+- `"gallery"`: the title, course line, curator names and theme statement (shown when you read the lobby sign).
+- `"lobby"` (optional): `"entranceSign"` (text on the big lobby sign; defaults to the gallery title) and
+  `"welcomePlacard"` (the placard by the lobby door; defaults to `gallery.welcome`).
+- `"lobbyCat"`: `prompt`, `bubble` (speech bubble) and `text` (the little message after petting).
+- `"rooms"`: each room's name, short door label (max 8 letters), color `theme`, description, and its
+  `character`: `name`, `position` (`"beside the centerpiece"`, `"in front of the centerpiece"`, or
+  mention `"ghost"` to make it float), `prompt` (shown as "Press E to …") and the dialogue `lines`.
+- `"taskWindow"`: `start` (shown at the top of the task list) and `complete` (shown once all characters
+  have been talked to; the EXIT sign then glows).
+- `"bibliography"`: the full bibliography, shown on the final page **in the order you write it**.
+  Web addresses become clickable links automatically.
+- `"credits"`: font/engine credits, shown under the bibliography.
 
-The bibliography page (`bibliography.html`) is built automatically from every artwork's `citation`
-plus the `bibliography` and `credits` lists.
+Talk progress is saved in the browser. To reset it while testing, open the browser console and run
+`localStorage.clear()`.
 
 ---
 

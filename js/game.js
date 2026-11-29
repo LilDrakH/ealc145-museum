@@ -16,6 +16,20 @@ const Game = {
   visitedCount() {
     return this.data.rooms.slice(0, 4).filter((r) => this.visited.has(r.id)).length;
   },
+  // characters talked to, saved between visits
+  talked: (() => {
+    try { return new Set(JSON.parse(localStorage.getItem('ealc145-talked') || '[]')); } catch (e) { return new Set(); }
+  })(),
+  markTalked(roomId) {
+    this.talked.add(roomId);
+    try { localStorage.setItem('ealc145-talked', JSON.stringify([...this.talked])); } catch (e) { /* private mode etc. */ }
+    UI.updateTasks(this.talked);
+  },
+  allTalked() {
+    const rooms = this.data.rooms.filter((r) => r.character);
+    return rooms.length > 0 && rooms.every((r) => this.talked.has(r.id));
+  },
+  missingImages: new Set(),
 };
 
 class BootScene extends Phaser.Scene {
@@ -33,6 +47,7 @@ class BootScene extends Phaser.Scene {
     // load every artwork once and make its small "pixel" thumbnails
     await Promise.all(data.artworks.map(async (a) => {
       const im = await Sprites.loadImage(a.image);
+      if (!im) Game.missingImages.add(a.id);
       const room = data.rooms.find((r) => r.id === a.room);
       const col = room ? getTheme(room.theme).accent : '#666666';
       Game.thumbs[a.id] = {};
@@ -40,6 +55,8 @@ class BootScene extends Phaser.Scene {
         Game.thumbs[a.id][size] = Sprites.thumbnail(im, d.thumb[2], d.thumb[3], col);
       }
     }));
+    UI.setMissingImages(Game.missingImages);
+    UI.updateTasks(Game.talked);
     const params = new URLSearchParams(location.search);
     const start = params.get('room') || 'outside';
     const begin = () => this.scene.start('world', { roomId: start, spawn: 'default' });
@@ -67,6 +84,7 @@ class WorldScene extends Phaser.Scene {
     this.add.image(0, 0, bgKey).setOrigin(0, 0).setDepth(-10000);
 
     this.objects = [];
+    this.tagged = {};
     room.objects.forEach((o) => this.spawnObject(o, room));
 
     // player
@@ -98,6 +116,7 @@ class WorldScene extends Phaser.Scene {
     });
     const onOpen = () => { this.input.keyboard.enabled = false; this.input.keyboard.disableGlobalCapture(); };
     const onClose = () => {
+      Game.inputCooldownUntil = this.game.loop.time + 250; // the key that closed a panel shouldn't reopen it
       this.input.keyboard.enabled = true; this.input.keyboard.enableGlobalCapture(); this.input.keyboard.resetKeys();
     };
     if (!Game._uiHooked) { Game._uiHooked = true; UI.onOpen(() => Game.scene && Game.scene._onOpen()); UI.onClose(() => Game.scene && Game.scene._onClose()); }
@@ -111,10 +130,10 @@ class WorldScene extends Phaser.Scene {
     Game.markVisited(room.id);
     if (first && room.intro && room.intro.text) UI.toast(room.intro.title, room.intro.text, 5200);
     if (room.onEnter === 'finale') {
-      UI.toast('Thank you for visiting!', 'Opening the bibliography…', 4000);
-      this.time.delayedCall(2600, () => { this.cameras.main.fadeOut(400, 0, 0, 0); });
-      this.time.delayedCall(3000, () => { window.location.href = 'bibliography.html'; });
+      this.time.delayedCall(1400, () => { this.cameras.main.fadeOut(400, 0, 0, 0); });
+      this.time.delayedCall(1800, () => { window.location.href = 'bibliography.html'; });
     }
+    if (this.tagged['exit-sign'] && Game.allTalked()) this.pulseExit();
     this.minimapTimer = 0;
     this.ignoreDoorsUntilClear = true;
   }
@@ -136,11 +155,29 @@ class WorldScene extends Phaser.Scene {
           const thumbs = Game.thumbs[o.artId] || {};
           const d = Sprites.DISPLAY[o.size];
           const thumb = thumbs[o.size] || Sprites.thumbnail(null, d.thumb[2], d.thumb[3], room.theme.accent);
-          this.textures.addCanvas(key, Sprites.display(thumb, room.theme, o.size));
+          this.textures.addCanvas(key, Sprites.display(thumb, room.theme, o.size, o.comingSoon));
         }
         obj = this.add.image(o.x, o.y, key).setOrigin(0, 0).setDepth(o.depth);
         break;
       }
+      case 'character': {
+        obj = this.add.image(o.x, o.y, o.key).setOrigin(0.4, 1).setDepth(o.y);
+        if (o.ghost) {
+          obj.setAlpha(0.72).setDepth(10005);
+          const glow = this.add.image(o.x, o.y - 12, 'glow-teal').setScale(0.9).setBlendMode(Phaser.BlendModes.ADD).setDepth(10004);
+          this.tweens.add({ targets: [obj, glow], y: '-=4', duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+          this.tweens.add({ targets: obj, alpha: { from: 0.55, to: 0.8 }, duration: 2200, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+        } else {
+          this.add.image(o.x, o.y, 'shadow').setOrigin(0.5, 0.6).setDepth(o.y - 1);
+        }
+        break;
+      }
+      case 'cat':
+        this.add.image(o.x, o.y, 'shadow').setOrigin(0.5, 0.6).setDepth(o.y - 1);
+        obj = this.add.sprite(o.x, o.y, 'cat', 0).setOrigin(0.45, 1).setDepth(o.y);
+        obj.play('cat-idle');
+        this.cat = obj;
+        break;
       case 'text':
         obj = this.add.text(Math.round(o.x), Math.round(o.y), o.text, {
           fontFamily: '"Press Start 2P", monospace', fontSize: (o.size || 8) + 'px', color: o.color, resolution: ZOOM,
@@ -178,7 +215,47 @@ class WorldScene extends Phaser.Scene {
     if (o.tween === 'pulse') this.tweens.add({ targets: obj, alpha: { from: 0.55, to: 1 }, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     if (o.tween === 'flicker') this.tweens.add({ targets: obj, alpha: { from: 0.6, to: 1 }, scale: { from: 0.95, to: 1.08 }, duration: Phaser.Math.Between(500, 900), yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     if (o.tween === 'sway') this.tweens.add({ targets: obj, angle: { from: -4, to: 4 }, duration: Phaser.Math.Between(1600, 2200), yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    if (o.tag) this.tagged[o.tag] = obj;
     this.objects.push(obj);
+  }
+
+  pulseExit() {
+    const s = this.tagged['exit-sign'];
+    if (!s || this.exitPulsing) return;
+    this.exitPulsing = true;
+    const glow = this.add.image(s.x, s.y - 6, 'glow-gold').setScale(1.4).setBlendMode(Phaser.BlendModes.ADD).setDepth(18999);
+    this.tweens.add({ targets: s, alpha: { from: 1, to: 0.55 }, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.tweens.add({ targets: glow, alpha: { from: 0.3, to: 1 }, duration: 520, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+  }
+
+  petCat() {
+    const cat = this.cat;
+    if (!cat || this.catBusy) return;
+    const c = Game.data.lobby.cat;
+    this.catBusy = true;
+    cat.stop(); cat.setFrame(3);
+    this.tweens.add({ targets: cat, y: cat.y - 4, duration: 140, yoyo: true, repeat: 2, ease: 'Quad.out' });
+    const heart = this.add.image(cat.x + 1, cat.y - 18, 'heart').setDepth(30001);
+    this.tweens.add({ targets: heart, y: heart.y - 16, alpha: { from: 1, to: 0 }, duration: 1500, ease: 'Sine.out', onComplete: () => heart.destroy() });
+    let bubble = null;
+    if (c.bubble) {
+      const txt = this.add.text(0, 0, Common.plain(c.bubble), { fontFamily: '"Press Start 2P", monospace', fontSize: '8px', color: '#24161f', resolution: ZOOM }).setOrigin(0.5);
+      const w = Math.ceil(txt.width) + 8, h = 14;
+      const bx = Math.round(cat.x + 14), by = Math.round(cat.y - 30);
+      const g = this.add.graphics().setDepth(30000);
+      g.fillStyle(0x24161f).fillRect(bx - w / 2 - 1, by - h / 2 - 1, w + 2, h + 2);
+      g.fillStyle(0xffffff).fillRect(bx - w / 2, by - h / 2, w, h);
+      g.fillStyle(0xffffff).fillRect(bx - w / 2 + 3, by + h / 2, 3, 2);
+      g.fillStyle(0x24161f).fillRect(bx - w / 2 + 2, by + h / 2 + 1, 1, 2);
+      txt.setPosition(bx, by + 1).setDepth(30001);
+      bubble = [g, txt];
+    }
+    if (c.text) UI.toast('', Common.plain(c.text), 3200);
+    this.time.delayedCall(1900, () => {
+      if (bubble) bubble.forEach((b) => b.destroy());
+      cat.play('cat-idle');
+      this.catBusy = false;
+    });
   }
 
   // --------------------------------------------------------------- movement
@@ -238,10 +315,11 @@ class WorldScene extends Phaser.Scene {
     let target = null, best = 1e9;
     for (const it of this.room.interactables) {
       const dd = distToRect(this.pos.x, this.pos.y - 3, it);
-      if (dd <= it.reach && dd < best) { best = dd; target = it; }
+      const score = dd - (it.priority || 0) * 8; // characters win over a nearby artwork
+      if (dd <= it.reach && score < best) { best = score; target = it; }
     }
     if (target && !locked) {
-      UI.setPrompt(target.label, true);
+      UI.setPrompt(target.label, true, target.raw);
       this.bubbleBob += dt * 5;
       this.bubble.setVisible(true).setPosition(Math.round(target.x + target.w / 2), Math.round(target.y - 2 + Math.sin(this.bubbleBob) * 1.5));
     } else {
@@ -250,9 +328,11 @@ class WorldScene extends Phaser.Scene {
       else UI.setPrompt(null);
     }
 
-    const pressed = !locked && (Phaser.Input.Keyboard.JustDown(k.e) || Phaser.Input.Keyboard.JustDown(k.space) || Phaser.Input.Keyboard.JustDown(k.enter));
+    const justE = Phaser.Input.Keyboard.JustDown(k.e), justS = Phaser.Input.Keyboard.JustDown(k.space), justN = Phaser.Input.Keyboard.JustDown(k.enter);
+    const pressed = !locked && (justE || justS || justN);
     const tapped = UI.consumeAction();
-    if ((pressed || (tapped && !locked)) && target) this.activate(target);
+    const cooling = time < (Game.inputCooldownUntil || 0);
+    if ((pressed || (tapped && !locked)) && target && !cooling) this.activate(target);
 
     this.minimapTimer -= dtMs;
     if (this.minimapTimer <= 0) {
@@ -267,6 +347,19 @@ class WorldScene extends Phaser.Scene {
     if (a.type === 'art') UI.openArtwork(a.id);
     else if (a.type === 'info') UI.openInfo(a.title, a.html, this.room.theme.accent);
     else if (a.type === 'bib') window.location.href = 'bibliography.html';
+    else if (a.type === 'cat') this.petCat();
+    else if (a.type === 'talk') {
+      const r = Game.data.rooms.find((rr) => rr.id === a.roomId);
+      if (!r || !r.character) return;
+      UI.openDialogue({
+        name: r.character.name,
+        portrait: Sprites.portraitURL(r.theme),
+        ghost: Sprites.isGhost(r.theme),
+        lines: (r.character.lines || []).map(Common.plain),
+        accent: this.room.theme.accent,
+        onClose: () => Game.markTalked(r.id),
+      });
+    }
   }
 
   go(to, spawn) {
@@ -308,7 +401,7 @@ const TitleScreen = {
 };
 
 window.addEventListener('load', () => {
-  new Phaser.Game({
+  Game.phaser = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
     width: VIEW_W,

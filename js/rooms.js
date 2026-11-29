@@ -110,7 +110,7 @@ const Rooms = (() => {
     rb.block(7, 13);
     rb.add(img('signpost', 7 * T + 8, 14 * T));
     rb.interactables.push({
-      x: 7 * T, y: 12 * T, w: 16, h: 32, reach: 12, label: 'Read the sign',
+      x: 7 * T, y: 12 * T, w: 16, h: 32, reach: 12, label: 'read the sign',
       action: { type: 'info', title: data.gallery.title, html: welcomeHTML(data) },
     });
     rb.add(text(data.gallery.museumName || 'EALC 145 MUSEUM', 192, 42, { color: '#f0c75a' }));
@@ -224,10 +224,10 @@ const Rooms = (() => {
     rb.fill(rb.W - 1, 12, 1, 2, 'e');
     rb.doors.push({
       x: (rb.W - 1) * T + 6, y: 12 * T, w: 10, h: 32, to: 'archive', spawn: 'from_lobby',
-      label: () => `► EXIT to the Bibliography Hall (${Game.visitedCount()}/${rooms.length} rooms visited)`,
+      label: '► EXIT',
     });
     rb.spawns.from_archive = { x: 28 * T + 4, y: 13 * T + 4, dir: 'left' };
-    rb.add({ type: 'image', key: 'exit-sign', x: 446, y: 189, ox: 0.5, oy: 1, depth: 19000 });
+    rb.add({ type: 'image', key: 'exit-sign', x: 446, y: 189, ox: 0.5, oy: 1, depth: 19000, tag: 'exit-sign' });
     rb.add(text('EXIT', 441, 183, { color: '#ffffff' }));
 
     // carpet "tree": trunk from the entrance, branches to each door and the exit
@@ -236,9 +236,9 @@ const Rooms = (() => {
     rb.seg(240, 208, (rb.W - 1) * T, 208, th.path.branch);
     rb.node(240, 120, 6);
 
-    // title board
+    // entrance sign (title board)
     const g = data.gallery;
-    const title = String(g.title || 'Gallery');
+    const title = Common.plain(data.lobby.entranceSign || g.title || '');
     const ci = title.indexOf(':');
     const lines = ci > 0 ? [title.slice(0, ci + 1).toUpperCase(), ...wrap(title.slice(ci + 1).trim(), 21)] : wrap(title, 21);
     const bh = 12 + lines.length * 11;
@@ -246,16 +246,36 @@ const Rooms = (() => {
     lines.forEach((ln, i) => rb.add(text(ln, 240, 50 + 11 + i * 11, { color: i === 0 && ci > 0 ? '#f0c75a' : '#f3ead2', depth: 20000 })));
     rb.block(9, 3, 12, Math.ceil((bh + 10) / T));
     rb.interactables.push({
-      x: 144, y: 50, w: 192, h: bh + 10, reach: 12, label: 'Read the gallery statement',
-      action: { type: 'info', title: g.title, html: statementHTML(data) },
+      x: 144, y: 50, w: 192, h: bh + 10, reach: 12, label: 'read the sign',
+      action: { type: 'info', title: data.lobby.entranceSign || g.title, html: statementHTML(data) },
     });
+
+    // welcome placard on a stand beside the entrance
+    if (data.lobby.welcomePlacard) {
+      rb.add({ type: 'canvas', key: 'welcome-stand', make: () => Sprites.board(28, 18), x: 12 * T + 8, y: 15 * T + 12, ox: 0.5, oy: 1 });
+      rb.block(12, 15);
+      rb.interactables.push({
+        x: 12 * T - 6, y: 14 * T + 6, w: 28, h: 22, reach: 12, label: 'read the welcome placard',
+        action: { type: 'info', title: g.title, html: `<p>${Common.fmt(data.lobby.welcomePlacard)}</p>` },
+      });
+    }
+
+    // the lobby cat (doesn't count toward the task list)
+    if (data.lobby.cat) {
+      rb.block(3, 15);
+      rb.add({ type: 'cat', x: 3 * T + 8, y: 16 * T - 1 });
+      rb.interactables.push({
+        x: 3 * T, y: 15 * T, w: 16, h: 16, reach: 12, raw: true, label: data.lobby.cat.prompt || '',
+        action: { type: 'cat' },
+      });
+    }
 
     // furniture
     [[80, 3], [400, 3]].forEach(([px, ty]) => { rb.block(Math.floor((px - 8) / T), ty, 2, 1); rb.add(img('plant', px, (ty + 1) * T)); });
     [[24, 15], [456, 15], [24, 3], [456, 3]].forEach(([px, ty]) => { rb.block(Math.floor(px / T), ty); rb.add(img('plant', px, (ty + 1) * T)); });
     [[5, 10], [23, 10]].forEach(([tx, ty]) => { rb.block(tx, ty, 2, 1); rb.add(img('bench', (tx + 1) * T, (ty + 1) * T)); });
 
-    rb.intro = { title: 'Lobby', text: 'Read the sign, then pick a doorway. Each room traces one story from its original to its modern versions.' };
+    rb.intro = null;
     return rb.finish();
   }
 
@@ -273,8 +293,10 @@ const Rooms = (() => {
   // ---------------------------------------------------------------------------
   function exhibit(data, roomDef) {
     const arts = data.artworks.filter((a) => a.room === roomDef.id);
-    const originals = arts.filter((a) => a.role === 'original');
-    const moderns = arts.filter((a) => a.role !== 'original');
+    const center = Common.centerpieceOf(data, roomDef.id);
+    // centerpiece first, then the other originals (placed beside it), then the modern works
+    const originals = [center, ...arts.filter((a) => a !== center && a.role === 'original')].filter(Boolean);
+    const moderns = arts.filter((a) => a !== center && a.role !== 'original');
     const pairs = Math.max(1, Math.ceil(moderns.length / 2));
     const W = 21, H = Math.max(15, 10 + pairs * 4);
     const rb = new RoomBuilder(roomDef.id, Common.plain(roomDef.name), roomDef.theme, W, H);
@@ -289,10 +311,10 @@ const Rooms = (() => {
 
     const addDisplay = (art, size, px, py) => {
       const d = Sprites.DISPLAY[size];
-      rb.add({ type: 'display', artId: art.id, size, x: px, y: py, depth: py + d.h });
+      rb.add({ type: 'display', artId: art.id, size, x: px, y: py, depth: py + d.h, comingSoon: art.comingSoon });
       rb.interactables.push({
         x: px, y: py, w: d.w, h: d.h, reach: 12,
-        label: (art.role === 'original' ? 'View the original: ' : 'View: ') + Common.plain(art.title),
+        label: 'view ' + Common.plain(art.title),
         action: { type: 'art', id: art.id },
       });
     };
@@ -333,6 +355,23 @@ const Rooms = (() => {
       rb.node(ex, by, 3);
       rb.node(CX, by, 3);
     });
+
+    // the room's character, placed as described in "position"
+    const ch = roomDef.character;
+    if (ch) {
+      const pos = String(ch.position || '').toLowerCase();
+      const ghost = Sprites.isGhost(roomDef.theme) || pos.includes('ghost') || pos.includes('float');
+      // "beside the centerpiece": next to the big pedestal; otherwise: in front of it, just off the painted path
+      const beside = pos.includes('beside') || pos.includes('next to');
+      const tx = beside ? 12 : 11, ty = beside ? 5 : 7;
+      const px = tx * T + 8, feetY = (ty + 1) * T - 2;
+      if (!ghost) rb.block(tx, ty);
+      rb.add({ type: 'character', key: Sprites.characterKey(roomDef.theme), x: px, y: feetY, ghost });
+      rb.interactables.push({
+        x: px - 8, y: feetY - 22, w: 16, h: 22, reach: 12, label: Common.plain(ch.prompt || ch.name || ''),
+        action: { type: 'talk', roomId: roomDef.id }, priority: 1,
+      });
+    }
 
     const decor = DECOR[roomDef.theme];
     if (decor) decor(rb, { W, H, CX });
@@ -419,7 +458,7 @@ const Rooms = (() => {
       rb.add(img('candle', x, y));
       rb.add(img('glow-warm', x, y - 10, { oy: 0.5, depth: 10001, blend: 'ADD', tween: 'flicker' }));
     });
-    rb.interactables.push({ x: 90, y: 50, w: 28, h: 30, reach: 14, label: 'Open the bibliography', action: { type: 'bib' } });
+    rb.interactables.push({ x: 90, y: 50, w: 28, h: 30, reach: 14, label: 'open the bibliography', action: { type: 'bib' } });
     rb.onEnter = 'finale';
     rb.intro = null;
     return rb.finish();

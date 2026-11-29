@@ -13,6 +13,7 @@ const Common = (() => {
   //   blank line -> new paragraph
   function fmt(s) {
     return esc(s)
+      .replace(/https?:\/\/[^\s<]+?(?=[.,;:)]?(\s|$|<))/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`)
       .replace(/\*(.+?)\*/g, '<em>$1</em>')
       .replace(/\n\s*\n/g, '</p><p>')
       .replace(/\n/g, '<br>');
@@ -49,8 +50,39 @@ const Common = (() => {
         'or a " quote mark inside text (write it as \\" instead).'
       );
     }
+    normalize(data);
     validate(data);
     return data;
+  }
+
+  // Accept a couple of equivalent shapes for exhibits.json so the game code can rely on one.
+  function normalize(data) {
+    data.gallery = data.gallery || {};
+    data.rooms = data.rooms || [];
+    data.artworks = data.artworks || [];
+    // works listed inside a room ("works": [...]) are moved into the shared artworks list
+    data.rooms.forEach((r) => {
+      (r.works || []).forEach((w) => data.artworks.push(Object.assign({ room: r.id }, w)));
+    });
+    data.artworks.forEach((a) => {
+      if (a.creatorDate === undefined) a.creatorDate = [a.creator, a.date].filter(Boolean).join(', ');
+      a.comingSoon = String(a.status || '').toLowerCase() === 'planned release';
+    });
+    // lobby text: "lobby": {...} if present, otherwise older field names
+    const lobby = data.lobby || {};
+    data.lobby = {
+      entranceSign: lobby.entranceSign || data.gallery.title || '',
+      welcomePlacard: lobby.welcomePlacard || data.gallery.welcome || '',
+      cat: lobby.cat || data.lobbyCat || null,
+    };
+    data.taskWindow = data.taskWindow || {};
+    data.bibliography = data.bibliography || [];
+  }
+
+  // The work on the big pedestal: "centerpiece": true, or else the room's first original.
+  function centerpieceOf(data, roomId) {
+    const arts = data.artworks.filter((a) => a.room === roomId);
+    return arts.find((a) => a.centerpiece) || arts.find((a) => a.role === 'original') || arts[0] || null;
   }
 
   function validate(data) {
@@ -68,11 +100,15 @@ const Common = (() => {
       if (!roomIds.has(a.room)) problems.push(`${where}: room "${a.room}" does not match any room id (${[...roomIds].join(', ')}).`);
       if (a.role !== 'original' && a.role !== 'modern') problems.push(`${where}: role must be "original" or "modern".`);
     });
+    data.rooms.forEach((r) => {
+      const n = data.artworks.filter((a) => a.room === r.id && a.centerpiece).length;
+      if (n > 1) problems.push(`room "${r.id}" has ${n} works marked "centerpiece": true (only the first is used).`);
+    });
     if (problems.length) {
       console.warn('exhibits.json problems:\n' + problems.join('\n'));
       data._problems = problems;
     }
   }
 
-  return { esc, fmt, plain, loadData };
+  return { esc, fmt, plain, loadData, centerpieceOf };
 })();

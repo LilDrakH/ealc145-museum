@@ -19,7 +19,27 @@
     <canvas id="minimap" width="132" height="78" aria-hidden="true"></canvas>
     <div id="prompt" class="pixel hidden"></div>
     <div id="toast" class="hidden"></div>
-    <div id="help" class="pixel">WASD / ARROWS: WALK &nbsp; E: LOOK &nbsp; ESC: CLOSE</div>
+    <div id="help" class="pixel">WASD / ARROWS: WALK &nbsp; E: LOOK / TALK &nbsp; T: TASKS &nbsp; ESC: CLOSE</div>
+  </div>
+
+  <!-- Task window (toggle with T); text comes from data/exhibits.json -> taskWindow -->
+  <aside id="tasks" class="hidden">
+    <button class="tasks-toggle pixel" aria-label="Show or hide tasks (T)"><span class="when-open">T ▾</span><span class="when-closed">T ▸</span></button>
+    <div class="tasks-body">
+      <p class="tasks-start"></p>
+      <ul class="tasks-list"></ul>
+      <p class="tasks-done pixel"></p>
+    </div>
+  </aside>
+
+  <!-- RPG dialogue box -->
+  <div id="dialogue" class="hidden" role="dialog" aria-live="polite">
+    <div class="dlg-portrait"><img alt=""></div>
+    <div class="dlg-main">
+      <div class="dlg-name pixel"></div>
+      <p class="dlg-text pixel"></p>
+      <span class="dlg-more pixel hidden">▼</span>
+    </div>
   </div>
 
   <!-- Touch controls (shown on phones/tablets) -->
@@ -50,7 +70,8 @@
       <p class="ts-course"></p>
       <ul class="ts-controls">
         <li><kbd>WASD</kbd> / <kbd>Arrows</kbd> walk</li>
-        <li><kbd>E</kbd> / <kbd>Space</kbd> / <kbd>Enter</kbd> look at an artwork</li>
+        <li><kbd>E</kbd> / <kbd>Space</kbd> / <kbd>Enter</kbd> look at an artwork or talk</li>
+        <li><kbd>T</kbd> show / hide your tasks</li>
         <li><kbd>Esc</kbd> close a panel</li>
       </ul>
       <button class="pixel">ENTER THE MUSEUM</button>

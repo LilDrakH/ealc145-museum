@@ -3,108 +3,191 @@
     "title": "Then and Now: Reimagining Chinese Stories Across Time",
     "museumName": "EALC 145 MUSEUM",
     "course": "EALC 145 · University of Southern California",
-    "curators": "[PLACEHOLDER: group member names]",
-    "statement": "[PLACEHOLDER: theme statement] Stories travel. A folk ballad, a historian's account, a novel or a ghost tale written centuries ago does not stay fixed; it is retold on the stage, in film, and now in video games. Each room in this gallery starts with an ORIGINAL work at its far end and traces how later artists kept, changed or added to it. The painted paths on the floor branch out from each original to its modern versions, like a family tree.",
+    "curators": "Derek Hua, Aiden Wei, David Flores",
+    "statement": "Stories don't stay the same. Every era retells the classics in its own way, keeping some parts, changing others, and adding new ones. In each room of this museum, you'll find an original work from our course readings at the center, with the modern films and games it inspired branching out from it. As you walk through, notice what each version keeps, what it changes, and what that says about the people who retold it.",
     "welcome": "Welcome to *Then and Now*. Walk up the path and through the doors to enter the museum."
   },
-
   "rooms": [
     {
       "id": "mulan",
       "name": "Mulan",
       "shortName": "MULAN",
       "theme": "mulan",
-      "description": "[PLACEHOLDER] From a Northern Dynasties folk ballad, to a Ming drama, to a Disney film: the daughter who goes to war in her father's place."
+      "description": "The story of a daughter who takes her father's place in the army has been retold for about 1,500 years. Each version asks the same question differently: what does it mean for Mulan to be a hero?",
+      "character": {
+        "name": "Mulan",
+        "position": "standing beside the centerpiece",
+        "prompt": "Talk to Mulan",
+        "lines": [
+          "Hello, traveler. I'm Mulan.",
+          "When the army's list came, my father's name was on it. He was too old to fight, and he had no grown son.",
+          "So I bought a horse, a saddle, a bridle and a whip at the markets and took his place.",
+          "I fought for twelve years, and no one ever learned I was a woman.",
+          "When the emperor offered me a high post, I asked only for a fast horse to carry me home.",
+          "Every era tells my story a little differently. Look around and see how they've changed me."
+        ]
+      }
     },
     {
       "id": "journey",
       "name": "Journey to the West",
       "shortName": "JOURNEY",
       "theme": "journey",
-      "description": "[PLACEHOLDER] The Monkey King's journey from a Ming novel and its woodblock prints to a 2013 film and a 2024 video game."
+      "description": "A sixteenth-century novel about a monk's pilgrimage to India and the rebellious Monkey King who protects him. Sun Wukong has become one of the most retold characters in Chinese culture, from woodblock prints to blockbuster films and video games.",
+      "character": {
+        "name": "Sun Wukong",
+        "position": "standing in front of the centerpiece",
+        "prompt": "Talk to Sun Wukong",
+        "lines": [
+          "Ha! Another visitor. I'm Sun Wukong, the Great Sage Equal to Heaven.",
+          "I was born from a stone on Flower Fruit Mountain and became king of the monkeys.",
+          "I learned seventy-two transformations and how to ride the clouds. Then I caused so much trouble in Heaven that the Buddha trapped me under a mountain for 500 years.",
+          "The monk Xuanzang freed me, and I protected him all the way to India to bring back the scriptures.",
+          "People keep turning me into heroes, villains and video game bosses. Go see which version you like best!"
+        ]
+      }
     },
     {
       "id": "qin",
       "name": "The First Emperor and Jing Ke",
       "shortName": "QIN",
       "theme": "qin",
-      "description": "[PLACEHOLDER] Sima Qian's history of the First Emperor and the assassin Jing Ke, the Terracotta Army, and Zhang Yimou's film Hero."
+      "description": "In 221 BCE, the King of Qin conquered the last of his rivals and declared himself the First Emperor of China. Years earlier, an assassin named Jing Ke came within reach of killing him. Two thousand years later, filmmakers and game designers are still arguing about whether the First Emperor was a tyrant or a unifier.",
+      "character": {
+        "name": "Qin Shi Huang",
+        "position": "standing in front of the centerpiece",
+        "prompt": "Talk to Qin Shi Huang",
+        "lines": [
+          "You stand before the First Emperor.",
+          "I was born Ying Zheng, king of the state of Qin, in an age when seven kingdoms fought without end.",
+          "In 221 BCE I conquered them all and united them under one ruler. I standardized our writing, our money and our measures.",
+          "Once, an assassin named Jing Ke came to my court with a dagger hidden in a map. He did not succeed.",
+          "Some call me a tyrant. Others call me the man who made China. Walk my halls and judge for yourself."
+        ]
+      }
     },
     {
       "id": "nie",
       "name": "Nie Xiaoqian",
       "shortName": "GHOST",
       "theme": "ghost",
-      "description": "[PLACEHOLDER] Pu Songling's ghost story of Nie Xiaoqian and its 1987 Hong Kong film adaptation, A Chinese Ghost Story."
+      "description": "A ghost trapped in an abandoned temple, a poor scholar who won't be tempted, and a swordsman who fights demons. Pu Songling's short tale has become the most famous Chinese ghost story on screen.",
+      "character": {
+        "name": "Nie Xiaoqian",
+        "position": "ghost, floating in front of the centerpiece",
+        "prompt": "Talk to Nie Xiaoqian",
+        "lines": [
+          "...You can see me? Most travelers only see the empty temple.",
+          "I'm Nie Xiaoqian. My bones lie buried here, beside the Lanruo Temple.",
+          "A demon forced me to lure travelers to their deaths. Then a scholar named Ning Caichen came, and he would not be tempted.",
+          "Instead of harming him, I warned him. With the help of the swordsman Yan Chixia, he carried my bones home and set me free.",
+          "People have retold my story as a romance, a horror film and a cartoon. I wonder which one is really me."
+        ]
+      }
     }
   ],
-
+  "lobbyCat": {
+    "prompt": "Press E to pet",
+    "bubble": "Meow!",
+    "text": "The cat stretches and goes back to sleep."
+  },
+  "taskWindow": {
+    "start": "Explore the four exhibit rooms and talk to the figure in each one.",
+    "complete": "All four stories heard. Head to the EXIT."
+  },
   "artworks": [
     {
       "id": "mulan-ballad",
       "room": "mulan",
       "role": "original",
+      "centerpiece": true,
       "title": "The Ballad of Mulan (Mulan shi 木蘭詩)",
-      "creator": "Anonymous",
-      "date": "c. 5th–6th century CE (Northern Dynasties)",
+      "creator": "Anonymous; course translation by Evelyn Shih",
+      "date": "Believed to have circulated during the Northern Wei dynasty (386–534 CE)",
       "medium": "Folk ballad (yuefu poem)",
       "image": "images/mulan/mulan-ballad.svg",
-      "caption": "[PLACEHOLDER caption] The earliest surviving telling of Mulan: a short folk ballad in which a young woman takes her father's place in the army, serves for years, and returns home to reveal who she is.",
-      "curatorNote": "[PLACEHOLDER] This is the root of the family tree. Note what the poem focuses on (duty to family, the return home) and what it leaves out (battle scenes, romance).",
-      "citation": "[PLACEHOLDER] \"The Ballad of Mulan.\" In *[Anthology title]*, translated by [Translator], [pages]. [City]: [Publisher], [Year]."
+      "caption": "When the army calls up her aging father, Mulan buys a horse, saddle, bridle and whip at the markets and goes in his place. She fights for twelve years without anyone discovering she is a woman. Offered a high government post, she turns it down and asks only to go home.",
+      "curatorNote": "The ballad is short and plain. Mulan's motive is duty to her family, not personal glory, and her return home is treated as the happy ending. She has no surname yet and no love story.",
+      "citation": "Anonymous. \"Mulan Poem.\" Translated by Evelyn Shih."
     },
     {
       "id": "mulan-xuwei",
       "room": "mulan",
       "role": "original",
       "title": "The Female Mulan Joins the Army in Place of Her Father (Ci Mulan tifu congjun)",
-      "creator": "Xu Wei (1521–1593)",
+      "creator": "Xu Wei (1521–1593); translated by Shiamin Kwa",
       "date": "Ming dynasty, 16th century",
-      "medium": "Zaju play, with Ming–Qing woodblock illustrations",
+      "medium": "Zaju play, from Xu Wei's collection *Four Cries of a Gibbon* (Si sheng yuan)",
       "image": "images/mulan/mulan-xuwei.svg",
-      "caption": "[PLACEHOLDER caption] Xu Wei's short play, part of his collection *Four Cries of a Gibbon*, adapts the ballad for the stage. Ming–Qing illustrated editions show Mulan in costume.",
-      "curatorNote": "[PLACEHOLDER] What does the play keep from the ballad? What does it change or add (for example, foot-binding, marriage at the end)?",
-      "citation": "[PLACEHOLDER] Xu Wei. \"The Female Mulan Joins the Army in Place of Her Father.\" In *[Anthology title]*, translated by [Translator]. [City]: [Publisher], [Year]. Illustration: [artist], [title], [date], [collection]."
+      "caption": "Xu Wei turned the ballad into a two-act play. He was the first to give Mulan the surname Hua, added comic scenes, and ended the story with her marriage to a scholar.",
+      "curatorNote": "Xu Wei keeps Mulan's success as a soldier but adds things his Ming audience cared about, including references to her bound feet and a marriage at the end. Her heroism is framed so it doesn't threaten the social order.",
+      "citation": "Xu Wei. \"The Female Mulan Joins the Army in Place of Her Father.\" Translated by Shiamin Kwa. In Shiamin Kwa and Wilt L. Idema, eds. and trans., *Mulan: Five Versions of a Classic Chinese Legend, with Related Texts*, 9–30. Indianapolis/Cambridge: Hackett Publishing Company, 2010."
+    },
+    {
+      "id": "mulan-hedazi",
+      "room": "mulan",
+      "role": "original",
+      "title": "Mulan, from the album *Gathering Gems of Beauty*",
+      "creator": "He Dazi",
+      "date": "Qing dynasty",
+      "medium": "Album leaf, ink and colors on silk; National Palace Museum, Taipei",
+      "image": "images/mulan/mulan-hedazi.svg",
+      "caption": "A Qing album painting of Mulan, from an album collecting portraits of famous women.",
+      "curatorNote": "Here Mulan becomes one of a set of celebrated women rather than the star of her own adventure.",
+      "citation": "He Dazi. *Mulan*. Album leaf from *Gathering Gems of Beauty*. Qing dynasty. Ink and colors on silk. National Palace Museum, Taipei. Image via World History Encyclopedia, September 8, 2020. https://www.worldhistory.org/image/12688/mulan/."
     },
     {
       "id": "mulan-disney",
       "room": "mulan",
       "role": "modern",
       "title": "Mulan",
-      "creator": "Walt Disney Feature Animation; dir. Tony Bancroft and Barry Cook",
-      "date": "1998",
-      "medium": "Animated feature film",
+      "creator": "Walt Disney Feature Animation; dir. Barry Cook and Tony Bancroft",
+      "date": "Released June 19, 1998",
+      "medium": "Animated musical film",
       "image": "images/mulan/mulan-disney.svg",
-      "caption": "[PLACEHOLDER caption] Disney's animated musical retells Mulan for a global audience.",
-      "curatorNote": "[PLACEHOLDER] Keeps: Mulan replacing her father. Changes: [your analysis]. Adds: [e.g. Mushu, a romance plot, a single climactic battle].",
-      "citation": "[PLACEHOLDER] Bancroft, Tony, and Barry Cook, dirs. *Mulan*. Burbank, CA: Walt Disney Pictures, 1998."
+      "caption": "Mulan disguises herself as a male soldier named \"Ping\" to take her father's place, with a small dragon named Mushu as her sidekick.",
+      "curatorNote": "Disney keeps the core plot of the ballad but shifts the motive from family duty to self-discovery. Mulan is fighting to prove who she really is, which reflects American ideas about individuality more than the ballad's focus on filial loyalty.",
+      "citation": "Cook, Barry, and Tony Bancroft, dirs. *Mulan*. Burbank, CA: Walt Disney Pictures, 1998."
     },
-
+    {
+      "id": "mulan-2020",
+      "room": "mulan",
+      "role": "modern",
+      "title": "Mulan (live action)",
+      "creator": "Walt Disney Pictures; dir. Niki Caro",
+      "date": "Released on Disney+ September 4, 2020",
+      "medium": "Live-action film",
+      "image": "images/mulan/mulan-2020.svg",
+      "caption": "A live-action remake of the 1998 film starring Liu Yifei, filmed in New Zealand and China. It drops the songs and Mushu and adds Xianniang, a witch played by Gong Li.",
+      "curatorNote": "The 2020 film pulls back toward the ballad's emphasis on loyalty and family, while adding a magical \"chi\" that makes Mulan exceptional from birth. It also drew criticism because most of the production team was not of Chinese descent, raising the question of who gets to retell this story.",
+      "citation": "Caro, Niki, dir. *Mulan*. Burbank, CA: Walt Disney Pictures, 2020. Disney+."
+    },
     {
       "id": "journey-monkey",
       "room": "journey",
       "role": "original",
-      "title": "Journey to the West (Xiyou ji 西遊記), selections from Monkey",
-      "creator": "Attributed to Wu Cheng'en (c. 1500–1582); trans. Arthur Waley as *Monkey*",
-      "date": "1592 (earliest surviving edition); Waley translation 1942",
-      "medium": "Novel, with Ming woodblock illustrations",
+      "centerpiece": true,
+      "title": "Journey to the West (Xiyou ji 西遊記), selections from *Monkey*",
+      "creator": "Traditionally attributed to Wu Cheng'en (c. 1500–1582); course translation by Arthur Waley, *Monkey*",
+      "date": "Published in the 1590s, Ming dynasty",
+      "medium": "Novel (100 chapters)",
       "image": "images/journey/journey-monkey.svg",
-      "caption": "[PLACEHOLDER caption] The Ming novel follows the monk Tripitaka and his disciples, led by the rebellious Monkey (Sun Wukong), on a pilgrimage to India to bring back Buddhist scriptures.",
-      "curatorNote": "[PLACEHOLDER] This is the root of the family tree. Point out the traits of Monkey that later versions keep (trickery, the staff, the 72 transformations) and the Buddhist frame of the story.",
-      "citation": "[PLACEHOLDER] Wu Cheng'en. *Monkey*. Translated by Arthur Waley. New York: Grove Press, [Year]. Illustration: [title], woodblock print, [edition, date], [collection]."
+      "caption": "Born from a stone, Sun Wukong learns magic, wreaks havoc in Heaven, and is trapped under a mountain for 500 years. He's freed to protect the monk Xuanzang (Tripitaka) on his journey west to bring Buddhist scriptures back to China.",
+      "curatorNote": "Monkey's early chapters are about pride and rebellion. The rest of the journey is about discipline: the trickster has to learn to serve something bigger than himself. That tension between freedom and control is what later versions keep coming back to.",
+      "citation": "Wu Cheng'en. *Monkey*. Translated by Arthur Waley."
     },
     {
-      "id": "journey-blackmyth",
+      "id": "journey-woodblock",
       "room": "journey",
-      "role": "modern",
-      "title": "Black Myth: Wukong",
-      "creator": "Game Science",
-      "date": "2024",
-      "medium": "Video game (action RPG)",
-      "image": "images/journey/journey-blackmyth.svg",
-      "caption": "[PLACEHOLDER caption] An action game in which the player, the \"Destined One,\" travels through landscapes drawn from the novel.",
-      "curatorNote": "[PLACEHOLDER] Keeps: [characters, places, monsters from the novel]. Changes: [the hero and the story frame]. Adds: [interactive combat, dark visual style].",
-      "citation": "[PLACEHOLDER] Game Science. *Black Myth: Wukong*. [Platform]. Shenzhen: Game Science, 2024."
+      "role": "original",
+      "title": "Woodblock illustrations, 1592 Shidetang edition",
+      "creator": "Anonymous illustrators; Shidetang publishing house of Jinling (Nanjing)",
+      "date": "1592",
+      "medium": "Woodblock print, cross-page illustrations; copy in the National Palace Museum, Taipei",
+      "image": "images/journey/journey-woodblock.svg",
+      "caption": "The earliest surviving 100-chapter edition of the novel. Only four copies are known to exist. Its two-page illustrations show key scenes, such as Wukong confronting Princess Iron Fan at Plantain Cave.",
+      "curatorNote": "These bold, rough-cut prints are some of the earliest images of Wukong that readers ever saw.",
+      "citation": "Wu Cheng'en. *Xinke chuxiang guanban dazi Xiyou ji* (Journey to the West). Jinling: Shidetang, 1592. National Palace Museum, Taipei."
     },
     {
       "id": "journey-conquering",
@@ -112,39 +195,79 @@
       "role": "modern",
       "title": "Journey to the West: Conquering the Demons",
       "creator": "Dir. Stephen Chow and Derek Kwok",
-      "date": "2013",
-      "medium": "Feature film",
+      "date": "Released February 2013",
+      "medium": "Fantasy comedy film",
       "image": "images/journey/journey-conquering.svg",
-      "caption": "[PLACEHOLDER caption] A comic fantasy film that imagines Tang Sanzang as a young demon hunter before the journey begins.",
-      "curatorNote": "[PLACEHOLDER] Keeps: [...]. Changes: [it becomes a prequel]. Adds: [a romance with the demon hunter Miss Duan, slapstick comedy].",
-      "citation": "[PLACEHOLDER] Chow, Stephen, and Derek Kwok, dirs. *Journey to the West: Conquering the Demons*. Hong Kong: Bingo Movie Development, 2013."
+      "caption": "A prequel showing Xuanzang as a clumsy young demon hunter before the pilgrimage begins. Huang Bo plays the Monkey King. The film became one of the highest-grossing Chinese-language films of its time.",
+      "curatorNote": "Chow flips the story's focus from Monkey to the monk, and adds a romance with the demon hunter Miss Duan. The Monkey King is a frightening, cunning villain here, showing the dangerous side of the character that the novel spends 100 chapters trying to tame.",
+      "citation": "Chow, Stephen, and Derek Kwok, dirs. *Journey to the West: Conquering the Demons* (Xiyou: Xiangmo pian). Bingo Movie Development, 2013."
     },
-
+    {
+      "id": "journey-blackmyth",
+      "room": "journey",
+      "role": "modern",
+      "title": "Black Myth: Wukong",
+      "creator": "Game Science",
+      "date": "Released August 20, 2024 (PlayStation 5, PC)",
+      "medium": "Video game (action RPG)",
+      "image": "images/journey/journey-blackmyth.svg",
+      "caption": "The player controls \"the Destined One,\" a monkey warrior traveling through a dark, detailed world built on the novel's characters and Chinese mythology.",
+      "curatorNote": "The game takes Wukong's story after the novel ends and turns it into a grim, cinematic quest. It shows how a sixteenth-century story can become a global hit and a point of national pride for Chinese game design.",
+      "citation": "Game Science. *Black Myth: Wukong*. Game Science, 2024. PlayStation 5 and PC."
+    },
+    {
+      "id": "journey-truefalse",
+      "room": "journey",
+      "role": "modern",
+      "status": "planned release",
+      "title": "Journey to the West: The True and False Monkey King (Xiyouji zhen jia Meihouwang)",
+      "creator": "Dir. Zhao Ji and Zhang Ke; Ruyi Films",
+      "date": "Planned for 2026 (new poster revealed June 16, 2026)",
+      "medium": "Animated film",
+      "image": "images/journey/journey-truefalse.svg",
+      "caption": "A little monkey is rescued, grows up and becomes Sun Wukong. Later, on the pilgrimage, Wukong fights a fierce battle with the Six-Eared Macaque, his exact double. Liu Xiao Ling Tong, who played Sun Wukong in the famous 1986 TV series, and Ma Dehua lead the cast. The project spent about ten years in development.",
+      "curatorNote": "This film adapts one of the novel's most famous episodes, the fight between the real and fake Monkey Kings (our optional course reading). Casting the actor from the 1986 TV series shows how one performance can become the \"official\" Wukong for generations of Chinese audiences. Since it hasn't come out yet, this placard shows the poster and notes it as an upcoming release.",
+      "citation": "Zhao Ji and Zhang Ke, dirs. *Journey to the West: The True and False Monkey King* (Xiyouji zhen jia Meihouwang). Ruyi Films. Planned release."
+    },
     {
       "id": "qin-annals",
       "room": "qin",
       "role": "original",
+      "centerpiece": true,
       "title": "Basic Annals of the First Emperor of Qin (Qin Shihuang benji)",
-      "creator": "Sima Qian (c. 145–86 BCE)",
-      "date": "c. 94 BCE, from the *Shiji* (Records of the Grand Historian)",
+      "creator": "Sima Qian (c. 145–86 BCE); course translation by Burton Watson",
+      "date": "Han dynasty, from the *Shiji* (Records of the Grand Historian), chapter 6",
       "medium": "Historical text",
       "image": "images/qin/qin-annals.svg",
-      "caption": "[PLACEHOLDER caption] Sima Qian's account of how King Zheng of Qin unified the warring states and became the First Emperor in 221 BCE.",
-      "curatorNote": "[PLACEHOLDER] This is the root of the family tree. How does Sima Qian portray the emperor?",
-      "citation": "[PLACEHOLDER] Sima Qian. \"Basic Annals of the First Emperor of Qin.\" In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson. New York: Columbia University Press, [Year]."
+      "caption": "Sima Qian's account of how the King of Qin conquered the last of his rivals and ruled as the First Emperor of China from 221 BCE.",
+      "curatorNote": "Sima Qian wrote under the Han dynasty, which replaced the Qin, so his First Emperor is harsh and arrogant. Almost every modern version is reacting to this portrait.",
+      "citation": "Sima Qian. \"The Basic Annals of the First Emperor of the Qin.\" In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson, 35–87. Hong Kong: Renditions; New York: Columbia University Press, 1993."
     },
     {
       "id": "qin-jingke",
       "room": "qin",
       "role": "original",
-      "title": "Biography of Jing Ke (from \"Biographies of the Assassins\")",
-      "creator": "Sima Qian (c. 145–86 BCE)",
-      "date": "c. 94 BCE, from the *Shiji*, chapter 86",
+      "title": "Biography of Jing Ke (from \"The Biographies of the Assassin-Retainers\")",
+      "creator": "Sima Qian (c. 145–86 BCE); course translation by Burton Watson",
+      "date": "Han dynasty, from the *Shiji*, chapter 86",
       "medium": "Historical text",
       "image": "images/qin/qin-jingke.svg",
-      "caption": "[PLACEHOLDER caption] The story of Jing Ke, sent by Prince Dan of Yan to assassinate the King of Qin in 227 BCE.",
-      "curatorNote": "[PLACEHOLDER] Which details (the map, the dagger, the farewell at the Yi River) reappear in later versions?",
-      "citation": "[PLACEHOLDER] Sima Qian. \"Biographies of the Assassins.\" In *Records of the Grand Historian*, translated by Burton Watson. New York: Columbia University Press, [Year]."
+      "caption": "Jing Ke, sent by the Crown Prince of Yan, tries to stab the King of Qin with a dagger hidden inside a rolled-up map, and fails.",
+      "curatorNote": "Even though he fails, Jing Ke is remembered as loyal and brave. His attempt on the king's life is the moment that Hero and The Emperor and the Assassin both retell.",
+      "citation": "Sima Qian. \"The Biography of Jing Ke\" (from \"The Biographies of the Assassin-Retainers\"). In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson, 223–37. Hong Kong: Renditions; New York: Columbia University Press, 1993."
+    },
+    {
+      "id": "qin-jiayi",
+      "room": "qin",
+      "role": "original",
+      "title": "The Transgressions of Qin (Guo Qin lun)",
+      "creator": "Jia Yi (201–169 BCE)",
+      "date": "Han dynasty",
+      "medium": "Political essay; course reading \"The Rise and Fall of the Qin Empire\"",
+      "image": "images/qin/qin-jiayi.svg",
+      "caption": "Jia Yi argues that the Qin emperors lost the support of the people through cruelty and ignorance, which is why their empire collapsed only fifteen years after unifying China.",
+      "curatorNote": "Almost every record we have about the Qin was written under the Han, the dynasty that replaced it. Jia Yi was a Han politician who had reasons to make the Qin look as bad as possible. His essay shaped how later generations saw the First Emperor, and it's the view that Hero pushes back against.",
+      "citation": "\"The Rise and Fall of the Qin Empire.\" Chapter 24 in *Hawai'i Reader in Traditional Chinese Culture*, edited by Victor H. Mair, Nancy S. Steinhardt, and Paul R. Goldin. Honolulu: University of Hawai'i Press, 2005."
     },
     {
       "id": "qin-terracotta",
@@ -152,12 +275,12 @@
       "role": "original",
       "title": "Terracotta Army",
       "creator": "Qin dynasty artisans",
-      "date": "c. 210 BCE",
-      "medium": "Fired clay sculpture, from the mausoleum of the First Emperor, Lintong, Xi'an",
+      "date": "Late 200s BCE; discovered March 1974",
+      "medium": "Life-size terracotta figures; Emperor Qinshihuang's Mausoleum Site Museum, Lintong, Xi'an; UNESCO World Heritage Site since 1987",
       "image": "images/qin/qin-terracotta.svg",
-      "caption": "[PLACEHOLDER caption] Thousands of life-size clay soldiers buried near the First Emperor's tomb, discovered in 1974.",
-      "curatorNote": "[PLACEHOLDER] The Terracotta Army is the material record behind the texts: how does it shape the way modern films picture the Qin?",
-      "citation": "[PLACEHOLDER] *Terracotta Army*. c. 210 BCE. Fired clay. Emperor Qinshihuang's Mausoleum Site Museum, Xi'an. Photograph by [photographer], [Year], [source/URL]."
+      "caption": "An army of clay soldiers, horses and chariots buried near the First Emperor's tomb to guard him in the afterlife. Each soldier has his own face.",
+      "curatorNote": "The texts tell us what Sima Qian thought of the emperor. The Terracotta Army shows what the emperor thought of himself: a ruler powerful enough to bring an army with him into death.",
+      "citation": "Emperor Qinshihuang's Mausoleum Site Museum. *Terracotta Army*. Qin dynasty, late 3rd century BCE. Lintong District, Xi'an, Shaanxi."
     },
     {
       "id": "qin-hero",
@@ -165,26 +288,65 @@
       "role": "modern",
       "title": "Hero (Yingxiong 英雄)",
       "creator": "Dir. Zhang Yimou",
-      "date": "2002",
-      "medium": "Feature film (wuxia)",
+      "date": "First released in China October 24, 2002",
+      "medium": "Wuxia (martial arts) film",
       "image": "images/qin/qin-hero.svg",
-      "caption": "[PLACEHOLDER caption] A wuxia film in which a nameless swordsman tells the King of Qin how he defeated three assassins, told in color-coded versions.",
-      "curatorNote": "[PLACEHOLDER] Keeps: [an assassin who gets close to the King of Qin]. Changes: [the assassin's final choice]. Adds: [the idea of \"all under heaven\", stylized color].",
-      "citation": "[PLACEHOLDER] Zhang Yimou, dir. *Hero*. Beijing: Beijing New Picture Film Co., 2002."
+      "caption": "A nameless swordsman (Jet Li) is invited before the King of Qin (Chen Daoming) to describe how he defeated three assassins. As the king questions his story, the truth turns out to be different. The film is loosely based on Jing Ke's assassination attempt.",
+      "curatorNote": "Hero reverses Sima Qian. The assassin chooses not to kill the king, deciding that unifying \"all under heaven\" is worth the cost. Many critics saw this as a defense of strong central rule, which makes it one of the most debated retellings in the room.",
+      "citation": "Zhang Yimou, dir. *Hero* (Yingxiong). 2002."
     },
-
+    {
+      "id": "qin-emperorassassin",
+      "room": "qin",
+      "role": "modern",
+      "title": "The Emperor and the Assassin (Jing Ke ci Qin wang)",
+      "creator": "Dir. Chen Kaige",
+      "date": "1998",
+      "medium": "Historical drama film",
+      "image": "images/qin/qin-emperorassassin.svg",
+      "caption": "Starring Gong Li as Lady Zhao, Zhang Fengyi as Jing Ke and Li Xuejian as Ying Zheng (the future First Emperor), the film follows Jing Ke's attempt on the king's life, based mainly on Sima Qian's account.",
+      "curatorNote": "Released four years before Hero, this film stays closer to the historical record and shows Ying Zheng growing more ruthless as he conquers. Putting the two films side by side shows how differently directors can read the same story.",
+      "citation": "Chen Kaige, dir. *The Emperor and the Assassin* (Jing Ke ci Qin wang). 1998."
+    },
+    {
+      "id": "qin-civ",
+      "room": "qin",
+      "role": "modern",
+      "title": "Civilization IV and Civilization VI",
+      "creator": "Firaxis Games; published by 2K",
+      "date": "Civilization IV released October 25, 2005; Civilization VI released October 21, 2016",
+      "medium": "Turn-based strategy video games",
+      "image": "images/qin/qin-civ.svg",
+      "caption": "In both games, players can lead China as Qin Shi Huang. In Civilization VI, he is the base-game leader of China and speaks in Mandarin using Classical Chinese vocabulary.",
+      "curatorNote": "Strategy games turn the First Emperor into a builder of walls and wonders. His legacy becomes a set of in-game bonuses, and the violence Sima Qian recorded mostly disappears. It's the most \"unifier\" version of him in the gallery.",
+      "citation": "Firaxis Games. *Sid Meier's Civilization IV*. 2K Games, 2005. / Firaxis Games. *Sid Meier's Civilization VI*. 2K, 2016."
+    },
     {
       "id": "nie-liaozhai",
       "room": "nie",
       "role": "original",
+      "centerpiece": true,
       "title": "Nie Xiaoqian (聶小倩)",
-      "creator": "Pu Songling (1640–1715)",
-      "date": "c. 1679 (collection completed); first printed 1766",
-      "medium": "Classical tale from *Strange Stories from a Chinese Studio* (Liaozhai zhiyi), with Qing illustrated editions",
+      "creator": "Pu Songling (1640–1715); course translation titled \"The Magic Sword and the Magic Bag\"",
+      "date": "Qing dynasty; circulated in handwritten copies, first published in 1766",
+      "medium": "Classical tale from *Strange Tales from a Chinese Studio* (Liaozhai zhiyi)",
       "image": "images/nie/nie-liaozhai.svg",
-      "caption": "[PLACEHOLDER caption] The scholar Ning Caichen stays at a ruined temple, where he meets Nie Xiaoqian, a ghost forced to lure men to their deaths.",
-      "curatorNote": "[PLACEHOLDER] This is the root of the family tree. Note how the tale ends (Xiaoqian lives with Ning's family) compared with the film.",
-      "citation": "[PLACEHOLDER] Pu Songling. \"Nie Xiaoqian.\" In *Strange Tales from a Chinese Studio*, translated by John Minford. London: Penguin, 2006. Illustration: [title], from [illustrated edition, date], [collection]."
+      "caption": "The scholar Ning Caichen stays at the deserted Lanruo Temple, where the ghost Nie Xiaoqian is forced by a demon to lure men to their deaths. Because Ning can't be tempted, she warns him instead. With the help of the swordsman Yan Chixia, Ning frees her and carries her bones home.",
+      "curatorNote": "Pu Songling's ghosts aren't meant to be terrifying. Xiaoqian is a victim who earns her way back into human life through loyalty and kindness. The story is as much about virtue as it is about the supernatural.",
+      "citation": "Pu Songling. \"The Magic Sword and the Magic Bag\" (\"Nie Xiaoqian\"). In *Strange Stories from a Chinese Studio*."
+    },
+    {
+      "id": "nie-1886",
+      "room": "nie",
+      "role": "original",
+      "title": "Illustration from *Xiangzhu Liaozhai zhiyi tuyong*",
+      "creator": "Illustrated, annotated edition of Liaozhai",
+      "date": "1886",
+      "medium": "Lithographic book illustration; Shanghai: Tongwen shuju",
+      "image": "images/nie/nie-1886.svg",
+      "caption": "A late-Qing edition that gave every tale its own illustration and poem, letting readers picture the ghosts and spirits for the first time.",
+      "curatorNote": "",
+      "citation": "Pu Songling. *Xiangzhu Liaozhai zhiyi tuyong* (Liaozhai, with Detailed Annotations and Illustrated Poems). Shanghai: Tongwen shuju, 1886."
     },
     {
       "id": "nie-ghoststory",
@@ -192,19 +354,95 @@
       "role": "modern",
       "title": "A Chinese Ghost Story (Sinnui yauwan 倩女幽魂)",
       "creator": "Dir. Ching Siu-tung; prod. Tsui Hark",
-      "date": "1987",
-      "medium": "Feature film",
+      "date": "Released July 18, 1987",
+      "medium": "Fantasy horror film",
       "image": "images/nie/nie-ghoststory.svg",
-      "caption": "[PLACEHOLDER caption] The Hong Kong fantasy film that made the story famous across East Asia.",
-      "curatorNote": "[PLACEHOLDER] Keeps: [the scholar, the ghost, the temple]. Changes: [the ending]. Adds: [the Taoist swordsman Yin Chik-ha, the Tree Demon, action effects].",
-      "citation": "[PLACEHOLDER] Ching Siu-tung, dir. *A Chinese Ghost Story*. Hong Kong: Film Workshop / Cinema City, 1987."
+      "caption": "Leslie Cheung plays Ning, a timid traveling tax collector, with Joey Wong as Nie Xiaoqian and Wu Ma as the Taoist swordsman Yan Chixia.",
+      "curatorNote": "The film turns a moral tale into a mix of romance, horror, comedy and martial arts, with flying swords and special effects. The love story moves to the center, and the ghost becomes a tragic romantic heroine. It made Nie Xiaoqian one of the most recognizable figures in Hong Kong cinema.",
+      "citation": "Ching Siu-tung, dir. *A Chinese Ghost Story* (Sinnui yauwan). Produced by Tsui Hark. Hong Kong: Cinema City and Film Workshop, 1987."
+    },
+    {
+      "id": "nie-animation1997",
+      "room": "nie",
+      "role": "modern",
+      "title": "A Chinese Ghost Story: The Tsui Hark Animation (Xiao Qian 小倩)",
+      "creator": "Dir. Andrew Chen; written and produced by Tsui Hark; animation by Triangle Staff",
+      "date": "Released July 31, 1997",
+      "medium": "Animated film",
+      "image": "images/nie/nie-animation1997.svg",
+      "caption": "A young debt collector named Ning travels into the world of ghosts and falls for Xiaoqian, while ghost hunters chase them both. The two try to reach the Reincarnation Gate so she can be reborn as a human.",
+      "curatorNote": "Tsui Hark retold his own 1987 hit as an anime-style cartoon for a younger audience. It keeps the bare bones of the story but turns it into a gentle teen romance full of cartoon ghosts and monsters, far from Pu Songling's moral tale.",
+      "citation": "Chen, Andrew, dir. *A Chinese Ghost Story: The Tsui Hark Animation* (Xiao Qian). Written and produced by Tsui Hark. Hong Kong: Film Workshop, 1997."
+    },
+    {
+      "id": "nie-remake2011",
+      "room": "nie",
+      "role": "modern",
+      "title": "A Chinese Ghost Story (2011 remake)",
+      "creator": "Dir. Wilson Yip",
+      "date": "Released April 2011",
+      "medium": "Fantasy film",
+      "image": "images/nie/nie-remake2011.svg",
+      "caption": "Louis Koo plays the demon hunter Yan Chixia, Liu Yifei plays Nie Xiaoqian, Yu Shaoqun plays the scholar Ning Caichen and Kara Hui plays the Tree Demon.",
+      "curatorNote": "The remake adds a backstory in which Xiaoqian once had a romance with Yan Chixia, turning the story into a love triangle. Liu Yifei, who plays Xiaoqian here, later starred in Disney's 2020 Mulan, a small link between two rooms of this museum.",
+      "citation": "Yip, Wilson, dir. *A Chinese Ghost Story*. 2011."
+    },
+    {
+      "id": "nie-animated2024",
+      "room": "nie",
+      "role": "modern",
+      "title": "Nie Xiaoqian (Xiaoqian 小倩)",
+      "creator": "Written and directed by Mao Qichao",
+      "date": "Opened in China December 6, 2024",
+      "medium": "Animated fantasy romance film",
+      "image": "images/nie/nie-animated2024.svg",
+      "caption": "Betrayed during her life, Nie Xiaoqian becomes a ghost imprisoned in Lanruo Temple by her \"grandmother.\" The scholar Ning Sheng, on his way to the capital for the exams, accidentally frees her and shows her the beauty of the human world, but she discovers things aren't so simple at the ghost market.",
+      "curatorNote": "This version gives Xiaoqian a backstory of betrayal and makes her the main character with her own goal: returning to the world of the living. It shifts the focus from the scholar's virtue to the ghost's own desires.",
+      "citation": "Mao Qichao, dir. *Nie Xiaoqian* (Xiaoqian). 2024."
+    },
+    {
+      "id": "nie-curioustales",
+      "room": "nie",
+      "role": "modern",
+      "title": "Curious Tales of a Temple (Liaozhai: Lanruo si)",
+      "creator": "Light Chaser Animation; Nie Xiaoqian segment dir. Zou Jing",
+      "date": "Released in China July 12, 2025",
+      "medium": "Animated anthology film",
+      "image": "images/nie/nie-curioustales.svg",
+      "caption": "Pu Songling himself falls into an old well at Lanruo Temple, where a frog and a turtle make him judge the stories they tell. The film retells five tales from Strange Tales from a Chinese Studio, including \"Nie Xiaoqian.\"",
+      "curatorNote": "This film makes the author part of the story, so Pu Songling ends up hearing his own tales retold. The director set the Nie Xiaoqian segment in a time of turmoil to add tension to the romance. It's a retelling that's openly about retelling, which fits the theme of this gallery.",
+      "citation": "Light Chaser Animation. *Curious Tales of a Temple* (Liaozhai: Lanruo si). Directed by Cui Yuemei, Huang Heyu, Liu Yilin, Liu Yuan, Xie Junwei, and Zou Jing. 2025."
     }
   ],
-
   "bibliography": [
-    "[PLACEHOLDER] Add any other sources you used (secondary articles, course readings, websites) here. Each entry is one line of text. Use *asterisks* for italics."
+    "Anonymous. \"Mulan Poem.\" Translated by Evelyn Shih.",
+    "Caro, Niki, dir. *Mulan*. Burbank, CA: Walt Disney Pictures, 2020. Disney+.",
+    "Chen, Andrew, dir. *A Chinese Ghost Story: The Tsui Hark Animation* (Xiao Qian). Written and produced by Tsui Hark. Hong Kong: Film Workshop, 1997.",
+    "Chen Kaige, dir. *The Emperor and the Assassin* (Jing Ke ci Qin wang). 1998.",
+    "Ching Siu-tung, dir. *A Chinese Ghost Story* (Sinnui yauwan). Produced by Tsui Hark. Hong Kong: Cinema City and Film Workshop, 1987.",
+    "Chow, Stephen, and Derek Kwok, dirs. *Journey to the West: Conquering the Demons* (Xiyou: Xiangmo pian). Bingo Movie Development, 2013.",
+    "Cook, Barry, and Tony Bancroft, dirs. *Mulan*. Burbank, CA: Walt Disney Pictures, 1998.",
+    "Emperor Qinshihuang's Mausoleum Site Museum. *Terracotta Army*. Qin dynasty, late 3rd century BCE. Lintong District, Xi'an, Shaanxi.",
+    "Firaxis Games. *Sid Meier's Civilization IV*. 2K Games, 2005.",
+    "Firaxis Games. *Sid Meier's Civilization VI*. 2K, 2016.",
+    "Game Science. *Black Myth: Wukong*. Game Science, 2024. PlayStation 5 and PC.",
+    "He Dazi. *Mulan*. Album leaf from *Gathering Gems of Beauty*. Qing dynasty. Ink and colors on silk. National Palace Museum, Taipei. Image via World History Encyclopedia, September 8, 2020. https://www.worldhistory.org/image/12688/mulan/.",
+    "Kwa, Shiamin, and Wilt L. Idema, eds. and trans. *Mulan: Five Versions of a Classic Chinese Legend, with Related Texts*. Indianapolis/Cambridge: Hackett Publishing Company, 2010.",
+    "Light Chaser Animation. *Curious Tales of a Temple* (Liaozhai: Lanruo si). Directed by Cui Yuemei, Huang Heyu, Liu Yilin, Liu Yuan, Xie Junwei, and Zou Jing. 2025.",
+    "Mao Qichao, dir. *Nie Xiaoqian* (Xiaoqian). 2024.",
+    "Pu Songling. \"The Magic Sword and the Magic Bag\" (\"Nie Xiaoqian\"). In *Strange Stories from a Chinese Studio*.",
+    "Pu Songling. *Xiangzhu Liaozhai zhiyi tuyong* (Liaozhai, with Detailed Annotations and Illustrated Poems). Shanghai: Tongwen shuju, 1886.",
+    "\"The Rise and Fall of the Qin Empire.\" Chapter 24 in *Hawai'i Reader in Traditional Chinese Culture*, edited by Victor H. Mair, Nancy S. Steinhardt, and Paul R. Goldin. Honolulu: University of Hawai'i Press, 2005.",
+    "Sima Qian. \"The Basic Annals of the First Emperor of the Qin.\" In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson, 35–87. Hong Kong: Renditions; New York: Columbia University Press, 1993.",
+    "Sima Qian. \"The Biography of Jing Ke\" (from \"The Biographies of the Assassin-Retainers\"). In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson, 223–37. Hong Kong: Renditions; New York: Columbia University Press, 1993.",
+    "Sima Qian. \"Letter in Reply to Ren An.\" In *Anthology of Chinese Literature*, 135–44.",
+    "Wu Cheng'en. *Monkey*. Translated by Arthur Waley.",
+    "Wu Cheng'en. *Xinke chuxiang guanban dazi Xiyou ji* (Journey to the West). Jinling: Shidetang, 1592. National Palace Museum, Taipei.",
+    "Xu Wei. \"The Female Mulan Joins the Army in Place of Her Father.\" Translated by Shiamin Kwa. In Kwa and Idema, *Mulan*, 9–30.",
+    "Yip, Wilson, dir. *A Chinese Ghost Story*. 2011.",
+    "Zhang Yimou, dir. *Hero* (Yingxiong). 2002.",
+    "Zhao Ji and Zhang Ke, dirs. *Journey to the West: The True and False Monkey King* (Xiyouji zhen jia Meihouwang). Ruyi Films. Planned release."
   ],
-
   "credits": [
     "Pixel art, sprites and game code: original work made for this project.",
     "Game engine: *Phaser 3* (MIT License), https://phaser.io.",

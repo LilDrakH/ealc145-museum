@@ -16,4 +16,6 @@ body.bib-page { overflow: auto; background: #1a120c; }
 .works { list-style: none; padding: 0; margin: 0; }
 .works li { font-family: var(--serif); font-size: 18px; line-height: 1.5; margin: 0 0 10px; padding-left: 2em; text-indent: -2em; }
 .credits li { font-size: 16px; }
+.works a { color: #a3202b; word-break: break-all; }
+#bib-content > .works { margin-top: 28px; }
 .err { white-space: pre-wrap; font: 15px/1.5 var(--sans); }

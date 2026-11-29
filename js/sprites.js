@@ -267,6 +267,180 @@ const Sprites = (() => {
     '.....k.....',
   ];
 
+  // ---- Room characters (original designs after traditional/historical depictions) ----
+  // Mulan: Ming-Qing print style soldier: bronze helmet with red plume, lamellar armour, spear.
+  const MULAN = [
+    '.......rr.......',
+    '......rrrr......',
+    '.......rr.......',
+    '......kkkk......',
+    '....kkGGGGkk....',
+    '...kGGGGGGGGk...',
+    '...kGgGGGGgGk...',
+    '..kGGGGGGGGGGk..',
+    '..kGhhhhhhhhGk..',
+    '..kGssessessGk..',
+    '..kGssssssssGk..',
+    '...kGssmmssGk...',
+    '.....kssssk.....',
+    '...kRAAAAAARk...',
+    '..kRAaAaAaAARk..',
+    '..kRAAAyyAAARk..',
+    '.ksRaAaAaAaARsk.',
+    '..kRrrrrrrrrRk..',
+    '..kRrArrrrArRk..',
+    '..kRrrrrrrrrRk..',
+    '...kRrrrrrrRk...',
+    '....kppkkppk....',
+    '....kbbkkbbk....',
+    '...kbbbkkbbbk...',
+  ];
+  const MULAN_PAL = { k: '#1e1418', r: '#c8282a', R: '#7a1418', G: '#a8843a', g: '#e3c06a', h: '#2a1a14', s: '#f0c49a', e: '#1e1418', m: '#c0504a', A: '#6e5a3a', a: '#9a8452', y: '#e3b341', p: '#3a2a20', b: '#2a1a14' };
+
+  // Sun Wukong: opera / woodblock style: golden circlet, red-and-yellow tunic, tiger-skin kilt, iron staff.
+  const WUKONG = [
+    '................',
+    '................',
+    '......kkkk......',
+    '....kkffffkk....',
+    '...kffffffffk...',
+    '..kffffffffffk..',
+    '..kyyyyyyyyyyk..',
+    '.kpkffffffffkpk.',
+    '.kpkfppppppfkpk.',
+    '..kkfpeppepfkk..',
+    '...kfppppppfk...',
+    '...kffpmmpffk...',
+    '....kffffffk....',
+    '...kYYrrrrYYk...',
+    '..kfYYrrrrYYfk..',
+    '..kfYrrrrrrYfk..',
+    '..kfkyyyyyykfk..',
+    '...kOoOoOoOok...',
+    '...kOOoOOoOOk...',
+    '....kOoOoOok....',
+    '....kffkkffk....',
+    '....kffkkffk....',
+    '....kbbkkbbk....',
+    '...kbbbkkbbbk...',
+  ];
+  const WUKONG_PAL = { k: '#1e1418', f: '#b07a3a', p: '#eab48a', y: '#f2c440', Y: '#e0b030', r: '#b8282a', O: '#e08a2a', o: '#2a1a10', e: '#1a1010', m: '#8a3020', b: '#1a1210' };
+
+  // Qin Shi Huang: Han-style imperial portrait: mianguan crown with bead strings, black robe with red trim.
+  const QIN = [
+    '.kkkkkkkkkkkkkk.',
+    '.kBBBBBBBBBBBBk.',
+    '.kkkkkkkkkkkkkk.',
+    '..y..kBBBBk..y..',
+    '..y.khhhhhhk.y..',
+    '..ykhsssssshky..',
+    '..ykssessesskyy.',
+    '..ykssssssssky..',
+    '..yksshhhhssky..',
+    '...kshhhhhhsk...',
+    '....kkhhhhkk....',
+    '...kRDDDDDDRk...',
+    '..kDDRDDDDRDDk..',
+    '.kDDDDRyyRDDDDk.',
+    '.kDDDDyyyyDDDDk.',
+    'kDDDDDDDDDDDDDDk',
+    'kDsDDDDDDDDDDsDk',
+    '.kDDDDDRRDDDDDk.',
+    '..kDDDDRRDDDDk..',
+    '..kDDDDRRDDDDk..',
+    '..kDDDDRRDDDDk..',
+    '..kRRRRRRRRRRk..',
+    '...kbbk..kbbk...',
+    '................',
+  ];
+  const QIN_PAL = { k: '#050507', B: '#1a1a22', D: '#30303e', R: '#a01c1c', y: '#d8a848', h: '#1a1210', s: '#e8c09a', e: '#1a1010', b: '#2a1a10' };
+
+  // Nie Xiaoqian: a pale ghost in white with long black hair; the robe fades away instead of feet.
+  const NIE = [
+    '................',
+    '......kkkk......',
+    '....kkhhhhkk....',
+    '...khhhhhhhhk...',
+    '...khhhhhhhhk...',
+    '..khhsssssshhk..',
+    '..khsesssseshk..',
+    '..khsssmmssshk..',
+    '..khhsssssshhk..',
+    '..khhwwwwwwhhk..',
+    '.khhwWwwwwWwhhk.',
+    '.khhwwwwwwwwhhk.',
+    '.khswwwwwwwwshk.',
+    '.khwwwwppwwwwhk.',
+    '.khwwwwwwwwwwhk.',
+    '..hwwwwwwwwwwh..',
+    '..hwwWwwwwWwwh..',
+    '..hwwwwwwwwwwh..',
+    '...wwwwwwwwww...',
+    '...w.wwwwww.w...',
+    '....wwwwwwww....',
+    '.....w.ww.w.....',
+    '......w..w......',
+    '................',
+  ];
+  const NIE_PAL = { k: '#2a2a3a', h: '#14121a', s: '#f4e6e0', e: '#1a1020', m: '#c06070', w: '#e8f4f0', W: '#bcd8d2', p: '#e0a0b0' };
+
+  const CHARACTERS = {
+    mulan: { rows: MULAN, pal: MULAN_PAL, prop: 'spear' },
+    journey: { rows: WUKONG, pal: WUKONG_PAL, prop: 'staff' },
+    qin: { rows: QIN, pal: QIN_PAL, prop: null },
+    ghost: { rows: NIE, pal: NIE_PAL, prop: null, ghost: true },
+  };
+
+  function character(theme) {
+    const def = CHARACTERS[theme] || CHARACTERS.qin;
+    const c = PX.canvas(20, 26), x = c.getContext('2d');
+    PX.drawStrings(x, def.rows.map(pad), def.pal, 0, 2, false, 16);
+    if (def.prop === 'spear') {
+      PX.rect(x, 16, 4, 1, 22, '#5a3a1a'); PX.rect(x, 17, 4, 1, 22, '#3a2410');
+      PX.rect(x, 16, 0, 2, 4, '#d8dce0'); PX.rect(x, 16, 0, 1, 1, '#1e1418'); PX.rect(x, 17, 0, 1, 1, '#1e1418');
+      PX.rect(x, 15, 5, 4, 2, '#c8282a');
+    } else if (def.prop === 'staff') {
+      PX.rect(x, 16, 1, 2, 24, '#6a1818');
+      PX.rect(x, 16, 1, 2, 3, '#f2c440'); PX.rect(x, 16, 22, 2, 3, '#f2c440');
+      PX.rect(x, 18, 1, 1, 24, '#1e1418');
+    }
+    return c;
+  }
+
+  // Small head-and-shoulders crop used as the dialogue portrait.
+  function portrait(theme) {
+    const def = CHARACTERS[theme] || CHARACTERS.qin;
+    const c = PX.canvas(16, 16), x = c.getContext('2d');
+    PX.drawStrings(x, def.rows.slice(def.rows[0].trim() === '' ? 1 : 0).slice(0, 16).map(pad), def.pal, 0, 0, false, 16);
+    return c;
+  }
+
+  // ---- Lobby cat (frames: tail swish x3, happy) ----
+  function cat(frame) {
+    const tails = [
+      [[13, 13.5], [15, 12.5], [16, 10.5], [16.5, 8.5]],
+      [[13, 13.5], [15, 12.5], [17, 11.5], [18, 9.5]],
+      [[13, 13.5], [15, 13.5], [17, 12.5], [18.5, 11.5]],
+    ];
+    const tail = tails[frame === 3 ? 1 : frame].map(([a, b]) => [a, b, 1.3]);
+    const c = PX.blob(20, 17, [[8.5, 11.5, 5], [8.5, 6.5, 4.3], [5.4, 3, 1.6], [11.6, 3, 1.6], ...tail], '#e0903a', '#3a2010', '#b8682a', '#f2b060');
+    const x = c.getContext('2d');
+    PX.ellipse(x, 8.5, 12, 2.2, 3, '#fbf2e2');
+    PX.rect(x, 6, 15, 2, 1, '#fbf2e2'); PX.rect(x, 9, 15, 2, 1, '#fbf2e2');
+    [[7, 3], [8, 3], [10, 3]].forEach(([a, b]) => PX.rect(x, a, b, 1, 1, '#b8682a'));
+    PX.rect(x, 5, 3, 1, 1, '#f0a0a0'); PX.rect(x, 11, 3, 1, 1, '#f0a0a0');
+    if (frame === 3) { // happy: ^ ^ eyes
+      PX.rect(x, 6, 6, 1, 1, '#2a1810'); PX.rect(x, 7, 5, 1, 1, '#2a1810');
+      PX.rect(x, 10, 5, 1, 1, '#2a1810'); PX.rect(x, 11, 6, 1, 1, '#2a1810');
+    } else {
+      PX.rect(x, 6, 6, 1, 2, '#2a1810'); PX.rect(x, 11, 6, 1, 2, '#2a1810');
+    }
+    PX.rect(x, 8, 8, 2, 1, '#e07080');
+    return c;
+  }
+
+  const HEART = ['.kk.kk.', 'krrkrrk', 'krwrrrk', 'krrrrrk', '.krrrk.', '..krk..', '...k...'];
+
   // ---------------- procedural sprites ----------------
   function banner() { // hanging wall banner, Mulan room
     const c = PX.canvas(12, 27), x = c.getContext('2d');
@@ -516,7 +690,19 @@ const Sprites = (() => {
     center: { w: 48, h: 48, frame: [2, 0, 44, 30], thumb: [4, 2, 40, 26], plinthY: 30 },
   };
 
-  function display(thumbCanvas, theme, size) {
+  function display(thumbCanvas, theme, size, comingSoon) {
+    const c = displayBase(thumbCanvas, theme, size);
+    if (comingSoon) { // amber "coming soon" corner ribbon
+      const x = c.getContext('2d');
+      const d = DISPLAY[size];
+      const [fx, fy, fw] = d.frame;
+      for (let i = 0; i < 9; i++) PX.rect(x, fx + fw - 9 + i, fy, 9 - i, 1, i % 3 === 1 ? '#fff1b8' : '#f0a020');
+      for (let i = 0; i < 9; i++) PX.rect(x, fx + fw - 1, fy + i, 1, 1, '#a86a10');
+    }
+    return c;
+  }
+
+  function displayBase(thumbCanvas, theme, size) {
     const d = DISPLAY[size];
     const c = PX.canvas(d.w, d.h), x = c.getContext('2d');
     const P = theme.pedestal;
@@ -577,11 +763,17 @@ const Sprites = (() => {
         return c;
       } catch (e) { /* fall through to placeholder */ }
     }
-    x.fillStyle = fallbackColor || '#666';
-    x.fillRect(0, 0, w, h);
-    x.fillStyle = 'rgba(255,255,255,0.6)';
-    x.fillRect(Math.floor(w / 2) - 1, Math.floor(h / 2) - 3, 2, 4);
-    x.fillRect(Math.floor(w / 2) - 1, Math.floor(h / 2) + 2, 2, 1);
+    // "image coming soon": a quiet little landscape icon instead of a picture
+    x.fillStyle = '#e9e0cc'; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#ddd2ba';
+    for (let i = -h; i < w; i += 4) for (let j = 0; j < h; j++) if (i + j >= 0 && i + j < w) x.fillRect(i + j, j, 1, 1);
+    const cx = Math.floor(w / 2), cy = Math.floor(h / 2);
+    x.fillStyle = '#b8ab90';
+    x.fillRect(cx - 6, cy - 4, 12, 9);
+    x.fillStyle = '#e9e0cc'; x.fillRect(cx - 5, cy - 3, 10, 7);
+    x.fillStyle = '#b8ab90';
+    x.fillRect(cx + 2, cy - 2, 2, 2);
+    for (let i = 0; i < 4; i++) x.fillRect(cx - 4 + i, cy + 3 - i, 1, i + 1), x.fillRect(cx + 3 - i, cy + 3 - i, 1, i + 1);
     return c;
   }
 
@@ -637,7 +829,16 @@ const Sprites = (() => {
     addCanvas(scene, 'mote', mote());
     addCanvas(scene, 'shadow', shadow());
     addCanvas(scene, 'exit-sign', exitSign());
+    addCanvas(scene, 'heart', PX.fromStrings(HEART, { k: '#3a0a10', r: '#e0304a', w: '#ffb0c0' }));
+    for (const theme of Object.keys(CHARACTERS)) addCanvas(scene, 'char-' + theme, character(theme));
+    const catSheet = PX.canvas(80, 17);
+    for (let i = 0; i < 4; i++) catSheet.getContext('2d').drawImage(cat(i), i * 20, 0);
+    const ct = addCanvas(scene, 'cat', catSheet);
+    for (let i = 0; i < 4; i++) ct.add(i, 0, i * 20, 0, 20, 17);
+    a.create({ key: 'cat-idle', frames: [0, 0, 1, 2, 1, 0, 0, 0].map((f) => ({ key: 'cat', frame: f })), frameRate: 5, repeat: -1 });
   }
 
-  return { T, registerAll, addCanvas, display, DISPLAY, thumbnail, loadImage, board, plaque };
+  function portraitURL(theme) { return portrait(theme).toDataURL(); }
+
+  return { T, registerAll, addCanvas, display, DISPLAY, thumbnail, loadImage, board, plaque, portraitURL, characterKey: (t) => 'char-' + (CHARACTERS[t] ? t : 'qin'), isGhost:(t) => !!(CHARACTERS[t] && CHARACTERS[t].ghost) };
 })();

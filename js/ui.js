@@ -2,8 +2,15 @@
 const UI = (() => {
   let data = null;
   let byId = {}, roomsById = {};
-  let isOpenFlag = false;
+  let isOpenFlag = false;      // placard overlay
+  let dlg = null;              // active dialogue state
+  let wasLocked = false;
+  let missing = new Set();
   const listeners = { open: [], close: [] };
+  function syncLock() {
+    const now = isOpenFlag || !!dlg;
+    if (now !== wasLocked) { wasLocked = now; (now ? listeners.open : listeners.close).forEach((f) => f()); }
+  }
   const $ = (s) => document.querySelector(s);
   const touch = { up: false, down: false, left: false, right: false, action: false };
   const isTouch = ('ontouchstart' in window) || window.matchMedia('(pointer: coarse)').matches;
@@ -17,8 +24,18 @@ const UI = (() => {
     $('#overlay').addEventListener('click', (e) => { if (e.target.id === 'overlay') close(); });
     $('#overlay .close').addEventListener('click', close);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isOpenFlag) { e.preventDefault(); close(); }
+      if (e.key === 'Escape' && isOpenFlag) { e.preventDefault(); close(); return; }
+      if (dlg) {
+        if (e.key === 'Escape') { e.preventDefault(); endDialogue(); }
+        else if (['e', 'E', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); if (!e.repeat) advanceDialogue(); }
+        return;
+      }
+      if ((e.key === 't' || e.key === 'T') && !isOpenFlag && !e.repeat) toggleTasks();
     });
+    $('#dialogue').addEventListener('click', () => advanceDialogue());
+    $('#tasks .tasks-toggle').addEventListener('click', toggleTasks);
+    try { if (localStorage.getItem('ealc145-tasks-hidden') === '1') $('#tasks').classList.add('collapsed'); } catch (e) { /* ignore */ }
+    buildTasks();
     setupTouch();
     if (d._problems && d._problems.length) {
       warn('Heads up: some entries in data/exhibits.json need fixing (they may not show up):\n• ' + d._problems.join('\n• '));
@@ -39,14 +56,15 @@ const UI = (() => {
       el.addEventListener('click', go);
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') go(e); });
     });
-    if (!isOpenFlag) { isOpenFlag = true; listeners.open.forEach((f) => f()); }
+    isOpenFlag = true;
+    syncLock();
   }
 
   function close() {
     if (!isOpenFlag) return;
     $('#overlay').classList.add('hidden');
     isOpenFlag = false;
-    listeners.close.forEach((f) => f());
+    syncLock();
   }
 
   function openArtwork(id) {
@@ -56,30 +74,35 @@ const UI = (() => {
     const theme = getTheme(room.theme);
     const F = Common.fmt, E = Common.esc;
     const badge = a.role === 'original' ? 'Original Work' : 'Modern Reimagining';
+    const isMissing = missing.has(a.id) || !a.image;
     const html = `
       <div class="room-tag">${F(room.name || '')}</div>
       <div class="placard-grid">
-        <figure class="art-frame">
+        <figure class="art-frame ${isMissing ? 'missing' : ''}">
+          ${a.comingSoon ? '<div class="soon-ribbon pixel">Coming soon</div>' : ''}
           <a href="${E(a.image)}" target="_blank" rel="noopener" title="Open full-size image">
-            <img src="${E(a.image)}" alt="${E(a.alt || Common.plain(a.title))}" onerror="this.closest('figure').classList.add('missing')">
+            ${isMissing ? '' : `<img src="${E(a.image)}" alt="${E(a.alt || Common.plain(a.title))}" onerror="this.closest('figure').classList.add('missing')">`}
           </a>
-          <div class="missing-note">Image not found:<br><code>${E(a.image)}</code></div>
+          <div class="missing-note"><span class="pixel">Image coming soon</span></div>
           <figcaption><a href="${E(a.image)}" target="_blank" rel="noopener">Open full-size image ↗</a></figcaption>
         </figure>
         <div class="label">
-          <div class="badge ${a.role === 'original' ? 'original' : 'modern'}">${badge}</div>
+          <div class="badges">
+            <span class="badge ${a.role === 'original' ? 'original' : 'modern'}">${badge}</span>
+            ${a.comingSoon ? '<span class="badge soon">Coming soon</span>' : ''}
+          </div>
           <h2 class="art-title">${F(a.title)}</h2>
-          <p class="creator">${F(a.creator)}</p>
-          <p class="meta">${[a.date, a.medium].filter(Boolean).map(F).join(' &middot; ')}</p>
-          <p class="caption">${F(a.caption)}</p>
-          <section class="note">
+          ${a.creatorDate ? `<p class="creator">${F(a.creatorDate)}</p>` : ''}
+          ${a.medium ? `<p class="meta">${F(a.medium)}</p>` : ''}
+          ${a.caption ? `<p class="caption">${F(a.caption)}</p>` : ''}
+          ${String(a.curatorNote || '').trim() ? `<section class="note">
             <h3>Curator's Note</h3>
             <p>${F(a.curatorNote)}</p>
-          </section>
-          <section class="citation">
+          </section>` : ''}
+          ${a.citation ? `<section class="citation">
             <h4>Citation</h4>
             <p>${F(a.citation)}</p>
-          </section>
+          </section>` : ''}
         </div>
       </div>
       ${a.role === 'original' ? diagram(a) : backlink(a)}`;
@@ -112,7 +135,11 @@ const UI = (() => {
       return `<g class="node ${a.id === current.id ? 'current' : ''} ${a.role}" data-open="${E(a.id)}" tabindex="0" role="button" aria-label="${E(t)}">
         <clipPath id="${clip}"><rect x="${cx - NW / 2 + 6}" y="${cy - NH / 2 + 6}" width="${NW - 12}" height="${NH - 36}" rx="3"/></clipPath>
         <rect class="box" x="${cx - NW / 2}" y="${cy - NH / 2}" width="${NW}" height="${NH}" rx="6"/>
-        <image href="${E(a.image)}" x="${cx - NW / 2 + 6}" y="${cy - NH / 2 + 6}" width="${NW - 12}" height="${NH - 36}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})"/>
+        ${missing.has(a.id) || !a.image
+          ? `<rect class="noimg" x="${cx - NW / 2 + 6}" y="${cy - NH / 2 + 6}" width="${NW - 12}" height="${NH - 36}" rx="3"/>
+             <text x="${cx}" y="${cy - NH / 2 + 41}" text-anchor="middle" class="t3">Image coming soon</text>`
+          : `<image href="${E(a.image)}" x="${cx - NW / 2 + 6}" y="${cy - NH / 2 + 6}" width="${NW - 12}" height="${NH - 36}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clip})"/>`}
+        ${a.comingSoon ? `<rect class="soon" x="${cx + NW / 2 - 62}" y="${cy - NH / 2 - 8}" width="66" height="16" rx="3"/><text x="${cx + NW / 2 - 29}" y="${cy - NH / 2 + 4}" text-anchor="middle" class="t4">Coming soon</text>` : ''}
         <text x="${cx}" y="${cy + NH / 2 - 17}" text-anchor="middle" class="t1">${E(short)}</text>
         <text x="${cx}" y="${cy + NH / 2 - 5}" text-anchor="middle" class="t2">${E(date)}</text>
       </g>`;
@@ -152,21 +179,29 @@ const UI = (() => {
   function setRoomLabel(name) { $('#room-label').textContent = name; }
 
   let lastPrompt = null;
-  function setPrompt(textStr, isAction) {
-    const key = textStr ? textStr + (isAction ? '1' : '0') : null;
+  // "Press E to <label>". raw = the label already is the full prompt (e.g. the cat's "Press E to pet").
+  function setPrompt(textStr, isAction, raw) {
+    const key = textStr ? textStr + (isAction ? '1' : '0') + (raw ? 'r' : '') : null;
     if (key === lastPrompt) return;
     lastPrompt = key;
     const el = $('#prompt');
     if (!textStr) { el.classList.add('hidden'); return; }
-    const k = isTouch ? 'Tap A' : 'Press E';
-    el.innerHTML = isAction ? `<span class="key">${k}</span> ${Common.esc(textStr)}` : Common.esc(textStr);
+    if (isAction && raw) {
+      const m = /^(press\s+e)(\s+.*)?$/i.exec(textStr);
+      const k = isTouch ? 'Tap A' : (m ? m[1] : 'E');
+      el.innerHTML = `<span class="key">${Common.esc(k)}</span>${Common.esc(m ? (m[2] || '') : ' ' + textStr)}`;
+    } else if (isAction) {
+      el.innerHTML = `<span class="key">${isTouch ? 'Tap A' : 'Press E'}</span> to ${Common.esc(textStr)}`;
+    } else {
+      el.innerHTML = Common.esc(textStr);
+    }
     el.classList.remove('hidden');
   }
 
   let toastTimer = null;
   function toast(title, body, ms = 4200) {
     const el = $('#toast');
-    el.innerHTML = `<strong>${Common.esc(title)}</strong>${body ? `<span>${Common.esc(body)}</span>` : ''}`;
+    el.innerHTML = `${title ? `<strong>${Common.esc(title)}</strong>` : ''}${body ? `<span>${Common.esc(body)}</span>` : ''}`;
     el.classList.remove('hidden');
     el.classList.add('show');
     clearTimeout(toastTimer);
@@ -244,13 +279,98 @@ const UI = (() => {
       b.addEventListener('pointercancel', off);
     });
     const a = pad.querySelector('[data-action]');
-    a.addEventListener('pointerdown', (e) => { e.preventDefault(); touch.action = true; });
+    a.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (dlg) advanceDialogue(); else if (!isOpenFlag) touch.action = true;
+    });
   }
 
   function consumeAction() { const v = touch.action; touch.action = false; return v; }
 
+  // ------------------------------------------------------------ dialogue
+  function openDialogue(opts) {
+    if (!opts.lines || !opts.lines.length) { if (opts.onClose) opts.onClose(); return; }
+    dlg = Object.assign({ i: 0, shown: 0, timer: null }, opts);
+    const box = $('#dialogue');
+    box.querySelector('.dlg-name').textContent = opts.name || '';
+    const img = box.querySelector('.dlg-portrait img');
+    img.src = opts.portrait || '';
+    box.querySelector('.dlg-portrait').classList.toggle('ghost', !!opts.ghost);
+    box.style.setProperty('--accent', opts.accent || '#a3202b');
+    box.classList.remove('hidden');
+    $('#prompt').classList.add('hidden'); lastPrompt = null;
+    syncLock();
+    typeLine();
+  }
+
+  function typeLine() {
+    const line = dlg.lines[dlg.i];
+    const textEl = $('#dialogue .dlg-text');
+    $('#dialogue .dlg-more').classList.add('hidden');
+    dlg.shown = 0;
+    clearInterval(dlg.timer);
+    dlg.timer = setInterval(() => {
+      dlg.shown += 1;
+      textEl.textContent = line.slice(0, dlg.shown);
+      if (dlg.shown >= line.length) finishLine();
+    }, 28);
+  }
+
+  function finishLine() {
+    clearInterval(dlg.timer);
+    $('#dialogue .dlg-text').textContent = dlg.lines[dlg.i];
+    dlg.shown = dlg.lines[dlg.i].length;
+    $('#dialogue .dlg-more').classList.remove('hidden');
+  }
+
+  function advanceDialogue() {
+    if (!dlg) return;
+    if (dlg.shown < dlg.lines[dlg.i].length) { finishLine(); return; } // first press: show the whole line
+    dlg.i += 1;
+    if (dlg.i >= dlg.lines.length) endDialogue(); else typeLine();
+  }
+
+  function endDialogue() {
+    if (!dlg) return;
+    clearInterval(dlg.timer);
+    const done = dlg.onClose;
+    dlg = null;
+    $('#dialogue').classList.add('hidden');
+    syncLock();
+    if (done) done();
+  }
+
+  // ------------------------------------------------------------ task window
+  function buildTasks() {
+    const tw = data.taskWindow || {};
+    const people = data.rooms.filter((r) => r.character);
+    $('#tasks .tasks-start').textContent = Common.plain(tw.start || '');
+    $('#tasks .tasks-list').innerHTML = people.map((r) =>
+      `<li data-room="${Common.esc(r.id)}"><span class="box"></span>${Common.esc(Common.plain(r.character.name))}</li>`).join('');
+    $('#tasks .tasks-done').textContent = Common.plain(tw.complete || '');
+    $('#tasks').classList.toggle('hidden', !people.length);
+  }
+
+  function updateTasks(talked) {
+    if (!data) return;
+    let all = true;
+    $('#tasks .tasks-list').querySelectorAll('li').forEach((li) => {
+      const on = talked.has(li.getAttribute('data-room'));
+      li.classList.toggle('done', on);
+      if (!on) all = false;
+    });
+    $('#tasks').classList.toggle('complete', all);
+  }
+
+  function toggleTasks() {
+    const el = $('#tasks');
+    el.classList.toggle('collapsed');
+    try { localStorage.setItem('ealc145-tasks-hidden', el.classList.contains('collapsed') ? '1' : '0'); } catch (e) { /* ignore */ }
+  }
+
   return {
-    init, openArtwork, openInfo, close, isOpen: () => isOpenFlag,
+    init, openArtwork, openInfo, close, isOpen: () => isOpenFlag || !!dlg,
+    openDialogue, updateTasks, setMissingImages: (s) => { missing = s; },
     onOpen: (f) => listeners.open.push(f), onClose: (f) => listeners.close.push(f),
     setRoomLabel, setPrompt, toast, warn, fatal, drawMinimap, touch, consumeAction, isTouch,
   };
