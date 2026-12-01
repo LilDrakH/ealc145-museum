@@ -72,6 +72,8 @@ Each artwork looks like this:
 | `relationship` | Optional label shown as the badge, e.g. `"DIRECT ADAPTATION"`. Without it the badge says Original Work / Modern Reimagining. |
 | `videoUrl` | Optional YouTube link. Adds a "▶ Watch clip" button to the placard (the video only loads when clicked). |
 | `videoStart`, `videoEnd` | Optional, in seconds (e.g. `133` = 2:13), to play only part of the video. |
+| `imageCredit` | Where the picture came from. Shown under the image on the placard and listed under "Image Credits" on the bibliography page. |
+| `alt` | Optional description of the picture for screen readers (defaults to the title). |
 
 **Formatting:** wrap a title in `*asterisks*` to make it *italic* (use this for book and film titles in
 citations). A blank line inside the text (`\n\n`) starts a new paragraph.

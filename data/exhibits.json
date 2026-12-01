@@ -159,9 +159,12 @@
       "creator": "Xu Wei (1521–1593); translated by Shiamin Kwa",
       "date": "Ming dynasty, 16th century",
       "medium": "Zaju play, from Xu Wei's collection *Four Cries of a Gibbon* (Si sheng yuan)",
-      "image": "images/mulan/mulan-xuwei.svg",
-      "caption": "Xu Wei turned the ballad into a two-act play. He was the first to give Mulan the surname Hua, added comic scenes, and ended the story with her marriage to a scholar.",
-      "curatorNote": "Xu Wei keeps Mulan's success as a soldier but adds things his Ming audience cared about, including references to her bound feet and a marriage at the end. Her heroism is framed so it doesn't threaten the social order.",
+      "image": "images/mulan/xu-wei-portrait.jpg",
+      "imageCredit": "Anonymous, portrait of Xu Wei, Ming dynasty. Shanghai Museum. Public domain, via Wikimedia Commons.",
+      "alt": "Anonymous Ming-dynasty portrait of Xu Wei (Shanghai Museum)",
+      "relationship": "DRAMATIC ADAPTATION",
+      "caption": "Ming-dynasty writer Xu Wei turned the short ballad into *The Female Mulan Joins the Army in Place of Her Father*, a two-act zaju play included in his collection *Four Cries of a Gibbon*. The basic story is unchanged: Mulan takes her aging father's place in the army, serves for years in disguise, and returns home. Yet Xu Wei fills in much of what the ballad leaves out. He gives Mulan the surname Hua for the first time, adds comic scenes suited to the stage, and ends the story with her marriage to a scholar.",
+      "curatorNote": "These additions show the story being adjusted to the expectations of a Ming audience. Before she can put on soldiers' boots, Xu Wei's Mulan must unbind her feet, a detail the ancient ballad never needed, and her adventure concludes in a proper marriage. Her military success is preserved, but it is framed so that it does not threaten the social order: once the war ends, she returns to a conventional woman's life. Where the ballad leaves gender as an open question, the play answers it by placing Mulan firmly back in her expected role.",
       "citation": "Xu Wei. \"The Female Mulan Joins the Army in Place of Her Father.\" Translated by Shiamin Kwa. In Shiamin Kwa and Wilt L. Idema, eds. and trans., *Mulan: Five Versions of a Classic Chinese Legend, with Related Texts*, 9–30. Indianapolis/Cambridge: Hackett Publishing Company, 2010."
     },
     {
@@ -172,10 +175,12 @@
       "creator": "He Dazi",
       "date": "Qing dynasty",
       "medium": "Album leaf, ink and colors on silk; National Palace Museum, Taipei",
-      "image": "images/mulan/mulan-hedazi.svg",
-      "caption": "A Qing album painting of Mulan, from an album collecting portraits of famous women.",
-      "curatorNote": "Here Mulan becomes one of a set of celebrated women rather than the star of her own adventure.",
-      "citation": "He Dazi. *Mulan*. Album leaf from *Gathering Gems of Beauty*. Qing dynasty. Ink and colors on silk. National Palace Museum, Taipei. Image via World History Encyclopedia, September 8, 2020. https://www.worldhistory.org/image/12688/mulan/."
+      "image": "images/mulan/he-dazi-mulan.jpg",
+      "imageCredit": "He Dazi, *Gathering Gems of Beauty* (Mulan of Liang), Qing dynasty. National Palace Museum, Taipei. Public domain, via Wikimedia Commons.",
+      "relationship": "VISUAL REINTERPRETATION",
+      "caption": "This Qing-dynasty album leaf by He Dazi comes from *Gathering Gems of Beauty*, an album of paintings of celebrated women from Chinese history and legend, now in the National Palace Museum in Taipei. Painted in ink and colors on silk, it presents Mulan as one figure in this collection of admired women.",
+      "curatorNote": "Placing Mulan in an album of exemplary women changes how her story is read. In the ballad she is the hero of her own adventure; here she becomes one example in a gallery of famous women, valued alongside others as a model to be admired. The painting also has to settle a question the poem never answers: what Mulan should look like. Every visual version of her, from album leaves to animated films, must decide how to present a woman whose story depends on being mistaken for a man.",
+      "citation": "He Dazi. *Mulan of Liang*. Leaf from the album *Gathering Gems of Beauty* (Hua lizhu cuixiu). Qing dynasty. Ink and colors on silk. National Palace Museum, Taipei."
     },
     {
       "id": "mulan-disney",
@@ -218,7 +223,7 @@
       "relationship": "LITERARY REIMAGINING",
       "caption": "Maxine Hong Kingston’s The Woman Warrior blends autobiography, family memory, mythology, and storytelling to examine the intersecting identities of being female, Chinese, immigrant, and American. In the chapter “White Tigers,” Kingston imagines herself living through a version of the Fa Mu Lan story, transforming the inherited woman warrior into a fantasy through which she can confront oppression and imagine female power.",
       "curatorNote": "Kingston is not simply retelling the Mulan poem. Her Fa Mu Lan story deliberately combines the Mulan tradition with other Chinese legends and with the narrator’s own experience. Mulan therefore becomes a model that can be rewritten rather than faithfully preserved. The filial daughter who takes her father’s place in battle is transformed into a figure through whom a Chinese American woman can think about gender, racial identity, family stories, anger, and her own ability to speak.",
-      "citation": ""
+      "citation": "Kingston, Maxine Hong. *The Woman Warrior: Memoirs of a Girlhood among Ghosts*. New York: Alfred A. Knopf, 1976."
     },
     {
       "id": "journey-monkey",
@@ -230,6 +235,7 @@
       "date": "Published in the 1590s, Ming dynasty",
       "medium": "Novel (100 chapters)",
       "image": "images/journey/journey-to-the-west.jpg",
+      "imageCredit": "*Journey to the West*, Shidetang edition, Jinling, 1592: Sun Wukong and Princess Iron Fan at Plantain Cave. National Palace Museum, Taipei. Public domain, via Wikimedia Commons.",
       "relationship": "ORIGINAL WORK",
       "caption": "Journey to the West developed from the historical pilgrimage of the Tang monk Xuanzang, who traveled to India in search of Buddhist scriptures. Over centuries, that journey was transformed into a fantastic narrative filled with demons, gods, magical weapons, and supernatural companions. Its most famous character is Sun Wukong, the Monkey King, who begins as an immensely powerful but undisciplined rebel. After seeking immortality and challenging the authority of Heaven, Wukong is defeated by the Buddha and later becomes one of Xuanzang’s protectors on the journey west.",
       "curatorNote": "Our course readings presented two ways of understanding the novel. Hu Shi emphasizes its humor, satire, and entertainment, while Anthony Yu argues that these qualities coexist with serious religious meaning. Wukong’s journey is therefore not only a sequence of adventures: it can also be read as a process of cultivation in which enormous power must be disciplined and attachments, pride, and desire must gradually be overcome. Later works have repeatedly preserved Wukong while giving that process of “cultivation” very different meanings.",
@@ -243,9 +249,11 @@
       "creator": "Anonymous illustrators; Shidetang publishing house of Jinling (Nanjing)",
       "date": "1592",
       "medium": "Woodblock print, cross-page illustrations; copy in the National Palace Museum, Taipei",
-      "image": "images/journey/journey-woodblock.svg",
-      "caption": "The earliest surviving 100-chapter edition of the novel. Only four copies are known to exist. Its two-page illustrations show key scenes, such as Wukong confronting Princess Iron Fan at Plantain Cave.",
-      "curatorNote": "These bold, rough-cut prints are some of the earliest images of Wukong that readers ever saw.",
+      "image": "images/journey/shidetang-1592-page.jpg",
+      "imageCredit": "*Journey to the West*, Shidetang edition, Jinling, 1592 (single page). National Palace Museum, Taipei. Public domain, via Wikimedia Commons.",
+      "relationship": "ILLUSTRATED EDITION",
+      "caption": "The 1592 edition of *Journey to the West*, printed by the Shidetang publishing house in Jinling (Nanjing), is the earliest surviving complete 100-chapter edition of the novel. A copy is held in the National Palace Museum in Taipei. Alongside the text, the edition includes woodblock illustrations that stretch across two facing pages, showing key moments of the story, such as Wukong's confrontation with Princess Iron Fan at Plantain Cave.",
+      "curatorNote": "These illustrations show that the novel's afterlife began almost as soon as it was printed. Long before film, television, or games, woodcarvers had to decide how a monkey who could transform into anything should look on the page. Their bold, roughly cut images are among the earliest pictures of Sun Wukong that readers ever saw, and they made the novel a visual experience as well as a text. Every later image of the Monkey King, from opera makeup to video-game character design, continues this work of giving the character a form.",
       "citation": "Wu Cheng'en. *Xinke chuxiang guanban dazi Xiyou ji* (Journey to the West). Jinling: Shidetang, 1592. National Palace Museum, Taipei."
     },
     {
@@ -256,9 +264,11 @@
       "creator": "Dir. Stephen Chow and Derek Kwok",
       "date": "Released February 2013",
       "medium": "Fantasy comedy film",
-      "image": "images/journey/journey-conquering.svg",
-      "caption": "A prequel showing Xuanzang as a clumsy young demon hunter before the pilgrimage begins. Huang Bo plays the Monkey King. The film became one of the highest-grossing Chinese-language films of its time.",
-      "curatorNote": "Chow flips the story's focus from Monkey to the monk, and adds a romance with the demon hunter Miss Duan. The Monkey King is a frightening, cunning villain here, showing the dangerous side of the character that the novel spends 100 chapters trying to tame.",
+      "image": "images/journey/conquering-the-demons.jpg",
+      "imageCredit": "Theatrical release poster, *Journey to the West: Conquering the Demons* (Edko Films), via Wikipedia.",
+      "relationship": "CINEMATIC REIMAGINING",
+      "caption": "Stephen Chow and Derek Kwok's *Journey to the West: Conquering the Demons* is a prequel set before the pilgrimage begins. Xuanzang is a clumsy young demon hunter who tries to subdue demons with nursery rhymes, while the far more skilled demon hunter Miss Duan falls in love with him. Huang Bo plays the Monkey King, who appears not as a loyal disciple but as a dangerous imprisoned demon. The film became one of the highest-grossing Chinese-language films of its time.",
+      "curatorNote": "Chow shifts the center of the story from the Monkey King to the monk, and from cultivation to romance. Xuanzang's path toward enlightenment now depends on his love for Miss Duan and the loss he suffers, giving the Buddhist journey a deeply personal motivation. Meanwhile, the Monkey King becomes a frightening and cunning villain, revealing the dangerous side of the character that the novel spends a hundred chapters trying to tame. The film suggests that before Wukong can be disciplined, audiences must first see how threatening his power can be.",
       "citation": "Chow, Stephen, and Derek Kwok, dirs. *Journey to the West: Conquering the Demons* (Xiyou: Xiangmo pian). Bingo Movie Development, 2013."
     },
     {
@@ -285,9 +295,11 @@
       "creator": "Dir. Zhao Ji and Zhang Ke; Ruyi Films",
       "date": "Planned for 2026 (new poster revealed June 16, 2026)",
       "medium": "Animated film",
-      "image": "images/journey/journey-truefalse.svg",
-      "caption": "A little monkey is rescued, grows up and becomes Sun Wukong. Later, on the pilgrimage, Wukong fights a fierce battle with the Six-Eared Macaque, his exact double. Liu Xiao Ling Tong, who played Sun Wukong in the famous 1986 TV series, and Ma Dehua lead the cast. The project spent about ten years in development.",
-      "curatorNote": "This film adapts one of the novel's most famous episodes, the fight between the real and fake Monkey Kings (our optional course reading). Casting the actor from the 1986 TV series shows how one performance can become the \"official\" Wukong for generations of Chinese audiences. Since it hasn't come out yet, this placard shows the poster and notes it as an upcoming release.",
+      "image": "images/journey/true-and-false-monkey-king.jpg",
+      "imageCredit": "Promotional poster, *Journey to the West: The True and False Monkey King* (Ruyi Films), via Sina Entertainment, June 16, 2026.",
+      "relationship": "ANIMATED ADAPTATION",
+      "caption": "*Journey to the West: The True and False Monkey King* is an upcoming animated film from Ruyi Films, directed by Zhao Ji and Zhang Ke, that has spent about ten years in development. It follows a little monkey who is rescued, grows up, and becomes Sun Wukong. Later, on the pilgrimage, Wukong faces the Six-Eared Macaque, an exact double who claims to be the real Monkey King. The film is led by Liu Xiao Ling Tong, who played Sun Wukong in the famous 1986 television series, and Ma Dehua, who played Zhu Bajie, both performing through motion capture.",
+      "curatorNote": "The film adapts one of the novel's most famous episodes, in which almost no one can tell the true Monkey King from the false one. That question of identity takes on new meaning here. Casting Liu Xiao Ling Tong shows how a single performance can become the \"real\" Wukong for generations of Chinese audiences, so that new versions are measured against an earlier adaptation rather than against the novel itself. Because the film has not yet been released, it appears in this gallery as a coming attraction: an afterlife still being made.",
       "citation": "Zhao Ji and Zhang Ke, dirs. *Journey to the West: The True and False Monkey King* (Xiyouji zhen jia Meihouwang). Ruyi Films. Planned release."
     },
     {
@@ -303,7 +315,7 @@
       "videoEnd": 84,
       "caption": "Akira Toriyama openly described the beginning of Dragon Ball as a modernized version of Journey to the West. Son Goku takes his name from the Japanese pronunciation of Sun Wukong, and early Dragon Ball preserves many recognizable elements: Goku has a monkey tail, carries a magical extending staff, travels on a cloud, and sets out on a quest with companions. Toriyama even identified early counterparts between the two stories, including Bulma and Xuanzang and Oolong and Zhu Bajie.",
       "curatorNote": "As Dragon Ball developed, however, it moved increasingly away from the pilgrimage and toward martial arts competition and ever-stronger opponents. Wukong’s continual cultivation therefore survives in a dramatically altered form. Rather than disciplining himself on a Buddhist journey toward enlightenment, Goku continually trains to surpass his physical limits. A religious journey of self-cultivation becomes one of modern popular culture’s most famous stories of self-improvement through strength.",
-      "citation": ""
+      "citation": "Toriyama, Akira. *Dragon Ball*. Serialized in *Weekly Shōnen Jump*. Tokyo: Shueisha, 1984–1995."
     },
     {
       "id": "american-born-chinese",
@@ -316,7 +328,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=YrV3pOo3ycU",
       "caption": "Gene Luen Yang’s American Born Chinese combines the story of Chinese American teenager Jin Wang with a reimagined version of the Monkey King. The graphic novel places the Monkey King’s desire to transcend what he is beside Jin’s own discomfort with his Chinese American identity. The Disney+ adaptation likewise brings Sun Wukong, Guanyin, and other mythological figures into a contemporary story about a teenager struggling with identity and belonging.",
       "curatorNote": "Here, the Monkey King’s struggle with transformation is no longer primarily about Buddhist cultivation. Instead, it becomes useful for examining cultural identity, shame, assimilation, and self-acceptance. American Born Chinese shows why Wukong remains so adaptable: his supernatural transformations can be reinterpreted as a modern question about whether becoming someone “better” requires rejecting who one already is.",
-      "citation": ""
+      "citation": "Yang, Gene Luen. *American Born Chinese*. New York: First Second, 2006. / Yu, Kelvin, creator. *American Born Chinese*. Disney+, 2023."
     },
     {
       "id": "qin-annals",
@@ -327,9 +339,12 @@
       "creator": "Sima Qian (c. 145–86 BCE); course translation by Burton Watson",
       "date": "Han dynasty, from the *Shiji* (Records of the Grand Historian), chapter 6",
       "medium": "Historical text",
-      "image": "images/qin/qin-annals.svg",
-      "caption": "Sima Qian's account of how the King of Qin conquered the last of his rivals and ruled as the First Emperor of China from 221 BCE.",
-      "curatorNote": "Sima Qian wrote under the Han dynasty, which replaced the Qin, so his First Emperor is harsh and arrogant. Almost every modern version is reacting to this portrait.",
+      "image": "images/qin/qin-shi-huang-portrait.jpg",
+      "imageCredit": "Portrait of Qin Shi Huang, 19th-century copy of a 1609 Chinese portrait. Public domain, via Wikimedia Commons.",
+      "alt": "Portrait of Qin Shi Huang, 19th-century copy of a 1609 Chinese portrait",
+      "relationship": "ORIGINAL WORK",
+      "caption": "Sima Qian's \"Basic Annals of the First Emperor of Qin,\" chapter 6 of the *Records of the Grand Historian*, recounts how King Zheng of Qin conquered the last of the rival Warring States and declared himself the First Emperor in 221 BCE. The chapter records his standardization of laws, weights and measures, and writing, his tours of inspection across the empire, his search for immortality, the burning of books, and the swift collapse of the dynasty after his death.",
+      "curatorNote": "Sima Qian wrote under the Han dynasty, which replaced the Qin, and his First Emperor is powerful but harsh, suspicious, and arrogant. Because this account is one of the main sources for the period, nearly every later version of the First Emperor responds to it. Filmmakers and game designers must decide whether to accept Sima Qian's tyrant, soften him into a visionary unifier, or place both images side by side. The long debate over whether the First Emperor was a destroyer or a founder begins with this text.",
       "citation": "Sima Qian. \"The Basic Annals of the First Emperor of the Qin.\" In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson, 35–87. Hong Kong: Renditions; New York: Columbia University Press, 1993."
     },
     {
@@ -354,9 +369,12 @@
       "creator": "Jia Yi (201–169 BCE)",
       "date": "Han dynasty",
       "medium": "Political essay; course reading \"The Rise and Fall of the Qin Empire\"",
-      "image": "images/qin/qin-jiayi.svg",
-      "caption": "Jia Yi argues that the Qin emperors lost the support of the people through cruelty and ignorance, which is why their empire collapsed only fifteen years after unifying China.",
-      "curatorNote": "Almost every record we have about the Qin was written under the Han, the dynasty that replaced it. Jia Yi was a Han politician who had reasons to make the Qin look as bad as possible. His essay shaped how later generations saw the First Emperor, and it's the view that Hero pushes back against.",
+      "image": "images/qin/jia-yi-portrait.png",
+      "imageCredit": "Portrait of Jia Yi, from *Lidai mingchen xiangjie*, Qing dynasty (Qianlong era). Public domain, via Wikimedia Commons.",
+      "alt": "Portrait of Jia Yi, Qing dynasty (Qianlong era)",
+      "relationship": "ORIGINAL WORK",
+      "caption": "Jia Yi's \"The Transgressions of Qin\" is a Han-dynasty political essay that asks how the mighty Qin empire could fall so quickly. Jia Yi traces Qin's rise from a state on the western frontier to the conqueror of all its rivals, and then its sudden collapse after the First Emperor's death, when poorly armed rebels overthrew the dynasty only fifteen years after it had unified China.",
+      "curatorNote": "His answer is moral rather than military: Qin fell because it continued to rule through force and cruelty after its conquest was complete, instead of governing with benevolence. Jia Yi wrote as an official of the Han, the dynasty that replaced Qin, and his essay served as a warning to his own rulers. It helped create the lasting image of Qin as a cautionary tale of tyranny. Later retellings that present the First Emperor more sympathetically, such as *Hero*, are implicitly arguing against the verdict Jia Yi helped establish.",
       "citation": "\"The Rise and Fall of the Qin Empire.\" Chapter 24 in *Hawai'i Reader in Traditional Chinese Culture*, edited by Victor H. Mair, Nancy S. Steinhardt, and Paul R. Goldin. Honolulu: University of Hawai'i Press, 2005."
     },
     {
@@ -367,9 +385,11 @@
       "creator": "Qin dynasty artisans",
       "date": "Late 200s BCE; discovered March 1974",
       "medium": "Life-size terracotta figures; Emperor Qinshihuang's Mausoleum Site Museum, Lintong, Xi'an; UNESCO World Heritage Site since 1987",
-      "image": "images/qin/qin-terracotta.svg",
-      "caption": "An army of clay soldiers, horses and chariots buried near the First Emperor's tomb to guard him in the afterlife. Each soldier has his own face.",
-      "curatorNote": "The texts tell us what Sima Qian thought of the emperor. The Terracotta Army shows what the emperor thought of himself: a ruler powerful enough to bring an army with him into death.",
+      "image": "images/qin/terracotta-army.jpg",
+      "imageCredit": "Photo: Maros Mraz, Terracotta Army Pit 1, 2007. CC BY-SA 3.0, via Wikimedia Commons.",
+      "relationship": "HISTORICAL ARTIFACT",
+      "caption": "The Terracotta Army is a vast group of life-size clay soldiers, horses, and chariots buried near the tomb of the First Emperor outside present-day Xi'an. Made by Qin artisans in the late third century BCE, the figures were discovered by farmers digging a well in March 1974. Thousands of warriors have since been excavated, and each soldier has individually modeled features. The site is now part of Emperor Qinshihuang's Mausoleum Site Museum and has been a UNESCO World Heritage Site since 1987.",
+      "curatorNote": "Unlike the other originals in this room, the Terracotta Army is not a story but an object made during the First Emperor's own reign. The written histories show how Han authors judged him; the army shows how he wished to be remembered, as a ruler powerful enough to bring an army with him into death. Since its discovery, the army has gained an afterlife of its own, appearing in films, games, traveling exhibitions, and souvenirs around the world, and it has become one of the most recognizable images of ancient China.",
       "citation": "Emperor Qinshihuang's Mausoleum Site Museum. *Terracotta Army*. Qin dynasty, late 3rd century BCE. Lintong District, Xi'an, Shaanxi."
     },
     {
@@ -411,9 +431,12 @@
       "creator": "Firaxis Games; published by 2K",
       "date": "Civilization IV released October 25, 2005; Civilization VI released October 21, 2016",
       "medium": "Turn-based strategy video games",
-      "image": "images/qin/qin-civ.svg",
-      "caption": "In both games, players can lead China as Qin Shi Huang. In Civilization VI, he is the base-game leader of China and speaks in Mandarin using Classical Chinese vocabulary.",
-      "curatorNote": "Strategy games turn the First Emperor into a builder of walls and wonders. His legacy becomes a set of in-game bonuses, and the violence Sima Qian recorded mostly disappears. It's the most \"unifier\" version of him in the gallery.",
+      "image": "images/qin/civilization-vi.jpg",
+      "imageCredit": "Cover art, *Sid Meier's Civilization VI* (Firaxis Games / 2K), via Wikipedia.",
+      "alt": "Civilization VI cover art",
+      "relationship": "INTERACTIVE REIMAGINING",
+      "caption": "In Firaxis Games' turn-based strategy series *Sid Meier's Civilization*, players guide a civilization from ancient times to the modern era. Qin Shi Huang is one of the leaders players can choose for China in *Civilization IV* (2005), and he is the base-game leader of China in *Civilization VI* (2016). In *Civilization VI*, he speaks in Mandarin using Classical Chinese vocabulary, and his special abilities focus on construction, helping China build wonders such as the Great Wall.",
+      "curatorNote": "The games turn the First Emperor's legacy into a set of mechanics. His abilities reward building, so players experience him as the ruler who unified China and raised great works, while the violence recorded by Sima Qian largely disappears. The long debate between tyrant and unifier is quietly resolved in favor of the unifier. And because players act as the First Emperor rather than simply read about him, the games invite them to repeat his project of conquest and construction, making history something to replay rather than to judge.",
       "citation": "Firaxis Games. *Sid Meier's Civilization IV*. 2K Games, 2005. / Firaxis Games. *Sid Meier's Civilization VI*. 2K, 2016."
     },
     {
@@ -427,7 +450,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=m-ZWkhpsrWc",
       "caption": "Qin’s Moon is a Chinese 3D animated wuxia series set during the creation and eventual fall of the Qin dynasty. Rather than ending with the political events surrounding Qin’s rise, it creates an expansive fictional world in which swordsmen, philosophical schools, historical characters, and invented heroes coexist. Its young protagonist, Jing Tianming, is connected to the legacy of Jing Ke and becomes part of the resistance and conflicts produced by the new empire.",
       "curatorNote": "This is a different kind of adaptation. Jing Ke’s failed assassination becomes an origin point rather than an ending. The political struggle he cannot resolve is inherited by a younger generation, allowing a short historical episode to expand into a long-running fantasy adventure. Jing Ke survives not because the original event changes, but because later storytellers imagine what his unfinished struggle might leave behind.",
-      "citation": ""
+      "citation": "Sparkly Key Animation Studio. *Qin's Moon* (*The Legend of Qin*; Qin shi mingyue). Animated television series. Hangzhou: Sparkly Key Animation Studio, 2007–."
     },
     {
       "id": "nie-liaozhai",
@@ -453,8 +476,9 @@
       "date": "1886",
       "medium": "Lithographic book illustration; Shanghai: Tongwen shuju",
       "image": "images/nie/nie-1886.svg",
-      "caption": "A late-Qing edition that gave every tale its own illustration and poem, letting readers picture the ghosts and spirits for the first time.",
-      "curatorNote": "",
+      "relationship": "ILLUSTRATED EDITION",
+      "caption": "*Xiangzhu Liaozhai zhiyi tuyong* (Liaozhai, with Detailed Annotations and Illustrated Poems), published in Shanghai by Tongwen shuju in 1886, is a late-Qing illustrated edition of Pu Songling's *Strange Tales from a Chinese Studio*. Printed by lithography, it gave each tale its own illustration accompanied by a short poem, so that readers encountered every story as both text and image.",
+      "curatorNote": "Editions like this one show that the visual afterlife of \"Nie Xiaoqian\" began long before cinema. To illustrate the tale, an artist had to decide how a ghost should appear on the page: as a frightening spirit, or as a beautiful young woman. Those choices shaped how readers pictured Xiaoqian, and they anticipated the decisions later filmmakers would face. The edition also reflects new printing technology in late-Qing Shanghai, which made illustrated classics cheaper and more widely available to ordinary readers.",
       "citation": "Pu Songling. *Xiangzhu Liaozhai zhiyi tuyong* (Liaozhai, with Detailed Annotations and Illustrated Poems). Shanghai: Tongwen shuju, 1886."
     },
     {
@@ -496,9 +520,11 @@
       "creator": "Dir. Wilson Yip",
       "date": "Released April 2011",
       "medium": "Fantasy film",
-      "image": "images/nie/nie-remake2011.svg",
-      "caption": "Louis Koo plays the demon hunter Yan Chixia, Liu Yifei plays Nie Xiaoqian, Yu Shaoqun plays the scholar Ning Caichen and Kara Hui plays the Tree Demon.",
-      "curatorNote": "The remake adds a backstory in which Xiaoqian once had a romance with Yan Chixia, turning the story into a love triangle. Liu Yifei, who plays Xiaoqian here, later starred in Disney's 2020 Mulan, a small link between two rooms of this museum.",
+      "image": "images/nie/chinese-ghost-story-2011.jpg",
+      "imageCredit": "Promotional poster, *A Chinese Ghost Story* (2011), via Wikipedia.",
+      "relationship": "REMAKE",
+      "caption": "Wilson Yip's *A Chinese Ghost Story* (2011) remakes the 1987 film for a new generation. Louis Koo plays the demon hunter Yan Chixia, Liu Yifei plays Nie Xiaoqian, Yu Shaoqun plays the scholar Ning Caichen, and Kara Hui plays the Tree Demon who controls Xiaoqian. The familiar elements remain: the abandoned temple, the enslaved ghost, the innocent scholar, and the demon hunter who fights to free her.",
+      "curatorNote": "The remake's biggest change is a backstory in which Xiaoqian once had a romance with Yan Chixia, turning the story into a love triangle. The demon hunter is no longer only the scholar's protector but a figure with his own emotional stake in her fate. This shift moves the story further from Pu Songling's tale of a scholar's integrity and toward a romantic drama about lost love. Liu Yifei, who plays Xiaoqian here, later starred in Disney's 2020 *Mulan*, a small link between two rooms of this museum.",
       "citation": "Yip, Wilson, dir. *A Chinese Ghost Story*. 2011."
     },
     {
@@ -509,9 +535,11 @@
       "creator": "Written and directed by Mao Qichao",
       "date": "Opened in China December 6, 2024",
       "medium": "Animated fantasy romance film",
-      "image": "images/nie/nie-animated2024.svg",
-      "caption": "Betrayed during her life, Nie Xiaoqian becomes a ghost imprisoned in Lanruo Temple by her \"grandmother.\" The scholar Ning Sheng, on his way to the capital for the exams, accidentally frees her and shows her the beauty of the human world, but she discovers things aren't so simple at the ghost market.",
-      "curatorNote": "This version gives Xiaoqian a backstory of betrayal and makes her the main character with her own goal: returning to the world of the living. It shifts the focus from the scholar's virtue to the ghost's own desires.",
+      "image": "images/nie/xiaoqian-2024.jpg",
+      "imageCredit": "Promotional poster, *Nie Xiaoqian* (2024), via Chinese Wikipedia.",
+      "relationship": "ANIMATED REIMAGINING",
+      "caption": "Mao Qichao's animated film *Nie Xiaoqian* (2024) begins with Xiaoqian betrayed during her lifetime and imprisoned as a ghost in Lanruo Temple by her \"grandmother.\" The scholar Ning Sheng, traveling to the capital for the civil service examinations, accidentally frees her and shows her the beauty of the human world. But at the ghost market, Xiaoqian discovers that things are not so simple.",
+      "curatorNote": "This version makes Xiaoqian the main character, with a backstory and a goal of her own: returning to the world of the living. Where Pu Songling's tale centers on the scholar's virtue, and the 1987 film on a star-crossed romance, the 2024 film asks what the ghost herself wants. The threatening seductress of the original becomes a young woman searching for freedom. Animation also lets the film build a richly imagined world of ghosts and spirits, continuing the visual experimentation begun by the 1997 animated version.",
       "citation": "Mao Qichao, dir. *Nie Xiaoqian* (Xiaoqian). 2024."
     },
     {
@@ -522,9 +550,11 @@
       "creator": "Light Chaser Animation; Nie Xiaoqian segment dir. Zou Jing",
       "date": "Released in China July 12, 2025",
       "medium": "Animated anthology film",
-      "image": "images/nie/nie-curioustales.svg",
-      "caption": "Pu Songling himself falls into an old well at Lanruo Temple, where a frog and a turtle make him judge the stories they tell. The film retells five tales from Strange Tales from a Chinese Studio, including \"Nie Xiaoqian.\"",
-      "curatorNote": "This film makes the author part of the story, so Pu Songling ends up hearing his own tales retold. The director set the Nie Xiaoqian segment in a time of turmoil to add tension to the romance. It's a retelling that's openly about retelling, which fits the theme of this gallery.",
+      "image": "images/nie/curious-tales-of-a-temple.jpg",
+      "imageCredit": "Promotional poster, *Curious Tales of a Temple* (2025), via Chinese Wikipedia.",
+      "relationship": "ANIMATED REIMAGINING",
+      "caption": "Light Chaser Animation's *Curious Tales of a Temple* (2025) is an animated anthology that retells five stories from *Strange Tales from a Chinese Studio*, including \"Nie Xiaoqian.\" In its frame story, Pu Songling himself falls into an old well at Lanruo Temple, where a frog and a turtle make him judge the tales they tell. The \"Nie Xiaoqian\" segment, directed by Zou Jing, is set in a time of turmoil.",
+      "curatorNote": "By making the author a character, the film turns adaptation itself into its subject: Pu Songling must listen as his own stories are retold by others, and pass judgment on them. Placing \"Nie Xiaoqian\" in an anthology also returns the tale to its original setting, as one strange story among many, rather than the stand-alone romance it became on film. The film is a retelling that is openly about retelling, which makes it especially fitting for a gallery about literary afterlives.",
       "citation": "Light Chaser Animation. *Curious Tales of a Temple* (Liaozhai: Lanruo si). Directed by Cui Yuemei, Huang Heyu, Liu Yilin, Liu Yuan, Xie Junwei, and Zou Jing. 2025."
     },
     {
@@ -538,7 +568,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=oJ_Sy5j1XYU",
       "caption": "Li Han-hsiang’s The Enchanting Shadow directly adapts Pu Songling’s story. It preserves Ning Caichen, Nie Xiaoqian, the abandoned temple, the demon who controls her, and the swordsman who helps protect Ning. Xiaoqian initially approaches Ning as a victim forced to seduce and kill men, but his refusal to exploit her leads her to spare him and eventually seek freedom.",
       "curatorNote": "The film places much greater emphasis on Xiaoqian as an ethereal romantic heroine. Lighting, costume, music, sets, and Betty Loh Ti’s performance transform Pu Songling’s ghost into a cinematic image of tragic beauty. This adaptation established an important visual model for the story’s later film afterlives: the frightening supernatural woman increasingly becomes the emotional center of a doomed human-ghost romance.",
-      "citation": ""
+      "citation": "Li Han-hsiang, dir. *The Enchanting Shadow* (Qiannü youhun). Hong Kong: Shaw Brothers, 1960."
     },
     {
       "id": "peach-blossom-spring-tao-qian",
@@ -552,7 +582,7 @@
       "relationship": "ORIGINAL WORK",
       "caption": "Tao Qian’s “Peach Blossom Spring” begins when a fisherman accidentally follows a stream into a grove of peach blossoms and discovers an isolated community hidden beyond a narrow opening in the mountains. Its inhabitants explain that their ancestors fled the violence of the Qin dynasty and have remained separated from the outside world ever since. They live peacefully, unaware that entire dynasties have risen and fallen beyond their refuge.",
       "curatorNote": "When the fisherman leaves, the villagers ask him not to tell outsiders. Instead, he marks his route and reports the discovery to the government. Yet when he deliberately tries to return, the path can no longer be found. The ending complicates the idea of Peach Blossom Spring as simply a utopia. The fisherman can encounter it accidentally, but attempts to map, reproduce, and control that experience fail. The story subsequently became a literary tradition of its own.",
-      "citation": ""
+      "citation": "Tao Qian (Tao Yuanming). \"Peach Blossom Spring\" (Taohua yuan ji). Prose tale, ca. 421 CE."
     },
     {
       "id": "peach-blossom-spring-melissa-fu",
@@ -565,7 +595,7 @@
       "relationship": "LITERARY REIMAGINING",
       "caption": "Melissa Fu’s Peach Blossom Spring follows Meilin and her young son Renshu as they flee the Japanese invasion of China and later traces Renshu’s life after migration to the United States. Stories carried on an illustrated scroll provide comfort and continuity as the family moves through war, displacement, and generational silence.",
       "curatorNote": "Fu has specifically explained that she encountered Tao Qian’s “Peach Blossom Spring” while researching the novel and realized that it functioned as a “microcosm” of the larger story she was telling. The classical refuge therefore becomes more than a hidden paradise. In a novel about people repeatedly forced from their homes, Peach Blossom Spring becomes a way to think about whether “home” is a physical place that can be recovered or something preserved through memory and storytelling.",
-      "citation": ""
+      "citation": "Fu, Melissa. *Peach Blossom Spring*. New York: Little, Brown and Company, 2022."
     },
     {
       "id": "secret-love-in-peach-blossom-land",
@@ -578,7 +608,7 @@
       "relationship": "DRAMATIC REIMAGINING",
       "caption": "Stan Lai’s Secret Love in Peach Blossom Land places two theater companies on the same stage by mistake. One is rehearsing a tragic modern story about lovers separated during the upheavals surrounding 1949; the other is performing a comic reinterpretation of the classical Peach Blossom story. As rehearsals repeatedly interrupt one another, the two narratives gradually begin to resonate across time.",
       "curatorNote": "Tao Qian’s unreachable paradise takes on a new meaning in this historical context. Peach Blossom Land can represent not only an ideal society but also a lost home, a lost relationship, or a past that political upheaval has made impossible to recover. The classical story’s failure to return therefore becomes especially powerful when placed beside characters separated from the lives and places they once knew.",
-      "citation": ""
+      "citation": "Lai, Stan. *Secret Love in Peach Blossom Land* (Anlian taohuayuan). Play. First performed by Performance Workshop, National Arts Hall, Taipei, March 3, 1986."
     },
     {
       "id": "travelling-to-the-wonderland",
@@ -592,7 +622,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=PeMu1bidtJQ",
       "caption": "For the Victoria and Albert Museum, contemporary artist Xu Bing transformed the museum garden into Travelling to the Wonderland, an installation explicitly inspired by Tao Qian’s “Peach Blossom Spring.” Rocks, miniature houses, mist, light, plants, sounds, and other objects created the appearance of an idealized Chinese landscape that visitors could physically enter.",
       "curatorNote": "Yet Xu Bing deliberately prevents the work from becoming a simple reconstruction of Tao Qian’s paradise. Modern technology, screens, cables, and artificial mechanisms remain visible from certain perspectives, revealing that the apparently natural wonderland is manufactured. That tension closely fits the original story. Peach Blossom Spring is compelling partly because it cannot be deliberately recovered; Xu Bing similarly creates a paradise that visitors can enter while reminding them that what they are seeing is an artificial attempt to reproduce an impossible ideal.",
-      "citation": ""
+      "citation": "Xu Bing. *Travelling to the Wonderland*. Installation. John Madejski Garden, Victoria and Albert Museum, London, November 2, 2013–March 2, 2014."
     },
     {
       "id": "song-of-everlasting-sorrow-bai-juyi",
@@ -606,7 +636,7 @@
       "relationship": "ORIGINAL WORK",
       "caption": "Bai Juyi’s “Song of Everlasting Sorrow” retells the famous relationship between Emperor Xuanzong and his beloved consort Yang Guifei. Their luxurious courtship exists alongside growing political disorder, and when rebellion forces the imperial court to flee the capital, the emperor’s own troops demand Yang’s death. Xuanzong survives but becomes consumed by memory and grief.",
       "curatorNote": "The poem does not end with ordinary historical events. A supernatural search eventually reaches Yang beyond the human world, where her continued longing confirms that their attachment survives even separation and death. The poem therefore creates an enduring tension between romance and political responsibility. Xuanzong and Yang can be remembered as tragic lovers, but their love is inseparable from imperial excess and catastrophe. That ambiguity helps explain why later creators can repeatedly return to the story while emphasizing very different meanings: beauty, romance, political failure, memory, or the impossibility of recovering what has been lost.",
-      "citation": ""
+      "citation": "Bai Juyi. \"Song of Everlasting Sorrow\" (Chang hen ge). Narrative poem, 806 CE."
     },
     {
       "id": "legend-of-the-demon-cat",
@@ -619,7 +649,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=Yba215606Mc",
       "caption": "Chen Kaige’s Legend of the Demon Cat builds a supernatural mystery around the death and memory of Yang Guifei and includes Bai Juyi himself as a character. Scholarship on the film explicitly identifies “Song of Everlasting Sorrow” as a major background text and examines how the movie translates Bai Juyi’s poetic imagery into cinematic images.",
       "curatorNote": "Instead of treating the famous story as settled history, the film turns it into something that must be investigated. Different versions of Yang’s fate compete with one another, while extravagant visual scenes reconstruct the beauty and spectacle associated with the Tang court. This makes the film especially relevant to literary “afterlife”: it asks how poetry, memory, and storytelling can become more powerful than certainty about what historically happened.",
-      "citation": ""
+      "citation": "Chen Kaige, dir. *Legend of the Demon Cat* (Yao mao zhuan). 2017."
     },
     {
       "id": "song-of-everlasting-sorrow-wang-anyi",
@@ -632,7 +662,7 @@
       "relationship": "LITERARY REIMAGINING",
       "caption": "Wang Anyi’s novel deliberately borrows the title of Bai Juyi’s poem but moves “everlasting sorrow” from the Tang imperial court to twentieth-century Shanghai. Its protagonist, Wang Qiyao, briefly becomes a local beauty-pageant celebrity and then lives through decades of changing relationships, political upheaval, aging, and nostalgia.",
       "curatorNote": "The connection is therefore thematic rather than a direct retelling. Both works center on a celebrated beauty whose life becomes inseparable from a larger historical world that eventually disappears. By transferring the title to an ordinary modern woman, Wang Anyi asks whether “everlasting sorrow” belongs only to legendary emperors and beauties. The same structure of beauty, loss, memory, and historical change can instead describe an individual life and an entire city mourning versions of itself that no longer exist.",
-      "citation": ""
+      "citation": "Wang Anyi. *The Song of Everlasting Sorrow: A Novel of Shanghai*. Translated by Michael Berry and Susan Chan Egan. New York: Columbia University Press, 2008. First published in Chinese as *Chang hen ge*, 1995."
     },
     {
       "id": "yang-kwei-fei",
@@ -645,35 +675,49 @@
       "videoUrl": "https://www.youtube.com/watch?v=qdfmL_Qhsk8",
       "caption": "Li Han-hsiang’s Yang Kwei Fei directly identifies Bai Juyi’s poem as its source and transforms the story of Yang Guifei into a lavish color film. The Hong Kong Film Archive describes it as a major Shaw Brothers production whose elaborate sets and visual design are central to its interpretation of the story.",
       "curatorNote": "The medium itself changes what adaptation requires. Bai Juyi can evoke beauty, luxury, decline, and grief through poetic language; cinema must decide exactly how those ideas will look. Costumes, architecture, color, movement, and Yang’s physical presence therefore become acts of interpretation. The film demonstrates that “bringing a poem to life” is never neutral: every visual decision narrows some possibilities while creating new meanings that the written poem leaves to the reader’s imagination.",
-      "citation": ""
+      "citation": "Li Han-hsiang, dir. *Yang Kwei Fei* (*The Magnificent Concubine*). Hong Kong: Shaw Brothers, 1962."
     }
   ],
   "bibliography": [
     "Anonymous. \"Mulan Poem.\" Translated by Evelyn Shih.",
+    "Bai Juyi. \"Song of Everlasting Sorrow\" (Chang hen ge). Narrative poem, 806 CE.",
     "Caro, Niki, dir. *Mulan*. Burbank, CA: Walt Disney Pictures, 2020. Disney+.",
-    "Chen, Andrew, dir. *A Chinese Ghost Story: The Tsui Hark Animation* (Xiao Qian). Written and produced by Tsui Hark. Hong Kong: Film Workshop, 1997.",
+    "Chen Kaige, dir. *Legend of the Demon Cat* (Yao mao zhuan). 2017.",
     "Chen Kaige, dir. *The Emperor and the Assassin* (Jing Ke ci Qin wang). 1998.",
+    "Chen, Andrew, dir. *A Chinese Ghost Story: The Tsui Hark Animation* (Xiao Qian). Written and produced by Tsui Hark. Hong Kong: Film Workshop, 1997.",
     "Ching Siu-tung, dir. *A Chinese Ghost Story* (Sinnui yauwan). Produced by Tsui Hark. Hong Kong: Cinema City and Film Workshop, 1987.",
     "Chow, Stephen, and Derek Kwok, dirs. *Journey to the West: Conquering the Demons* (Xiyou: Xiangmo pian). Bingo Movie Development, 2013.",
     "Cook, Barry, and Tony Bancroft, dirs. *Mulan*. Burbank, CA: Walt Disney Pictures, 1998.",
     "Emperor Qinshihuang's Mausoleum Site Museum. *Terracotta Army*. Qin dynasty, late 3rd century BCE. Lintong District, Xi'an, Shaanxi.",
     "Firaxis Games. *Sid Meier's Civilization IV*. 2K Games, 2005.",
     "Firaxis Games. *Sid Meier's Civilization VI*. 2K, 2016.",
+    "Fu, Melissa. *Peach Blossom Spring*. New York: Little, Brown and Company, 2022.",
     "Game Science. *Black Myth: Wukong*. Game Science, 2024. PlayStation 5 and PC.",
-    "He Dazi. *Mulan*. Album leaf from *Gathering Gems of Beauty*. Qing dynasty. Ink and colors on silk. National Palace Museum, Taipei. Image via World History Encyclopedia, September 8, 2020. https://www.worldhistory.org/image/12688/mulan/.",
+    "He Dazi. *Mulan of Liang*. Leaf from the album *Gathering Gems of Beauty* (Hua lizhu cuixiu). Qing dynasty. Ink and colors on silk. National Palace Museum, Taipei.",
+    "Kingston, Maxine Hong. *The Woman Warrior: Memoirs of a Girlhood among Ghosts*. New York: Alfred A. Knopf, 1976.",
     "Kwa, Shiamin, and Wilt L. Idema, eds. and trans. *Mulan: Five Versions of a Classic Chinese Legend, with Related Texts*. Indianapolis/Cambridge: Hackett Publishing Company, 2010.",
+    "Lai, Stan. *Secret Love in Peach Blossom Land* (Anlian taohuayuan). Play. First performed by Performance Workshop, National Arts Hall, Taipei, March 3, 1986.",
+    "Li Han-hsiang, dir. *The Enchanting Shadow* (Qiannü youhun). Hong Kong: Shaw Brothers, 1960.",
+    "Li Han-hsiang, dir. *Yang Kwei Fei* (*The Magnificent Concubine*). Hong Kong: Shaw Brothers, 1962.",
     "Light Chaser Animation. *Curious Tales of a Temple* (Liaozhai: Lanruo si). Directed by Cui Yuemei, Huang Heyu, Liu Yilin, Liu Yuan, Xie Junwei, and Zou Jing. 2025.",
     "Mao Qichao, dir. *Nie Xiaoqian* (Xiaoqian). 2024.",
     "Pu Songling. \"The Magic Sword and the Magic Bag\" (\"Nie Xiaoqian\"). In *Strange Stories from a Chinese Studio*.",
     "Pu Songling. *Xiangzhu Liaozhai zhiyi tuyong* (Liaozhai, with Detailed Annotations and Illustrated Poems). Shanghai: Tongwen shuju, 1886.",
     "\"The Rise and Fall of the Qin Empire.\" Chapter 24 in *Hawai'i Reader in Traditional Chinese Culture*, edited by Victor H. Mair, Nancy S. Steinhardt, and Paul R. Goldin. Honolulu: University of Hawai'i Press, 2005.",
+    "Sima Qian. \"Letter in Reply to Ren An.\" In *Anthology of Chinese Literature*, 135–44.",
     "Sima Qian. \"The Basic Annals of the First Emperor of the Qin.\" In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson, 35–87. Hong Kong: Renditions; New York: Columbia University Press, 1993.",
     "Sima Qian. \"The Biography of Jing Ke\" (from \"The Biographies of the Assassin-Retainers\"). In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson, 223–37. Hong Kong: Renditions; New York: Columbia University Press, 1993.",
-    "Sima Qian. \"Letter in Reply to Ren An.\" In *Anthology of Chinese Literature*, 135–44.",
+    "Sparkly Key Animation Studio. *Qin's Moon* (*The Legend of Qin*; Qin shi mingyue). Animated television series. Hangzhou: Sparkly Key Animation Studio, 2007–.",
+    "Tao Qian (Tao Yuanming). \"Peach Blossom Spring\" (Taohua yuan ji). Prose tale, ca. 421 CE.",
+    "Toriyama, Akira. *Dragon Ball*. Serialized in *Weekly Shōnen Jump*. Tokyo: Shueisha, 1984–1995.",
+    "Wang Anyi. *The Song of Everlasting Sorrow: A Novel of Shanghai*. Translated by Michael Berry and Susan Chan Egan. New York: Columbia University Press, 2008. First published in Chinese as *Chang hen ge*, 1995.",
     "Wu Cheng'en. *Monkey*. Translated by Arthur Waley.",
     "Wu Cheng'en. *Xinke chuxiang guanban dazi Xiyou ji* (Journey to the West). Jinling: Shidetang, 1592. National Palace Museum, Taipei.",
+    "Xu Bing. *Travelling to the Wonderland*. Installation. John Madejski Garden, Victoria and Albert Museum, London, November 2, 2013–March 2, 2014.",
     "Xu Wei. \"The Female Mulan Joins the Army in Place of Her Father.\" Translated by Shiamin Kwa. In Kwa and Idema, *Mulan*, 9–30.",
+    "Yang, Gene Luen. *American Born Chinese*. New York: First Second, 2006.",
     "Yip, Wilson, dir. *A Chinese Ghost Story*. 2011.",
+    "Yu, Kelvin, creator. *American Born Chinese*. Disney+, 2023.",
     "Zhang Yimou, dir. *Hero* (Yingxiong). 2002.",
     "Zhao Ji and Zhang Ke, dirs. *Journey to the West: The True and False Monkey King* (Xiyouji zhen jia Meihouwang). Ruyi Films. Planned release."
   ],

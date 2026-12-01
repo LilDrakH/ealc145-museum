@@ -168,6 +168,7 @@ kbd {
 .art-frame img { display: block; width: 100%; height: auto; max-height: 62vh; object-fit: contain; image-rendering: auto; }
 .art-frame figcaption { margin-top: 8px; font-size: 13px; }
 .art-frame figcaption a { color: var(--muted); }
+.art-frame .img-credit { display: block; margin-bottom: 4px; font-family: var(--sans); font-size: 12px; line-height: 1.4; color: var(--muted); }
 .art-frame { position: relative; }
 .art-frame .missing-note { display: none; aspect-ratio: 3 / 2; align-items: center; justify-content: center; text-align: center;
   background: repeating-linear-gradient(45deg, #ece3d0 0 14px, #e4d9c3 14px 28px); border: 10px solid #2d2620; color: #6d6255; font-size: 11px; }

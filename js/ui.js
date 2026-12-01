@@ -100,7 +100,7 @@ const UI = (() => {
             ${isMissing ? '' : `<img src="${E(a.image)}" alt="${E(a.alt || Common.plain(a.title))}" onerror="this.closest('figure').classList.add('missing')">`}
           </a>
           <div class="missing-note"><span class="pixel">Image coming soon</span></div>
-          <figcaption><a href="${E(a.image)}" target="_blank" rel="noopener">Open full-size image ↗</a></figcaption>
+          <figcaption>${a.imageCredit ? `<span class="img-credit">Image: ${F(a.imageCredit)}</span>` : ''}<a href="${E(a.image)}" target="_blank" rel="noopener">Open full-size image ↗</a></figcaption>
         </figure>
         <div class="label">
           <div class="badges">
