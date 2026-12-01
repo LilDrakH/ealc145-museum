@@ -219,6 +219,48 @@ class WorldScene extends Phaser.Scene {
         }
         return;
       }
+      case 'koi': {
+        // koi wander the pond, only along straight lines that stay over water
+        if (!this.textures.exists('koi')) {
+          [['koi', 0xf07a2a, 0xffffff], ['koi-w', 0xf4efe6, 0xe0552a]].forEach(([key, body, spot]) => {
+            const g = this.make.graphics({ x: 0, y: 0 }, false);
+            g.fillStyle(body, 1).fillRect(2, 1, 5, 2).fillRect(3, 0, 3, 1).fillRect(3, 3, 3, 1).fillRect(1, 1, 1, 2);
+            g.fillRect(0, 0, 1, 1).fillRect(0, 3, 1, 1);
+            g.fillStyle(spot, 1).fillRect(4, 1, 2, 1).fillRect(3, 2, 1, 1);
+            g.fillStyle(body, 1).fillRect(7, 1, 1, 2);
+            g.generateTexture(key, 8, 4);
+            g.destroy();
+          });
+        }
+        const water = new Set(o.tiles.map(([x, y]) => x + ',' + y));
+        const wet = (px, py) => water.has(Math.floor(px / T) + ',' + Math.floor(py / T));
+        const pick = (fx, fy) => {
+          for (let k = 0; k < 24; k++) {
+            const [tx, ty] = Phaser.Utils.Array.GetRandom(o.tiles);
+            const nx = tx * T + Phaser.Math.Between(3, 13), ny = ty * T + Phaser.Math.Between(4, 13);
+            const d = Math.hypot(nx - fx, ny - fy);
+            if (d < 14 || d > 72) continue;
+            let ok = true;
+            for (let s = 1; s <= 10 && ok; s++) ok = wet(fx + (nx - fx) * s / 10, fy + (ny - fy) * s / 10);
+            if (ok) return [nx, ny, d];
+          }
+          return null;
+        };
+        for (let i = 0; i < o.count; i++) {
+          const [tx, ty] = Phaser.Utils.Array.GetRandom(o.tiles);
+          const f = this.add.image(tx * T + 8, ty * T + 8, i % 3 === 2 ? 'koi-w' : 'koi').setDepth(o.depth).setAlpha(0.9);
+          const swim = () => {
+            const t = pick(f.x, f.y);
+            if (!t) { this.time.delayedCall(400, swim); return; }
+            const turn = Phaser.Math.Angle.Wrap(Math.atan2(t[1] - f.y, t[0] - f.x) - f.rotation);
+            this.tweens.add({ targets: f, rotation: f.rotation + turn, duration: 350, ease: 'Sine.out' });
+            this.tweens.add({ targets: f, x: t[0], y: t[1], duration: t[2] / Phaser.Math.Between(8, 16) * 1000, ease: 'Sine.inOut',
+              onComplete: () => this.time.delayedCall(Phaser.Math.Between(150, 1600), swim) });
+          };
+          this.time.delayedCall(Phaser.Math.Between(0, 1500), swim);
+        }
+        return;
+      }
       case 'motes':
         for (let i = 0; i < o.count; i++) {
           const m = this.add.image(Phaser.Math.Between(16, room.W * T - 16), Phaser.Math.Between(48, room.H * T - 16), 'mote')

@@ -90,27 +90,30 @@ const Rooms = (() => {
   // OUTSIDE
   // ---------------------------------------------------------------------------
   function outside(data) {
-    const rb = new RoomBuilder('outside', 'Museum Grounds', 'outside', 24, 18);
+    const rb = new RoomBuilder('outside', 'Museum Grounds', 'outside', 38, 19);
     for (let y = 0; y < rb.H; y++) for (let x = 0; x < rb.W; x++) {
       rb.grid[y][x] = (x === 0 || x === rb.W - 1 || y === 0 || y === rb.H - 1) ? '#' : '.';
     }
     rb.fill(4, 0, 16, 9, 'B');
     rb.fill(11, 7, 2, 2, 'D');
-    rb.fill(10, 9, 4, 8, 'p');
+    rb.fill(10, 9, 4, 9, 'p');
     rb.fill(8, 9, 8, 2, 'p');
+    rb.fill(14, 12, 7, 2, "p"); // garden path out to the bridge
+    rb.fill(8, 12, 8, 6, "p"); // the path splits around the welcome sign
+    rb.fill(10, 13, 4, 3, "."); // grass bed holding the sign and the cat
 
     rb.doors.push({ x: 11 * T, y: 7 * T, w: 32, h: 30, to: 'lobby', spawn: 'from_outside', label: '▲ Enter the museum' });
-    rb.spawns.default = { x: 12 * T, y: 15 * T + 8, dir: 'up' };
+    rb.spawns.default = { x: 12 * T, y: 17 * T + 6, dir: "up" };
     rb.spawns.from_lobby = { x: 12 * T, y: 10 * T + 6, dir: 'down' };
 
-    [[2, 4], [2, 8], [21, 4], [21, 8], [3, 12], [6, 15], [20, 12], [17, 15]].forEach(([tx, ty]) => {
+    [[2, 4], [2, 8], [3, 12], [6, 15]].forEach(([tx, ty]) => {
       rb.block(tx, ty);
       rb.add(img('tree', tx * T + 8, (ty + 1) * T));
     });
-    rb.block(7, 13);
-    rb.add(img('signpost', 7 * T + 8, 14 * T));
+    garden(rb);
+    welcomeBed(rb, data);
     rb.interactables.push({
-      x: 7 * T, y: 12 * T, w: 16, h: 32, reach: 12, label: 'read the sign',
+      x: 10 * T, y: 13 * T, w: 64, h: 48, reach: 12, label: 'read the sign',
       action: { type: 'info', title: data.gallery.title, html: welcomeHTML(data) },
     });
     rb.add(text(data.gallery.museumName || 'EALC 145 MUSEUM', 192, 42, { color: '#f0c75a' }));
@@ -119,6 +122,128 @@ const Rooms = (() => {
     rb.paint(facade);
     rb.intro = null;
     return rb.finish();
+  }
+
+  // Grass bed in the middle of the entrance path: the welcome sign, with the cat lounging beside it.
+  function welcomeBed(rb, data) {
+    const x0 = 10, y0 = 13, w = 4, h = 3;
+    rb.paint((ctx) => {
+      const R = (x, y, ww, hh, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, ww, hh); };
+      const px = x0 * T, py = y0 * T, pw = w * T, ph = h * T;
+      R(px, py, pw, 3, '#8f897c'); R(px, py + ph - 3, pw, 3, '#8f897c');
+      R(px, py, 3, ph, '#8f897c'); R(px + pw - 3, py, 3, ph, '#8f897c');
+      for (let i = 0; i < pw; i += 5) { R(px + i, py, 3, 1, '#b3ad9e'); R(px + i, py + ph - 3, 3, 1, '#b3ad9e'); }
+      for (let j = 0; j < ph; j += 5) { R(px, py + j, 1, 3, '#b3ad9e'); R(px + pw - 3, py + j, 1, 3, '#b3ad9e'); }
+      const r = PX.rng(31);
+      for (let i = 0; i < 22; i++) {
+        const fx = px + 5 + Math.floor(r() * (pw - 10)), fy = py + 5 + Math.floor(r() * (ph - 10));
+        R(fx, fy, 2, 2, ['#f2a6b8', '#f0c75a', '#ffffff', '#e47a96'][i % 4]); R(fx, fy + 2, 1, 1, '#3c7a2e');
+      }
+    });
+    rb.block(x0, y0, w, h);
+    rb.add(img('signpost', 12 * T, 15 * T - 2));
+    if (data.lobby && data.lobby.cat) {
+      const cx = 13, cy = 14;
+      rb.add({ type: 'cat', x: cx * T + 6, y: (cy + 1) * T - 1 });
+      rb.interactables.push({
+        x: cx * T, y: cy * T, w: 16, h: 16, reach: 12, raw: true, priority: 1, label: data.lobby.cat.prompt || '',
+        action: { type: 'cat' },
+      });
+    }
+  }
+
+  // Classical-style garden east of the museum: a koi pond with a zigzag bridge
+  // out to an island pavilion, plus willows, plum trees, bamboo and stone lanterns.
+  function garden(rb) {
+    const K = (x, y) => x + ',' + y;
+    const bridge = new Set();
+    const span = (x, y, w, h) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) bridge.add(K(x + i, y + j)); };
+    span(21, 12, 4, 2); span(23, 8, 2, 4); span(25, 8, 4, 2);
+    const corners = new Set(['21,3', '22,3', '21,4', '34,3', '35,3', '35,4', '21,15', '22,15', '35,15', '34,15', '35,14'].map(String));
+    const island = (x, y) => x >= 29 && x <= 33 && y >= 4 && y <= 10;
+    const pond = new Set(); // every tile with water under it (bridge included)
+    for (let y = 3; y <= 15; y++) for (let x = 21; x <= 35; x++) if (!corners.has(K(x, y)) && !island(x, y)) pond.add(K(x, y));
+    const water = [...pond].filter((k) => !bridge.has(k)).map((k) => k.split(',').map(Number));
+    water.forEach(([x, y]) => rb.block(x, y));
+
+    // water + stone rim, painted onto the ground
+    rb.paint((ctx) => {
+      const R = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+      const r = PX.rng(77);
+      pond.forEach((k) => {
+        const [x, y] = k.split(',').map(Number), px = x * T, py = y * T;
+        R(px, py, T, T, '#3a86a8');
+        if (!pond.has(K(x, y - 1))) R(px, py, T, 5, '#2f6f8f'); // shade under the north bank
+        for (let i = 0; i < 2; i++) R(px + Math.floor(r() * 11), py + 4 + Math.floor(r() * 10), 3 + Math.floor(r() * 3), 1, '#6fb6cf');
+      });
+      pond.forEach((k) => {
+        const [x, y] = k.split(',').map(Number), px = x * T, py = y * T;
+        const rim = (sx, sy, w, h) => {
+          R(sx, sy, w, h, '#8f897c');
+          for (let i = 0; i < Math.max(w, h); i += 4) R(sx + (w > h ? i : 0), sy + (w > h ? 0 : i), w > h ? 3 : w, w > h ? h : 3, '#b3ad9e');
+        };
+        if (!pond.has(K(x, y - 1))) rim(px, py - 2, T, 3);
+        if (!pond.has(K(x, y + 1))) rim(px, py + T - 2, T, 3);
+        if (!pond.has(K(x - 1, y))) rim(px - 1, py, 3, T);
+        if (!pond.has(K(x + 1, y))) rim(px + T - 2, py, 3, T);
+      });
+    });
+
+    // bridge deck, railings and lotus pads sit above the swimming koi
+    rb.add({
+      type: 'canvas', key: 'garden-overlay', x: 0, y: 0, ox: 0, oy: 0, depth: 2,
+      make: () => {
+        const c = PX.canvas(rb.W * T, rb.H * T), ctx = c.getContext('2d');
+        const R = (x, y, w, h, col) => { ctx.fillStyle = col; ctx.fillRect(x, y, w, h); };
+        const wet = (x, y) => pond.has(K(x, y)) && !bridge.has(K(x, y));
+        bridge.forEach((k) => {
+          const [x, y] = k.split(',').map(Number), px = x * T, py = y * T;
+          const vertical = (x === 23 || x === 24) && y >= 10 && y <= 11;
+          R(px, py, T, T, '#a8743f');
+          for (let i = 0; i < T; i += 4) vertical ? R(px, py + i, T, 1, '#7a5028') : R(px + i, py, 1, T, '#7a5028');
+          R(px, py + T - 1, T, 1, '#6a4422');
+        });
+        bridge.forEach((k) => {
+          const [x, y] = k.split(',').map(Number), px = x * T, py = y * T;
+          const post = (sx, sy) => { R(sx, sy - 3, 3, 5, '#741520'); R(sx, sy - 4, 3, 1, '#e3b341'); };
+          if (wet(x, y - 1)) { R(px, py, T, 2, '#a3202b'); R(px, py, T, 1, '#c7403a'); post(px, py + 1); post(px + 13, py + 1); }
+          if (wet(x, y + 1)) { R(px, py + T - 2, T, 2, '#a3202b'); R(px, py + T - 2, T, 1, '#c7403a'); post(px, py + T - 1); post(px + 13, py + T - 1); }
+          if (wet(x - 1, y)) { R(px, py, 2, T, '#a3202b'); R(px, py, 1, T, '#c7403a'); post(px, py + 2); post(px, py + 14); }
+          if (wet(x + 1, y)) { R(px + T - 2, py, 2, T, '#a3202b'); R(px + T - 1, py, 1, T, '#741520'); post(px + T - 3, py + 2); post(px + T - 3, py + 14); }
+        });
+        [[22, 5, 0], [26, 4, 1], [27, 13, 0], [33, 13, 1], [22, 10, 1], [34, 7, 0], [30, 12, 0], [27, 6, 1]].forEach(([x, y, flower]) => {
+          const px = x * T + 3, py = y * T + 4;
+          R(px + 1, py, 7, 6, '#4f8f3a'); R(px, py + 1, 9, 4, '#4f8f3a'); R(px + 2, py + 1, 5, 1, '#78b85a'); R(px + 4, py + 2, 2, 1, '#3a86a8');
+          R(px + 8, py + 6, 5, 4, '#5f9f46'); R(px + 9, py + 5, 3, 1, '#5f9f46');
+          if (flower) { R(px + 3, py - 2, 3, 3, '#f2a6b8'); R(px + 4, py - 3, 1, 1, '#ffffff'); R(px + 4, py - 1, 1, 1, '#f0c75a'); }
+        });
+        return c;
+      },
+    });
+    rb.add({ type: 'koi', tiles: [...pond].map((k) => k.split(',').map(Number)), count: 8, depth: 1 });
+
+    // island pavilion
+    rb.block(29, 4, 5, 4);
+    rb.add(img('pavilion', 31 * T + 8, 8 * T));
+    rb.interactables.push({
+      x: 29 * T, y: 6 * T, w: 80, h: 32, reach: 12, label: 'look around the pavilion',
+      action: { type: 'info', title: 'Fish-Viewing Pavilion', html: `<p>A small open pavilion (<em>ting</em> 亭) on an island, reached by a zigzag bridge, in the spirit of the classical gardens of Suzhou and Hangzhou.</p>
+        <p>Gardens like these were built as miniature landscapes: water, rock and plants arranged so that every turn of the path shows a new view. The bent bridge slows the walk and turns you toward the water; the koi below have long been a garden favorite and a symbol of abundance.</p>
+        <p class="muted">Just a place to rest between exhibits. The way back into the museum is the red door.</p>` },
+    });
+
+    const put = (key, tx, ty, w = 1) => { rb.block(tx, ty, w, 1); rb.add(img(key, tx * T + 8 * w, (ty + 1) * T)); };
+    // flank the bridge entrance and the island landing
+    put('stone-lantern', 19, 11); put('stone-lantern', 19, 14); put('stone-lantern', 33, 10);
+    put('rock', 29, 10);
+    // rocks standing in the water
+    rb.add(img('rock', 34 * T + 8, 12 * T)); rb.add(img('rock', 22 * T + 8, 8 * T));
+    // trees and planting around the pond
+    put('willow', 20, 9); put('willow', 23, 16);
+    put('plum', 16, 16); put('plum', 28, 16); put('plum', 34, 16); put('plum', 5, 10);
+    put('rock', 19, 16); put('stone-lantern', 31, 16);
+    [[36, 3], [36, 6], [36, 9], [36, 12], [36, 15], [24, 1], [28, 1], [32, 1]].forEach(([x, y]) => put('bamboo', x, y));
+    put("bench", 17, 15, 2);
   }
 
   function welcomeHTML(data) {
@@ -302,17 +427,6 @@ const Rooms = (() => {
       rb.interactables.push({
         x: 12 * T - 6, y: (wy - 1) * T + 6, w: 28, h: 22, reach: 12, label: 'read the welcome placard',
         action: { type: 'info', title: g.title, html: `<p>${Common.fmt(data.lobby.welcomePlacard)}</p>` },
-      });
-    }
-
-    // the lobby cat (doesn't count toward the task list)
-    if (data.lobby.cat) {
-      const cx = 19, cy = H - 2;
-      rb.block(cx, cy);
-      rb.add({ type: 'cat', x: cx * T + 8, y: (cy + 1) * T - 1 });
-      rb.interactables.push({
-        x: cx * T, y: cy * T, w: 16, h: 16, reach: 12, raw: true, label: data.lobby.cat.prompt || '',
-        action: { type: 'cat' },
       });
     }
 

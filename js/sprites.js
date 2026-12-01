@@ -676,6 +676,88 @@ const Sprites = (() => {
     return c;
   }
 
+  // ---- Garden (outside) ----
+  // Open pavilion (ting): stone base, four red columns, dark tiled roof with upturned eaves.
+  function pavilion() {
+    const c = PX.canvas(64, 64), x = c.getContext('2d');
+    // stone platform + steps
+    PX.rect(x, 4, 50, 56, 10, '#8f8a7e'); PX.rect(x, 4, 50, 56, 2, '#b9b3a4'); PX.rect(x, 4, 59, 56, 1, '#5e5a52');
+    PX.rect(x, 24, 58, 16, 6, '#a7a193'); PX.rect(x, 24, 61, 16, 1, '#7b766b');
+    // floor under the roof (shadowed)
+    PX.rect(x, 8, 44, 48, 7, '#5f5a50');
+    // columns
+    [9, 21, 41, 53].forEach((cx) => { PX.rect(x, cx - 1, 26, 4, 25, '#a3202b'); PX.rect(x, cx - 1, 26, 1, 25, '#c7403a'); PX.rect(x, cx + 2, 26, 1, 25, '#741520'); PX.rect(x, cx - 2, 49, 6, 2, '#3a2a20'); });
+    // railing between the outer columns
+    PX.rect(x, 12, 40, 9, 2, '#741520'); PX.rect(x, 44, 40, 9, 2, '#741520');
+    // beam with gold dots
+    PX.rect(x, 4, 22, 56, 5, '#8e1f16'); PX.rect(x, 4, 22, 56, 1, '#c0392b');
+    for (let i = 7; i < 58; i += 6) PX.rect(x, i, 24, 2, 1, '#e3b341');
+    // roof: layered, wider at the bottom, corners sweeping up
+    for (let y = 4; y < 22; y++) {
+      const half = 10 + Math.round((y - 4) * 1.35);
+      const l = 32 - half, w = half * 2;
+      PX.rect(x, l, y, w, 1, y % 3 === 0 ? '#2b3340' : '#38404f');
+    }
+    PX.rect(x, 2, 19, 6, 3, '#38404f'); PX.rect(x, 0, 16, 4, 3, '#38404f'); PX.rect(x, 0, 15, 2, 1, '#e3b341');
+    PX.rect(x, 56, 19, 6, 3, '#38404f'); PX.rect(x, 60, 16, 4, 3, '#38404f'); PX.rect(x, 62, 15, 2, 1, '#e3b341');
+    PX.rect(x, 4, 21, 56, 1, '#1e232c');
+    PX.rect(x, 30, 0, 4, 5, '#e3b341'); PX.rect(x, 31, 0, 2, 1, '#fff1b8');
+    return c;
+  }
+
+  // Weeping willow: brown trunk, long drooping strands.
+  function willow() {
+    const c = PX.canvas(40, 50), x = c.getContext('2d');
+    PX.rect(x, 18, 26, 5, 22, '#5a3a20'); PX.rect(x, 18, 26, 2, 22, '#7a5230'); PX.rect(x, 16, 47, 9, 3, '#3a2614');
+    const crown = PX.blob(40, 26, [[20, 10, 11], [10, 14, 8], [30, 14, 8]], '#7fae4a', '#3a5a22', '#5d8c38', '#a6d06a');
+    x.drawImage(crown, 0, 0);
+    const r = PX.rng(4);
+    for (let i = 0; i < 18; i++) {
+      const sx = 3 + Math.floor(r() * 34), len = 10 + Math.floor(r() * 16);
+      for (let j = 0; j < len; j++) PX.rect(x, sx + (j > len * 0.6 ? 1 : 0), 14 + j, 1, 1, j % 4 === 0 ? '#a6d06a' : '#5d8c38');
+    }
+    return c;
+  }
+
+  // Stone lantern (toro-style garden lantern).
+  function stoneLantern() {
+    const c = PX.canvas(14, 24), x = c.getContext('2d');
+    PX.rect(x, 2, 21, 10, 3, '#6d6a62');
+    PX.rect(x, 5, 13, 4, 8, '#8f8a80'); PX.rect(x, 5, 13, 1, 8, '#aaa497');
+    PX.rect(x, 3, 7, 8, 6, '#8f8a80'); PX.rect(x, 5, 8, 4, 3, '#ffd27a'); PX.rect(x, 6, 9, 2, 1, '#fff1b8');
+    PX.rect(x, 0, 4, 14, 3, '#6d6a62'); PX.rect(x, 0, 4, 14, 1, '#aaa497');
+    PX.rect(x, 3, 1, 8, 3, '#6d6a62'); PX.rect(x, 6, 0, 2, 1, '#6d6a62');
+    return c;
+  }
+
+  // Clump of bamboo.
+  function bamboo() {
+    const c = PX.canvas(20, 40), x = c.getContext('2d');
+    [[3, 4], [8, 0], [13, 6], [16, 10]].forEach(([sx, top]) => {
+      PX.rect(x, sx, top, 2, 40 - top, '#5e9a3a'); PX.rect(x, sx, top, 1, 40 - top, '#86c25a');
+      for (let y = top + 6; y < 40; y += 7) PX.rect(x, sx, y, 2, 1, '#3c6a24');
+    });
+    const r = PX.rng(12);
+    for (let i = 0; i < 16; i++) { const lx = Math.floor(r() * 17), ly = Math.floor(r() * 30); PX.rect(x, lx, ly, 3, 1, '#4d8a32'); PX.rect(x, lx + 1, ly + 1, 2, 1, '#86c25a'); }
+    return c;
+  }
+
+  // Plum tree in blossom.
+  function plumTree() {
+    const c = PX.canvas(30, 40), x = c.getContext('2d');
+    PX.rect(x, 13, 18, 4, 20, '#4a2e1c'); PX.rect(x, 11, 37, 8, 3, '#2e1c10');
+    [[13, 22, 7, 16], [16, 20, 23, 12], [14, 16, 9, 8], [16, 15, 21, 6]].forEach(([x1, y1, x2, y2]) => {
+      const n = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1));
+      for (let i = 0; i <= n; i++) PX.rect(x, Math.round(x1 + (x2 - x1) * i / n), Math.round(y1 + (y2 - y1) * i / n), 2, 1, '#4a2e1c');
+    });
+    const r = PX.rng(21);
+    for (let i = 0; i < 70; i++) {
+      const bx = 3 + Math.floor(r() * 24), by = 2 + Math.floor(r() * 20);
+      PX.rect(x, bx, by, 2, 2, i % 4 === 0 ? '#ffffff' : (i % 2 ? '#f2a6b8' : '#e47a96'));
+    }
+    return c;
+  }
+
   function signpost() {
     const c = PX.canvas(18, 24), x = c.getContext('2d');
     PX.rect(x, 8, 10, 2, 14, '#4a2e18');
@@ -903,6 +985,11 @@ const Sprites = (() => {
     addCanvas(scene, 'bench', bench());
     addCanvas(scene, 'tree', tree());
     addCanvas(scene, 'signpost', signpost());
+    addCanvas(scene, 'pavilion', pavilion());
+    addCanvas(scene, 'willow', willow());
+    addCanvas(scene, 'stone-lantern', stoneLantern());
+    addCanvas(scene, 'bamboo', bamboo());
+    addCanvas(scene, 'plum', plumTree());
     addCanvas(scene, 'lectern', lectern());
     addCanvas(scene, 'candle', candle());
     addCanvas(scene, 'mote', mote());
