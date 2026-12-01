@@ -84,6 +84,46 @@
           "People have retold my story as a romance, a horror film and a cartoon. I wonder which one is really me."
         ]
       }
+    },
+    {
+      "id": "peach",
+      "name": "Peach Blossom Spring",
+      "shortName": "PEACH",
+      "theme": "peach",
+      "description": "",
+      "character": {
+        "name": "The Fisherman",
+        "position": "standing beside the centerpiece",
+        "prompt": "Talk to the Fisherman",
+        "lines": [
+          "Oh! A visitor. I'm only a fisherman, but I once saw something no one believes.",
+          "I followed a stream into a grove of peach blossoms and found a narrow opening in the mountains.",
+          "Beyond it lived people whose ancestors had fled the violence of the Qin dynasty. They had no idea how many dynasties had risen and fallen since.",
+          "They asked me not to tell outsiders. I marked my route anyway and reported it to the government.",
+          "But when I tried to go back, the path could no longer be found.",
+          "People have been searching for their own Peach Blossom Spring ever since. Look around and see what they found."
+        ]
+      }
+    },
+    {
+      "id": "sorrow",
+      "name": "Song of Everlasting Sorrow",
+      "shortName": "SORROW",
+      "theme": "sorrow",
+      "description": "",
+      "character": {
+        "name": "Yang Guifei",
+        "position": "standing in front of the centerpiece",
+        "prompt": "Talk to Yang Guifei",
+        "lines": [
+          "Welcome to the palace. I am Yang Guifei, beloved consort of Emperor Xuanzong.",
+          "Our days at court were full of luxury, while political disorder grew beyond the palace walls.",
+          "When rebellion forced the court to flee the capital, the emperor's own troops demanded my death.",
+          "In Bai Juyi's poem, a search reaches me beyond the human world, and I am still longing for him.",
+          "Some remember us as tragic lovers. Others remember the catastrophe our love was part of.",
+          "Every age tells our story a little differently. Walk the hall and see for yourself."
+        ]
+      }
     }
   ],
   "lobbyCat": {
@@ -92,8 +132,8 @@
     "text": "The cat stretches and goes back to sleep."
   },
   "taskWindow": {
-    "start": "Explore the four exhibit rooms and talk to the figure in each one.",
-    "complete": "All four stories heard. Head to the EXIT."
+    "start": "Explore the six exhibit rooms and talk to the figure in each one.",
+    "complete": "All six stories heard. Head to the EXIT."
   },
   "artworks": [
     {
@@ -105,9 +145,10 @@
       "creator": "Anonymous; course translation by Evelyn Shih",
       "date": "Believed to have circulated during the Northern Wei dynasty (386–534 CE)",
       "medium": "Folk ballad (yuefu poem)",
-      "image": "images/mulan/mulan-ballad.svg",
-      "caption": "When the army calls up her aging father, Mulan buys a horse, saddle, bridle and whip at the markets and goes in his place. She fights for twelve years without anyone discovering she is a woman. Offered a high government post, she turns it down and asks only to go home.",
-      "curatorNote": "The ballad is short and plain. Mulan's motive is duty to her family, not personal glory, and her return home is treated as the happy ending. She has no surname yet and no love story.",
+      "image": "images/mulan/ballad-of-mulan.jpg",
+      "relationship": "ORIGINAL WORK",
+      "caption": "The “Mulan Poem” begins with a practical family problem. Mulan’s father has been called to military service, but he has no grown son who can take his place. Mulan therefore buys a horse and military equipment and goes to war in her father’s stead. After years of service, she refuses an official post, returns home, puts on her former clothing, and only then reveals to her astonished comrades that she is a woman.",
+      "curatorNote": "What is striking is how little the poem explains Mulan’s internal feelings about gender. Her decision is presented primarily as an act of family responsibility, and nothing during twelve years of military service allows her companions to distinguish her ability from that of a man. The closing image of male and female hares running together therefore raises a larger question: if gender cannot be recognized through what someone is capable of doing, how important is that distinction in the first place?",
       "citation": "Anonymous. \"Mulan Poem.\" Translated by Evelyn Shih."
     },
     {
@@ -144,9 +185,11 @@
       "creator": "Walt Disney Feature Animation; dir. Barry Cook and Tony Bancroft",
       "date": "Released June 19, 1998",
       "medium": "Animated musical film",
-      "image": "images/mulan/mulan-disney.svg",
-      "caption": "Mulan disguises herself as a male soldier named \"Ping\" to take her father's place, with a small dragon named Mushu as her sidekick.",
-      "curatorNote": "Disney keeps the core plot of the ballad but shifts the motive from family duty to self-discovery. Mulan is fighting to prove who she really is, which reflects American ideas about individuality more than the ballad's focus on filial loyalty.",
+      "image": "images/mulan/mulan-1998.jpg",
+      "relationship": "ADAPTATION",
+      "videoUrl": "https://www.youtube.com/watch?v=xt4WBB4-uDc",
+      "caption": "Disney retains the central premise of the poem: Mulan disguises herself as a male soldier named Ping so that she can take her father’s place in the army. Yet the film greatly expands a gender conflict that the early poem leaves mostly unstated. Before the war even begins, the Matchmaker sequence shows Mulan struggling to perform the kind of femininity expected of her.",
+      "curatorNote": "The film also changes what Mulan’s eventual success must prove. Once her identity is exposed, she can no longer succeed because others believe she is a man. Her role in saving the emperor occurs after those around her know she is a woman. The ancient story of filial substitution therefore becomes more explicitly a modern story about identity: Mulan must not only demonstrate that she can perform a male role, but eventually convince society to recognize her abilities without the disguise.",
       "citation": "Cook, Barry, and Tony Bancroft, dirs. *Mulan*. Burbank, CA: Walt Disney Pictures, 1998."
     },
     {
@@ -157,10 +200,25 @@
       "creator": "Walt Disney Pictures; dir. Niki Caro",
       "date": "Released on Disney+ September 4, 2020",
       "medium": "Live-action film",
-      "image": "images/mulan/mulan-2020.svg",
-      "caption": "A live-action remake of the 1998 film starring Liu Yifei, filmed in New Zealand and China. It drops the songs and Mushu and adds Xianniang, a witch played by Gong Li.",
-      "curatorNote": "The 2020 film pulls back toward the ballad's emphasis on loyalty and family, while adding a magical \"chi\" that makes Mulan exceptional from birth. It also drew criticism because most of the production team was not of Chinese descent, raising the question of who gets to retell this story.",
+      "image": "images/mulan/mulan-2020.jpg",
+      "relationship": "RE-ADAPTATION",
+      "videoUrl": "https://www.youtube.com/watch?v=g9cK-HNVgJI",
+      "caption": "Disney returned to the same legend in 2020, again presenting Hua Mulan as a daughter who takes the place of her ailing father after the emperor orders one man from each family to serve. The screenplay explicitly identifies the “Ballad of Mulan” as one of its narrative foundations.",
+      "curatorNote": "Yet this version does not simply reproduce Disney’s 1998 interpretation. It removes much of the earlier film’s musical comedy and presents Mulan primarily through the visual language of the martial epic. Her exceptional ability as a warrior is emphasized much earlier, while the story increasingly centers on her need to stop concealing her true identity and abilities. The existence of two very different Disney Mulans demonstrates an important feature of literary afterlives: even an adaptation can itself become a tradition that later creators choose to revise.",
       "citation": "Caro, Niki, dir. *Mulan*. Burbank, CA: Walt Disney Pictures, 2020. Disney+."
+    },
+    {
+      "id": "woman-warrior",
+      "room": "mulan",
+      "role": "modern",
+      "title": "The Woman Warrior",
+      "creatorDate": "Maxine Hong Kingston, 1976",
+      "medium": "Memoir / Mythic Rewriting, 1976",
+      "image": "images/mulan/woman-warrior.jpg",
+      "relationship": "LITERARY REIMAGINING",
+      "caption": "Maxine Hong Kingston’s The Woman Warrior blends autobiography, family memory, mythology, and storytelling to examine the intersecting identities of being female, Chinese, immigrant, and American. In the chapter “White Tigers,” Kingston imagines herself living through a version of the Fa Mu Lan story, transforming the inherited woman warrior into a fantasy through which she can confront oppression and imagine female power.",
+      "curatorNote": "Kingston is not simply retelling the Mulan poem. Her Fa Mu Lan story deliberately combines the Mulan tradition with other Chinese legends and with the narrator’s own experience. Mulan therefore becomes a model that can be rewritten rather than faithfully preserved. The filial daughter who takes her father’s place in battle is transformed into a figure through whom a Chinese American woman can think about gender, racial identity, family stories, anger, and her own ability to speak.",
+      "citation": ""
     },
     {
       "id": "journey-monkey",
@@ -171,9 +229,10 @@
       "creator": "Traditionally attributed to Wu Cheng'en (c. 1500–1582); course translation by Arthur Waley, *Monkey*",
       "date": "Published in the 1590s, Ming dynasty",
       "medium": "Novel (100 chapters)",
-      "image": "images/journey/journey-monkey.svg",
-      "caption": "Born from a stone, Sun Wukong learns magic, wreaks havoc in Heaven, and is trapped under a mountain for 500 years. He's freed to protect the monk Xuanzang (Tripitaka) on his journey west to bring Buddhist scriptures back to China.",
-      "curatorNote": "Monkey's early chapters are about pride and rebellion. The rest of the journey is about discipline: the trickster has to learn to serve something bigger than himself. That tension between freedom and control is what later versions keep coming back to.",
+      "image": "images/journey/journey-to-the-west.jpg",
+      "relationship": "ORIGINAL WORK",
+      "caption": "Journey to the West developed from the historical pilgrimage of the Tang monk Xuanzang, who traveled to India in search of Buddhist scriptures. Over centuries, that journey was transformed into a fantastic narrative filled with demons, gods, magical weapons, and supernatural companions. Its most famous character is Sun Wukong, the Monkey King, who begins as an immensely powerful but undisciplined rebel. After seeking immortality and challenging the authority of Heaven, Wukong is defeated by the Buddha and later becomes one of Xuanzang’s protectors on the journey west.",
+      "curatorNote": "Our course readings presented two ways of understanding the novel. Hu Shi emphasizes its humor, satire, and entertainment, while Anthony Yu argues that these qualities coexist with serious religious meaning. Wukong’s journey is therefore not only a sequence of adventures: it can also be read as a process of cultivation in which enormous power must be disciplined and attachments, pride, and desire must gradually be overcome. Later works have repeatedly preserved Wukong while giving that process of “cultivation” very different meanings.",
       "citation": "Wu Cheng'en. *Monkey*. Translated by Arthur Waley."
     },
     {
@@ -210,9 +269,11 @@
       "creator": "Game Science",
       "date": "Released August 20, 2024 (PlayStation 5, PC)",
       "medium": "Video game (action RPG)",
-      "image": "images/journey/journey-blackmyth.svg",
-      "caption": "The player controls \"the Destined One,\" a monkey warrior traveling through a dark, detailed world built on the novel's characters and Chinese mythology.",
-      "curatorNote": "The game takes Wukong's story after the novel ends and turns it into a grim, cinematic quest. It shows how a sixteenth-century story can become a global hit and a point of national pride for Chinese game design.",
+      "image": "images/journey/black-myth-wukong.png",
+      "relationship": "REIMAGINING",
+      "videoUrl": "https://www.youtube.com/watch?v=pnSsgRJmsCc",
+      "caption": "Black Myth: Wukong is an action RPG explicitly based on Journey to the West. Instead of simply allowing the player to reenact Xuanzang’s pilgrimage, the game presents the classical novel as a legendary past whose hidden truths must be uncovered. The player takes the role of the “Destined One” and travels through a world filled with characters, creatures, locations, and stories drawn from the Journey to the West tradition.",
+      "curatorNote": "The shift into a video game changes how audiences experience the story. Wukong’s supernatural powers, transformations, weapons, and battles become especially suited to interactive combat, while the player now participates directly in overcoming the obstacles ahead. The game demonstrates how Journey to the West can survive by becoming a mythological world rather than only a fixed narrative: later creators can treat the original as a past to revisit, explore, and reinterpret.",
       "citation": "Game Science. *Black Myth: Wukong*. Game Science, 2024. PlayStation 5 and PC."
     },
     {
@@ -228,6 +289,34 @@
       "caption": "A little monkey is rescued, grows up and becomes Sun Wukong. Later, on the pilgrimage, Wukong fights a fierce battle with the Six-Eared Macaque, his exact double. Liu Xiao Ling Tong, who played Sun Wukong in the famous 1986 TV series, and Ma Dehua lead the cast. The project spent about ten years in development.",
       "curatorNote": "This film adapts one of the novel's most famous episodes, the fight between the real and fake Monkey Kings (our optional course reading). Casting the actor from the 1986 TV series shows how one performance can become the \"official\" Wukong for generations of Chinese audiences. Since it hasn't come out yet, this placard shows the poster and notes it as an upcoming release.",
       "citation": "Zhao Ji and Zhang Ke, dirs. *Journey to the West: The True and False Monkey King* (Xiyouji zhen jia Meihouwang). Ruyi Films. Planned release."
+    },
+    {
+      "id": "dragon-ball",
+      "room": "journey",
+      "role": "modern",
+      "title": "Dragon Ball",
+      "medium": "Manga/Anime",
+      "image": "images/journey/dragon-ball.png",
+      "relationship": "DIRECT INSPIRATION",
+      "videoUrl": "https://www.youtube.com/watch?v=M42X-rM68o4",
+      "videoStart": 2,
+      "videoEnd": 84,
+      "caption": "Akira Toriyama openly described the beginning of Dragon Ball as a modernized version of Journey to the West. Son Goku takes his name from the Japanese pronunciation of Sun Wukong, and early Dragon Ball preserves many recognizable elements: Goku has a monkey tail, carries a magical extending staff, travels on a cloud, and sets out on a quest with companions. Toriyama even identified early counterparts between the two stories, including Bulma and Xuanzang and Oolong and Zhu Bajie.",
+      "curatorNote": "As Dragon Ball developed, however, it moved increasingly away from the pilgrimage and toward martial arts competition and ever-stronger opponents. Wukong’s continual cultivation therefore survives in a dramatically altered form. Rather than disciplining himself on a Buddhist journey toward enlightenment, Goku continually trains to surpass his physical limits. A religious journey of self-cultivation becomes one of modern popular culture’s most famous stories of self-improvement through strength.",
+      "citation": ""
+    },
+    {
+      "id": "american-born-chinese",
+      "room": "journey",
+      "role": "modern",
+      "title": "American Born Chinese",
+      "medium": "Graphic Novel / Television",
+      "image": "images/journey/american-born-chinese.webp",
+      "relationship": "REIMAGINING",
+      "videoUrl": "https://www.youtube.com/watch?v=YrV3pOo3ycU",
+      "caption": "Gene Luen Yang’s American Born Chinese combines the story of Chinese American teenager Jin Wang with a reimagined version of the Monkey King. The graphic novel places the Monkey King’s desire to transcend what he is beside Jin’s own discomfort with his Chinese American identity. The Disney+ adaptation likewise brings Sun Wukong, Guanyin, and other mythological figures into a contemporary story about a teenager struggling with identity and belonging.",
+      "curatorNote": "Here, the Monkey King’s struggle with transformation is no longer primarily about Buddhist cultivation. Instead, it becomes useful for examining cultural identity, shame, assimilation, and self-acceptance. American Born Chinese shows why Wukong remains so adaptable: his supernatural transformations can be reinterpreted as a modern question about whether becoming someone “better” requires rejecting who one already is.",
+      "citation": ""
     },
     {
       "id": "qin-annals",
@@ -251,9 +340,10 @@
       "creator": "Sima Qian (c. 145–86 BCE); course translation by Burton Watson",
       "date": "Han dynasty, from the *Shiji*, chapter 86",
       "medium": "Historical text",
-      "image": "images/qin/qin-jingke.svg",
-      "caption": "Jing Ke, sent by the Crown Prince of Yan, tries to stab the King of Qin with a dagger hidden inside a rolled-up map, and fails.",
-      "curatorNote": "Even though he fails, Jing Ke is remembered as loyal and brave. His attempt on the king's life is the moment that Hero and The Emperor and the Assassin both retell.",
+      "image": "images/qin/biography-of-jing-ke.png",
+      "relationship": "ORIGINAL WORK",
+      "caption": "Sima Qian’s account of Jing Ke appears in the Records of the Grand Historian among the biographies of assassin-retainers. As the state of Qin expands toward the smaller state of Yan, Prince Dan asks Jing Ke to undertake an almost impossible mission against the King of Qin. To gain access to the court, Jing Ke presents the severed head of the Qin fugitive Fan Yuqi and a map concealing a dagger.",
+      "curatorNote": "Before departing, Jing Ke sings at the Yi River while his companions dress in mourning clothes, making clear that everyone understands he is unlikely to return. His assassination ultimately fails, and Qin later conquers Yan. Yet Sima Qian still preserves Jing Ke as a memorable figure. His failure makes the story more complicated rather than meaningless: readers are asked to consider whether courage, loyalty, and willingness to sacrifice oneself can make someone heroic even when the action itself accomplishes nothing.",
       "citation": "Sima Qian. \"The Biography of Jing Ke\" (from \"The Biographies of the Assassin-Retainers\"). In *Records of the Grand Historian: Qin Dynasty*, translated by Burton Watson, 223–37. Hong Kong: Renditions; New York: Columbia University Press, 1993."
     },
     {
@@ -290,9 +380,12 @@
       "creator": "Dir. Zhang Yimou",
       "date": "First released in China October 24, 2002",
       "medium": "Wuxia (martial arts) film",
-      "image": "images/qin/qin-hero.svg",
-      "caption": "A nameless swordsman (Jet Li) is invited before the King of Qin (Chen Daoming) to describe how he defeated three assassins. As the king questions his story, the truth turns out to be different. The film is loosely based on Jing Ke's assassination attempt.",
-      "curatorNote": "Hero reverses Sima Qian. The assassin chooses not to kill the king, deciding that unifying \"all under heaven\" is worth the cost. Many critics saw this as a defense of strong central rule, which makes it one of the most debated retellings in the room.",
+      "image": "images/qin/hero.jpg",
+      "relationship": "HISTORICAL REIMAGINING",
+      "videoUrl": "https://www.youtube.com/watch?v=E1N0IvW6HyI",
+      "videoEnd": 130,
+      "caption": "Zhang Yimou’s Hero is not a direct adaptation of Sima Qian’s biography, but it deliberately returns to the same historical situation: assassins oppose the King of Qin as he attempts to unify the competing states. The central warrior, Nameless, earns an opportunity to approach the king closely enough to kill him.",
+      "curatorNote": "The crucial difference is that Hero substantially changes the moral problem. Rather than following Jing Ke through an assassination that fails, the film imagines an assassin who ultimately chooses not to kill. The possibility that Qin’s unification could bring an end to endless warfare becomes part of that decision. In this sense, Hero almost reverses the older story: it asks whether refusing assassination might be as meaningful as Jing Ke’s willingness to die attempting it. The same historical moment can therefore generate opposite definitions of heroism.",
       "citation": "Zhang Yimou, dir. *Hero* (Yingxiong). 2002."
     },
     {
@@ -303,9 +396,11 @@
       "creator": "Dir. Chen Kaige",
       "date": "1998",
       "medium": "Historical drama film",
-      "image": "images/qin/qin-emperorassassin.svg",
-      "caption": "Starring Gong Li as Lady Zhao, Zhang Fengyi as Jing Ke and Li Xuejian as Ying Zheng (the future First Emperor), the film follows Jing Ke's attempt on the king's life, based mainly on Sima Qian's account.",
-      "curatorNote": "Released four years before Hero, this film stays closer to the historical record and shows Ying Zheng growing more ruthless as he conquers. Putting the two films side by side shows how differently directors can read the same story.",
+      "image": "images/qin/emperor-and-the-assassin.jpg",
+      "relationship": "HISTORICAL ADAPTATION",
+      "videoUrl": "https://www.youtube.com/watch?v=fTaU6ziWKD8",
+      "caption": "Chen Kaige’s The Emperor and the Assassin directly dramatizes Jing Ke’s attempted assassination and the rise of the future First Emperor. It retains the central historical figures of Jing Ke, Prince Dan, and the King of Qin, as well as the expanding Qin state and the assassination plot.",
+      "curatorNote": "Film allows the relatively concentrated biography to expand into a much larger political tragedy. The King of Qin becomes a central psychological character whose desire to unify China is placed beside the extraordinary violence used to accomplish it. Jing Ke’s mission is therefore no longer only a test of one assassin’s courage. His attempt to kill the king becomes part of a larger question about political legitimacy: can the promise of ending centuries of division justify the brutality required to create a unified empire?",
       "citation": "Chen Kaige, dir. *The Emperor and the Assassin* (Jing Ke ci Qin wang). 1998."
     },
     {
@@ -322,6 +417,19 @@
       "citation": "Firaxis Games. *Sid Meier's Civilization IV*. 2K Games, 2005. / Firaxis Games. *Sid Meier's Civilization VI*. 2K, 2016."
     },
     {
+      "id": "qins-moon",
+      "room": "qin",
+      "role": "modern",
+      "title": "Qin’s Moon / The Legend of Qin",
+      "medium": "Animated Wuxia Series",
+      "image": "images/qin/qins-moon.jpg",
+      "relationship": "FICTIONAL CONTINUATION",
+      "videoUrl": "https://www.youtube.com/watch?v=m-ZWkhpsrWc",
+      "caption": "Qin’s Moon is a Chinese 3D animated wuxia series set during the creation and eventual fall of the Qin dynasty. Rather than ending with the political events surrounding Qin’s rise, it creates an expansive fictional world in which swordsmen, philosophical schools, historical characters, and invented heroes coexist. Its young protagonist, Jing Tianming, is connected to the legacy of Jing Ke and becomes part of the resistance and conflicts produced by the new empire.",
+      "curatorNote": "This is a different kind of adaptation. Jing Ke’s failed assassination becomes an origin point rather than an ending. The political struggle he cannot resolve is inherited by a younger generation, allowing a short historical episode to expand into a long-running fantasy adventure. Jing Ke survives not because the original event changes, but because later storytellers imagine what his unfinished struggle might leave behind.",
+      "citation": ""
+    },
+    {
       "id": "nie-liaozhai",
       "room": "nie",
       "role": "original",
@@ -330,9 +438,10 @@
       "creator": "Pu Songling (1640–1715); course translation titled \"The Magic Sword and the Magic Bag\"",
       "date": "Qing dynasty; circulated in handwritten copies, first published in 1766",
       "medium": "Classical tale from *Strange Tales from a Chinese Studio* (Liaozhai zhiyi)",
-      "image": "images/nie/nie-liaozhai.svg",
-      "caption": "The scholar Ning Caichen stays at the deserted Lanruo Temple, where the ghost Nie Xiaoqian is forced by a demon to lure men to their deaths. Because Ning can't be tempted, she warns him instead. With the help of the swordsman Yan Chixia, Ning frees her and carries her bones home.",
-      "curatorNote": "Pu Songling's ghosts aren't meant to be terrifying. Xiaoqian is a victim who earns her way back into human life through loyalty and kindness. The story is as much about virtue as it is about the supernatural.",
+      "image": "images/nie/nie-xiaoqian-pu-songling.jpg",
+      "relationship": "ORIGINAL WORK",
+      "caption": "Pu Songling’s “Nie Xiaoqian” belongs to Strange Tales from a Chinese Studio, a Qing-dynasty collection in which ghosts, fox spirits, demons, dreams, and other supernatural beings repeatedly enter ordinary human life. In this story, the upright scholar Ning Caichen takes shelter near an abandoned temple and encounters the beautiful ghost Nie Xiaoqian. Xiaoqian has been enslaved by a demon and forced to use her beauty to lure men to their deaths. Ning resists both sexual temptation and bribery, and his integrity eventually leads Xiaoqian to reveal the truth and ask for his help. With the assistance of the swordsman Yan Chixia, Ning frees her from the demon’s control and later helps rebury her remains.",
+      "curatorNote": "The supernatural allows the story to blur boundaries between danger and sympathy, human and ghost, desire and morality. Xiaoqian begins as a threatening seductress but becomes one of the story’s most sympathetic figures, making “strangeness” a way of questioning who truly deserves moral judgment.",
       "citation": "Pu Songling. \"The Magic Sword and the Magic Bag\" (\"Nie Xiaoqian\"). In *Strange Stories from a Chinese Studio*."
     },
     {
@@ -356,9 +465,12 @@
       "creator": "Dir. Ching Siu-tung; prod. Tsui Hark",
       "date": "Released July 18, 1987",
       "medium": "Fantasy horror film",
-      "image": "images/nie/nie-ghoststory.svg",
-      "caption": "Leslie Cheung plays Ning, a timid traveling tax collector, with Joey Wong as Nie Xiaoqian and Wu Ma as the Taoist swordsman Yan Chixia.",
-      "curatorNote": "The film turns a moral tale into a mix of romance, horror, comedy and martial arts, with flying swords and special effects. The love story moves to the center, and the ghost becomes a tragic romantic heroine. It made Nie Xiaoqian one of the most recognizable figures in Hong Kong cinema.",
+      "image": "images/nie/chinese-ghost-story-1987.jpg",
+      "relationship": "REIMAGINING",
+      "videoUrl": "https://www.youtube.com/watch?v=e0dpajscuPo",
+      "videoStart": 30,
+      "caption": "Tsui Hark and director Ching Siu-tung reworked “Nie Xiaoqian” into one of Hong Kong cinema’s most famous combinations of romance, horror, fantasy, comedy, and action. Ning again encounters Xiaoqian at a haunted temple and learns that she is enslaved by a powerful demon who forces her to lure men to their deaths. With the help of the swordsman Yan, he attempts to free her.",
+      "curatorNote": "The 1987 film consciously builds on both Pu Songling and the 1960 Enchanting Shadow, but updates them through special effects, elaborate action, pop music, and a much more pronounced star-crossed romance. Its enormous cultural influence shows how adaptation can reshape the way an older story is remembered: for many later audiences, “Nie Xiaoqian” becomes above all the story of a human man and ghost woman whose love attempts to cross the boundary between life and death.",
       "citation": "Ching Siu-tung, dir. *A Chinese Ghost Story* (Sinnui yauwan). Produced by Tsui Hark. Hong Kong: Cinema City and Film Workshop, 1987."
     },
     {
@@ -369,9 +481,11 @@
       "creator": "Dir. Andrew Chen; written and produced by Tsui Hark; animation by Triangle Staff",
       "date": "Released July 31, 1997",
       "medium": "Animated film",
-      "image": "images/nie/nie-animation1997.svg",
-      "caption": "A young debt collector named Ning travels into the world of ghosts and falls for Xiaoqian, while ghost hunters chase them both. The two try to reach the Reincarnation Gate so she can be reborn as a human.",
-      "curatorNote": "Tsui Hark retold his own 1987 hit as an anime-style cartoon for a younger audience. It keeps the bare bones of the story but turns it into a gentle teen romance full of cartoon ghosts and monsters, far from Pu Songling's moral tale.",
+      "image": "images/nie/chinese-ghost-story-animation.jpg",
+      "relationship": "ANIMATED REIMAGINING",
+      "videoUrl": "https://www.youtube.com/watch?v=xWGqay5qiOU",
+      "caption": "A decade after the 1987 film, Tsui Hark returned to the story through animation. The basic human-ghost romance remains, but the film builds a much larger fantasy world filled with ghost hunters, supernatural cities, reincarnation, strange creatures, and new comic elements. The International Film Festival Rotterdam describes it as an animated version of the earlier box-office hit, produced with a combination of traditional and then-new digital techniques.",
+      "curatorNote": "Animation allows the supernatural world to become far less constrained by physical reality than either Pu Songling’s prose or live-action cinema. Ghosts can transform, environments can behave impossibly, and the boundary between the human world and afterlife can become visually fluid. The same inherited relationship between Ning and Xiaoqian therefore becomes a vehicle for experimenting with a completely different medium and visual imagination.",
       "citation": "Chen, Andrew, dir. *A Chinese Ghost Story: The Tsui Hark Animation* (Xiao Qian). Written and produced by Tsui Hark. Hong Kong: Film Workshop, 1997."
     },
     {
@@ -412,6 +526,126 @@
       "caption": "Pu Songling himself falls into an old well at Lanruo Temple, where a frog and a turtle make him judge the stories they tell. The film retells five tales from Strange Tales from a Chinese Studio, including \"Nie Xiaoqian.\"",
       "curatorNote": "This film makes the author part of the story, so Pu Songling ends up hearing his own tales retold. The director set the Nie Xiaoqian segment in a time of turmoil to add tension to the romance. It's a retelling that's openly about retelling, which fits the theme of this gallery.",
       "citation": "Light Chaser Animation. *Curious Tales of a Temple* (Liaozhai: Lanruo si). Directed by Cui Yuemei, Huang Heyu, Liu Yilin, Liu Yuan, Xie Junwei, and Zou Jing. 2025."
+    },
+    {
+      "id": "enchanting-shadow",
+      "room": "nie",
+      "role": "modern",
+      "title": "The Enchanting Shadow",
+      "medium": "Film, 1960",
+      "image": "images/nie/enchanting-shadow.jpg",
+      "relationship": "DIRECT ADAPTATION",
+      "videoUrl": "https://www.youtube.com/watch?v=oJ_Sy5j1XYU",
+      "caption": "Li Han-hsiang’s The Enchanting Shadow directly adapts Pu Songling’s story. It preserves Ning Caichen, Nie Xiaoqian, the abandoned temple, the demon who controls her, and the swordsman who helps protect Ning. Xiaoqian initially approaches Ning as a victim forced to seduce and kill men, but his refusal to exploit her leads her to spare him and eventually seek freedom.",
+      "curatorNote": "The film places much greater emphasis on Xiaoqian as an ethereal romantic heroine. Lighting, costume, music, sets, and Betty Loh Ti’s performance transform Pu Songling’s ghost into a cinematic image of tragic beauty. This adaptation established an important visual model for the story’s later film afterlives: the frightening supernatural woman increasingly becomes the emotional center of a doomed human-ghost romance.",
+      "citation": ""
+    },
+    {
+      "id": "peach-blossom-spring-tao-qian",
+      "room": "peach",
+      "role": "original",
+      "centerpiece": true,
+      "title": "Peach Blossom Spring",
+      "creatorDate": "Tao Qian",
+      "medium": "Prose Tale, 5th century",
+      "image": "images/peach/peach-blossom-spring-tao-qian.webp",
+      "relationship": "ORIGINAL WORK",
+      "caption": "Tao Qian’s “Peach Blossom Spring” begins when a fisherman accidentally follows a stream into a grove of peach blossoms and discovers an isolated community hidden beyond a narrow opening in the mountains. Its inhabitants explain that their ancestors fled the violence of the Qin dynasty and have remained separated from the outside world ever since. They live peacefully, unaware that entire dynasties have risen and fallen beyond their refuge.",
+      "curatorNote": "When the fisherman leaves, the villagers ask him not to tell outsiders. Instead, he marks his route and reports the discovery to the government. Yet when he deliberately tries to return, the path can no longer be found. The ending complicates the idea of Peach Blossom Spring as simply a utopia. The fisherman can encounter it accidentally, but attempts to map, reproduce, and control that experience fail. The story subsequently became a literary tradition of its own.",
+      "citation": ""
+    },
+    {
+      "id": "peach-blossom-spring-melissa-fu",
+      "room": "peach",
+      "role": "modern",
+      "title": "Peach Blossom Spring",
+      "creatorDate": "Melissa Fu, 2022",
+      "medium": "Novel by Melissa Fu, 2022",
+      "image": "images/peach/peach-blossom-spring-melissa-fu.jpg",
+      "relationship": "LITERARY REIMAGINING",
+      "caption": "Melissa Fu’s Peach Blossom Spring follows Meilin and her young son Renshu as they flee the Japanese invasion of China and later traces Renshu’s life after migration to the United States. Stories carried on an illustrated scroll provide comfort and continuity as the family moves through war, displacement, and generational silence.",
+      "curatorNote": "Fu has specifically explained that she encountered Tao Qian’s “Peach Blossom Spring” while researching the novel and realized that it functioned as a “microcosm” of the larger story she was telling. The classical refuge therefore becomes more than a hidden paradise. In a novel about people repeatedly forced from their homes, Peach Blossom Spring becomes a way to think about whether “home” is a physical place that can be recovered or something preserved through memory and storytelling.",
+      "citation": ""
+    },
+    {
+      "id": "secret-love-in-peach-blossom-land",
+      "room": "peach",
+      "role": "modern",
+      "title": "Secret Love in Peach Blossom Land",
+      "creatorDate": "Stan Lai, 1986",
+      "medium": "Play by Stan Lai, 1986",
+      "image": "images/peach/secret-love-in-peach-blossom-land.jpg",
+      "relationship": "DRAMATIC REIMAGINING",
+      "caption": "Stan Lai’s Secret Love in Peach Blossom Land places two theater companies on the same stage by mistake. One is rehearsing a tragic modern story about lovers separated during the upheavals surrounding 1949; the other is performing a comic reinterpretation of the classical Peach Blossom story. As rehearsals repeatedly interrupt one another, the two narratives gradually begin to resonate across time.",
+      "curatorNote": "Tao Qian’s unreachable paradise takes on a new meaning in this historical context. Peach Blossom Land can represent not only an ideal society but also a lost home, a lost relationship, or a past that political upheaval has made impossible to recover. The classical story’s failure to return therefore becomes especially powerful when placed beside characters separated from the lives and places they once knew.",
+      "citation": ""
+    },
+    {
+      "id": "travelling-to-the-wonderland",
+      "room": "peach",
+      "role": "modern",
+      "title": "Travelling to the Wonderland",
+      "creatorDate": "Xu Bing, 2013",
+      "medium": "Installation by Xu Bing, 2013",
+      "image": "images/peach/travelling-to-the-wonderland.jpg",
+      "relationship": "VISUAL REIMAGINING",
+      "videoUrl": "https://www.youtube.com/watch?v=PeMu1bidtJQ",
+      "caption": "For the Victoria and Albert Museum, contemporary artist Xu Bing transformed the museum garden into Travelling to the Wonderland, an installation explicitly inspired by Tao Qian’s “Peach Blossom Spring.” Rocks, miniature houses, mist, light, plants, sounds, and other objects created the appearance of an idealized Chinese landscape that visitors could physically enter.",
+      "curatorNote": "Yet Xu Bing deliberately prevents the work from becoming a simple reconstruction of Tao Qian’s paradise. Modern technology, screens, cables, and artificial mechanisms remain visible from certain perspectives, revealing that the apparently natural wonderland is manufactured. That tension closely fits the original story. Peach Blossom Spring is compelling partly because it cannot be deliberately recovered; Xu Bing similarly creates a paradise that visitors can enter while reminding them that what they are seeing is an artificial attempt to reproduce an impossible ideal.",
+      "citation": ""
+    },
+    {
+      "id": "song-of-everlasting-sorrow-bai-juyi",
+      "room": "sorrow",
+      "role": "original",
+      "centerpiece": true,
+      "title": "Song of Everlasting Sorrow",
+      "creatorDate": "Bai Juyi",
+      "medium": "Narrative Poem, Tang dynasty",
+      "image": "images/sorrow/song-of-everlasting-sorrow-bai-juyi.jpg",
+      "relationship": "ORIGINAL WORK",
+      "caption": "Bai Juyi’s “Song of Everlasting Sorrow” retells the famous relationship between Emperor Xuanzong and his beloved consort Yang Guifei. Their luxurious courtship exists alongside growing political disorder, and when rebellion forces the imperial court to flee the capital, the emperor’s own troops demand Yang’s death. Xuanzong survives but becomes consumed by memory and grief.",
+      "curatorNote": "The poem does not end with ordinary historical events. A supernatural search eventually reaches Yang beyond the human world, where her continued longing confirms that their attachment survives even separation and death. The poem therefore creates an enduring tension between romance and political responsibility. Xuanzong and Yang can be remembered as tragic lovers, but their love is inseparable from imperial excess and catastrophe. That ambiguity helps explain why later creators can repeatedly return to the story while emphasizing very different meanings: beauty, romance, political failure, memory, or the impossibility of recovering what has been lost.",
+      "citation": ""
+    },
+    {
+      "id": "legend-of-the-demon-cat",
+      "room": "sorrow",
+      "role": "modern",
+      "title": "Legend of the Demon Cat",
+      "medium": "Film, 2017",
+      "image": "images/sorrow/legend-of-the-demon-cat.jpg",
+      "relationship": "CINEMATIC REIMAGINING",
+      "videoUrl": "https://www.youtube.com/watch?v=Yba215606Mc",
+      "caption": "Chen Kaige’s Legend of the Demon Cat builds a supernatural mystery around the death and memory of Yang Guifei and includes Bai Juyi himself as a character. Scholarship on the film explicitly identifies “Song of Everlasting Sorrow” as a major background text and examines how the movie translates Bai Juyi’s poetic imagery into cinematic images.",
+      "curatorNote": "Instead of treating the famous story as settled history, the film turns it into something that must be investigated. Different versions of Yang’s fate compete with one another, while extravagant visual scenes reconstruct the beauty and spectacle associated with the Tang court. This makes the film especially relevant to literary “afterlife”: it asks how poetry, memory, and storytelling can become more powerful than certainty about what historically happened.",
+      "citation": ""
+    },
+    {
+      "id": "song-of-everlasting-sorrow-wang-anyi",
+      "room": "sorrow",
+      "role": "modern",
+      "title": "The Song of Everlasting Sorrow",
+      "creatorDate": "Wang Anyi, 1995",
+      "medium": "Novel by Wang Anyi, 1995",
+      "image": "images/sorrow/song-of-everlasting-sorrow-wang-anyi.avif",
+      "relationship": "LITERARY REIMAGINING",
+      "caption": "Wang Anyi’s novel deliberately borrows the title of Bai Juyi’s poem but moves “everlasting sorrow” from the Tang imperial court to twentieth-century Shanghai. Its protagonist, Wang Qiyao, briefly becomes a local beauty-pageant celebrity and then lives through decades of changing relationships, political upheaval, aging, and nostalgia.",
+      "curatorNote": "The connection is therefore thematic rather than a direct retelling. Both works center on a celebrated beauty whose life becomes inseparable from a larger historical world that eventually disappears. By transferring the title to an ordinary modern woman, Wang Anyi asks whether “everlasting sorrow” belongs only to legendary emperors and beauties. The same structure of beauty, loss, memory, and historical change can instead describe an individual life and an entire city mourning versions of itself that no longer exist.",
+      "citation": ""
+    },
+    {
+      "id": "yang-kwei-fei",
+      "room": "sorrow",
+      "role": "modern",
+      "title": "Yang Kwei Fei",
+      "medium": "Film, 1962",
+      "image": "images/sorrow/yang-kwei-fei.jpg",
+      "relationship": "DIRECT ADAPTATION",
+      "videoUrl": "https://www.youtube.com/watch?v=qdfmL_Qhsk8",
+      "caption": "Li Han-hsiang’s Yang Kwei Fei directly identifies Bai Juyi’s poem as its source and transforms the story of Yang Guifei into a lavish color film. The Hong Kong Film Archive describes it as a major Shaw Brothers production whose elaborate sets and visual design are central to its interpretation of the story.",
+      "curatorNote": "The medium itself changes what adaptation requires. Bai Juyi can evoke beauty, luxury, decline, and grief through poetic language; cinema must decide exactly how those ideas will look. Costumes, architecture, color, movement, and Yang’s physical presence therefore become acts of interpretation. The film demonstrates that “bringing a poem to life” is never neutral: every visual decision narrows some possibilities while creating new meanings that the written poem leaves to the reader’s imagination.",
+      "citation": ""
     }
   ],
   "bibliography": [

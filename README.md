@@ -4,8 +4,9 @@ A walk-through pixel-art museum for **EALC 145 (USC)**. Visitors walk a characte
 with the keyboard (or touch buttons on a phone), stop at artworks and read museum-style placards.
 
 - **Outside** → path to the museum doors
-- **Lobby** → gallery title sign + four doorways
-- **Four exhibit rooms**: Mulan · Journey to the West · The First Emperor and Jing Ke · Nie Xiaoqian.
+- **Lobby** → gallery title sign + six doorways (3 on the left wall, 2 by the sign, 1 + EXIT on the right)
+- **Six exhibit rooms**: Mulan · Journey to the West · The First Emperor and Jing Ke · Nie Xiaoqian ·
+  Peach Blossom Spring · Song of Everlasting Sorrow.
   The ORIGINAL work sits on a big pedestal at the far end; painted floor paths branch from it to each
   MODERN version, like a family tree.
 - **EXIT** (right side of the lobby) → Bibliography Hall → the bibliography page.
@@ -32,7 +33,7 @@ There is no build step. All pixel art is original and drawn in code (`js/sprites
 > `powershell -ExecutionPolicy Bypass -File .\serve.ps1`
 
 Handy shortcut while testing: `index.html?room=journey` jumps straight into a room
-(`outside`, `lobby`, `mulan`, `journey`, `qin`, `nie`, `archive`).
+(`outside`, `lobby`, `mulan`, `journey`, `qin`, `nie`, `peach`, `sorrow`, `archive`).
 
 ---
 
@@ -67,7 +68,10 @@ Each artwork looks like this:
 | `centerpiece` | `true` on the ONE work that goes on the big pedestal at the end of the room. |
 | `status` | Optional. `"planned release"` adds a "Coming soon" badge to the placard and the in-game frame. |
 | `image` | Path to the picture file (see below). If the file doesn't exist yet, the game shows "Image coming soon". |
-| `caption`, `curatorNote`, `citation` | Placard text. Leave `curatorNote` as `""` to hide that section. |
+| `caption`, `curatorNote`, `citation` | Placard text. Leave `curatorNote` (or `citation`) as `""` to hide that section. |
+| `relationship` | Optional label shown as the badge, e.g. `"DIRECT ADAPTATION"`. Without it the badge says Original Work / Modern Reimagining. |
+| `videoUrl` | Optional YouTube link. Adds a "▶ Watch clip" button to the placard (the video only loads when clicked). |
+| `videoStart`, `videoEnd` | Optional, in seconds (e.g. `133` = 2:13), to play only part of the video. |
 
 **Formatting:** wrap a title in `*asterisks*` to make it *italic* (use this for book and film titles in
 citations). A blank line inside the text (`\n\n`) starts a new paragraph.
@@ -97,8 +101,11 @@ Keep file names lowercase with no spaces (GitHub Pages is case-sensitive: `Poste
 - `"lobby"` (optional): `"entranceSign"` (text on the big lobby sign; defaults to the gallery title) and
   `"welcomePlacard"` (the placard by the lobby door; defaults to `gallery.welcome`).
 - `"lobbyCat"`: `prompt`, `bubble` (speech bubble) and `text` (the little message after petting).
-- `"rooms"`: each room's name, short door label (max 8 letters), color `theme`, description, and its
-  `character`: `name`, `position` (`"beside the centerpiece"`, `"in front of the centerpiece"`, or
+- `"rooms"`: each room's name, short door label (max 8 letters), color `theme`
+  (`mulan`, `journey`, `qin`, `ghost`, `peach`, `sorrow`), description, and (optionally) its
+  `character`. The ORDER of the rooms sets the lobby doors: rooms 1–3 go on the left wall (top to
+  bottom), 4–5 on the far wall either side of the big sign, and 6 on the right wall above the EXIT.
+  A room's `character` has: `name`, `position` (`"beside the centerpiece"`, `"in front of the centerpiece"`, or
   mention `"ghost"` to make it float), `prompt` (shown as "Press E to …") and the dialogue `lines`.
 - `"taskWindow"`: `start` (shown at the top of the task list) and `complete` (shown once all characters
   have been talked to; the EXIT sign then glows).

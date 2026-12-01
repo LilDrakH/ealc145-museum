@@ -56,6 +56,21 @@ const UI = (() => {
       el.addEventListener('click', go);
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') go(e); });
     });
+    // video clips load only when the visitor asks for them (never autoplay on open)
+    body.querySelectorAll('[data-video]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const wrap = document.createElement('div');
+        wrap.className = 'video-frame';
+        const f = document.createElement('iframe');
+        f.src = btn.getAttribute('data-video');
+        f.title = 'Video clip';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        wrap.appendChild(f);
+        btn.replaceWith(wrap);
+      });
+    });
     isOpenFlag = true;
     syncLock();
   }
@@ -63,6 +78,7 @@ const UI = (() => {
   function close() {
     if (!isOpenFlag) return;
     $('#overlay').classList.add('hidden');
+    $('#overlay .placard-body').innerHTML = ''; // stops any playing video
     isOpenFlag = false;
     syncLock();
   }
@@ -73,7 +89,7 @@ const UI = (() => {
     const room = roomsById[a.room] || {};
     const theme = getTheme(room.theme);
     const F = Common.fmt, E = Common.esc;
-    const badge = a.role === 'original' ? 'Original Work' : 'Modern Reimagining';
+    const badge = a.relationship || (a.role === 'original' ? 'Original Work' : 'Modern Reimagining');
     const isMissing = missing.has(a.id) || !a.image;
     const html = `
       <div class="room-tag">${F(room.name || '')}</div>
@@ -99,6 +115,9 @@ const UI = (() => {
             <h3>Curator's Note</h3>
             <p>${F(a.curatorNote)}</p>
           </section>` : ''}
+          ${videoEmbedURL(a) ? `<section class="video">
+            <button type="button" class="watch pixel" data-video="${E(videoEmbedURL(a))}">▶ Watch clip</button>
+          </section>` : ''}
           ${a.citation ? `<section class="citation">
             <h4>Citation</h4>
             <p>${F(a.citation)}</p>
@@ -107,6 +126,18 @@ const UI = (() => {
       </div>
       ${a.role === 'original' ? diagram(a) : backlink(a)}`;
     show(html, theme.accent);
+  }
+
+  // "videoUrl" (YouTube) + optional "videoStart"/"videoEnd" in seconds -> privacy-friendly embed URL
+  function videoEmbedURL(a) {
+    const url = String(a.videoUrl || '').trim();
+    if (!url) return '';
+    const m = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+    if (!m) return '';
+    const q = ['rel=0', 'autoplay=1'];
+    if (Number(a.videoStart) > 0) q.push('start=' + Math.floor(a.videoStart));
+    if (Number(a.videoEnd) > 0) q.push('end=' + Math.floor(a.videoEnd));
+    return `https://www.youtube-nocookie.com/embed/${m[1]}?${q.join('&')}`;
   }
 
   function backlink(a) {
@@ -223,11 +254,20 @@ const UI = (() => {
 
   // Mini-map: a schematic of the museum with the current room highlighted.
   function minimapLayout() {
-    const rooms = data.rooms.slice(0, 4);
-    const L = { lobby: [20, 30, 92, 20], archive: [116, 31, 13, 18], outside: [44, 58, 44, 16] };
-    const xs = [6, 34, 70, 98];
-    rooms.forEach((r, i) => { L[r.id] = [xs[i], 4, 26, 20]; });
+    // same order as the lobby doors: left wall (top to bottom), far wall (left, right), right wall
+    const L = { lobby: [34, 18, 64, 38], archive: [106, 40, 20, 13], outside: [50, 63, 32, 13] };
+    const slots = [[4, 15, 24, 10], [4, 29, 24, 10], [4, 43, 24, 10], [38, 2, 24, 11], [70, 2, 24, 11], [104, 21, 24, 11]];
+    data.rooms.slice(0, slots.length).forEach((r, i) => { L[r.id] = slots[i]; });
     return L;
+  }
+
+  // a short corridor from a room box to the lobby box
+  function minimapLink(x, b, lob) {
+    const cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2;
+    if (b[0] + b[2] <= lob[0]) x.fillRect(b[0] + b[2], Math.round(cy) - 1, lob[0] - b[0] - b[2], 2);
+    else if (b[0] >= lob[0] + lob[2]) x.fillRect(lob[0] + lob[2], Math.round(cy) - 1, b[0] - lob[0] - lob[2], 2);
+    else if (b[1] + b[3] <= lob[1]) x.fillRect(Math.round(cx) - 1, b[1] + b[3], 2, lob[1] - b[1] - b[3]);
+    else x.fillRect(Math.round(cx) - 1, lob[1] + lob[3], 2, b[1] - lob[1] - lob[3]);
   }
 
   function drawMinimap(roomId, fx, fy, visited) {
@@ -240,8 +280,7 @@ const UI = (() => {
     x.fillRect(0, 0, c.width, c.height);
     // connectors
     x.fillStyle = '#6b5a44';
-    data.rooms.slice(0, 4).forEach((r) => { const b = L[r.id]; x.fillRect(b[0] + b[2] / 2 - 1, b[1] + b[3], 2, 30 - b[1] - b[3]); });
-    x.fillRect(112, 39, 4, 2); x.fillRect(65, 50, 2, 8);
+    for (const id of Object.keys(L)) if (id !== 'lobby') minimapLink(x, L[id], L.lobby);
     for (const [id, b] of Object.entries(L)) {
       const r = data.rooms.find((rr) => rr.id === id);
       const th = r ? getTheme(r.theme) : (id === 'outside' ? THEMES.outside : id === 'archive' ? THEMES.archive : THEMES.lobby);

@@ -14,7 +14,7 @@ const Game = {
     sessionStorage.setItem('ealc-visited', JSON.stringify([...this.visited]));
   },
   visitedCount() {
-    return this.data.rooms.slice(0, 4).filter((r) => this.visited.has(r.id)).length;
+    return this.data.rooms.filter((r) => this.visited.has(r.id)).length;
   },
   // characters talked to, saved between visits
   talked: (() => {
@@ -197,6 +197,28 @@ class WorldScene extends Phaser.Scene {
             duration: Phaser.Math.Between(6000, 11000), yoyo: true, repeat: -1, ease: 'Sine.inOut' });
         }
         return;
+      case 'petals': {
+        // a few peach petals drifting down through the room
+        if (!this.textures.exists('petal')) {
+          const g = this.make.graphics({ x: 0, y: 0 }, false);
+          g.fillStyle(0xf4b6b8, 1).fillRect(1, 0, 2, 1).fillRect(0, 1, 3, 1);
+          g.fillStyle(0xe58f96, 1).fillRect(1, 2, 2, 1);
+          g.generateTexture('petal', 3, 3);
+          g.destroy();
+        }
+        for (let i = 0; i < o.count; i++) {
+          const p = this.add.image(Phaser.Math.Between(8, room.W * T - 8), 30, 'petal').setDepth(o.depth).setAlpha(0);
+          const fall = () => {
+            p.setPosition(Phaser.Math.Between(8, room.W * T - 8), Phaser.Math.Between(24, 60)).setAlpha(0.9).setAngle(0);
+            this.tweens.add({
+              targets: p, y: Phaser.Math.Between(room.H * T * 0.5, room.H * T - 8), x: p.x + Phaser.Math.Between(-40, 40),
+              angle: Phaser.Math.Between(-180, 180), alpha: 0, duration: Phaser.Math.Between(7000, 12000), ease: 'Sine.in', onComplete: fall,
+            });
+          };
+          this.time.delayedCall(Phaser.Math.Between(0, 9000), fall);
+        }
+        return;
+      }
       case 'motes':
         for (let i = 0; i < o.count; i++) {
           const m = this.add.image(Phaser.Math.Between(16, room.W * T - 16), Phaser.Math.Between(48, room.H * T - 16), 'mote')

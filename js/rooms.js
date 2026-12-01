@@ -192,49 +192,93 @@ const Rooms = (() => {
   // ---------------------------------------------------------------------------
   // LOBBY
   // ---------------------------------------------------------------------------
-  const LOBBY_SLOTS = [2, 6, 22, 26];
+  // Lobby doors, filled in the order the rooms are listed in exhibits.json:
+  // three on the left wall (top to bottom), two on the far wall either side of the
+  // title sign, then one on the right wall above the EXIT.
+  const LOBBY_SLOTS = [
+    { wall: 'left', row: 5 }, { wall: 'left', row: 10 }, { wall: 'left', row: 15 },
+    { wall: 'top', col: 6 }, { wall: 'top', col: 22 },
+    { wall: 'right', row: 5 },
+  ];
+  const LOBBY_EXIT_ROW = 12;
 
   function lobby(data) {
-    const rb = new RoomBuilder('lobby', 'Lobby', 'lobby', 30, 17);
-    const rooms = data.rooms.slice(0, 4);
+    const rb = new RoomBuilder('lobby', 'Lobby', 'lobby', 30, 19);
+    const rooms = data.rooms.slice(0, LOBBY_SLOTS.length);
     const th = rb.theme;
+    const W = rb.W, H = rb.H;
+    const SPINE_L = 3 * T, SPINE_R = (W - 3) * T, HALL_Y = 120;
+
+    // a door-name plaque; side-wall plaques hang just inside the room above the doorway
+    const plaque = (r, x, y, ox) => {
+      const rt = getTheme(r.theme);
+      rb.add({ type: 'canvas', key: 'plaque_' + r.id, make: () => Sprites.plaque(62, 13, rt.accent, PX.shade(rt.accent, -0.55)), x, y, ox, oy: 0, depth: 19000 });
+      const cx = x + (0.5 - ox) * 62;
+      rb.add(text(Common.plain(r.shortName || r.name).toUpperCase().slice(0, 8), cx, y + 7, { color: '#fff6e0' }));
+    };
 
     // doors to exhibit rooms
     rooms.forEach((r, i) => {
-      const sx = LOBBY_SLOTS[i];
-      rb.fill(sx, 1, 2, 2, 'D');
-      const cx = (sx + 1) * T;
-      rb.doors.push({ x: sx * T, y: T, w: 32, h: 30, to: r.id, spawn: 'from_lobby', label: '▲ ' + Common.plain(r.name) });
-      rb.spawns['from_' + r.id] = { x: cx, y: 3 * T + 12, dir: 'down' };
-      const rt = getTheme(r.theme);
-      rb.add({ type: 'canvas', key: 'plaque_' + r.id, make: () => Sprites.plaque(62, 13, rt.accent, PX.shade(rt.accent, -0.55)), x: cx, y: 1, ox: 0.5, oy: 0, depth: 19000 });
-      rb.add(text(Common.plain(r.shortName || r.name).toUpperCase().slice(0, 8), cx, 8, { color: '#fff6e0' }));
-      // stub of carpet up to each door
-      rb.seg(cx, 120, cx, 50, th.path.branch);
-      rb.node(cx, 52, 4);
+      const s = LOBBY_SLOTS[i];
+      const label = Common.plain(r.name);
+      if (s.wall === 'top') {
+        const cx = (s.col + 1) * T;
+        rb.fill(s.col, 1, 2, 2, 'D');
+        rb.doors.push({ x: s.col * T, y: T, w: 32, h: 30, to: r.id, spawn: 'from_lobby', label: '▲ ' + label });
+        rb.spawns['from_' + r.id] = { x: cx, y: 3 * T + 12, dir: 'down' };
+        plaque(r, cx, 1, 0.5);
+        // carpet stub up to the door
+        rb.seg(cx, HALL_Y, cx, 50, th.path.branch);
+        rb.node(cx, 52, 4);
+      } else {
+        const left = s.wall === 'left';
+        const cy = (s.row + 1) * T;
+        rb.fill(left ? 0 : W - 1, s.row, 1, 2, 'e');
+        rb.doors.push({
+          x: left ? 0 : (W - 1) * T + 6, y: s.row * T, w: left ? 6 : 10, h: 32, to: r.id, spawn: 'from_lobby',
+          label: (left ? '◄ ' : '► ') + label,
+        });
+        rb.spawns['from_' + r.id] = { x: left ? T + 10 : (W - 2) * T + 4, y: cy + 4, dir: left ? 'right' : 'left' };
+        // like the EXIT sign: mounted on the side wall just above the doorway, arrow pointing at it
+        const rt = getTheme(r.theme);
+        const name = Common.plain(r.shortName || r.name).toUpperCase().slice(0, 8);
+        const sw = name.length * 8 + 18;
+        const sx = left ? T - 3 : (W - 1) * T + 3 - sw, sy = s.row * T - 3;
+        rb.add({ type: 'canvas', key: 'doorsign_' + r.id, make: () => Sprites.doorSign(sw, PX.shade(rt.accent, -0.25), left ? 'left' : 'right'),
+          x: sx, y: sy, ox: 0, oy: 1, depth: 19000 });
+        rb.add(text(name, sx + (left ? 11 : 1) + (sw - 12) / 2, sy - 6, { color: '#ffffff' }));
+        rb.seg(left ? 0 : W * T, cy, left ? SPINE_L : SPINE_R, cy, th.path.branch);
+        rb.node(left ? SPINE_L : SPINE_R, cy, 3);
+      }
     });
 
-    // entrance (bottom) and exit (right)
-    rb.fill(14, rb.H - 1, 2, 1, 'd');
+    // entrance (bottom) and exit (right wall, below the right-hand room)
+    rb.fill(14, H - 1, 2, 1, 'd');
     bottomDoorMat(rb, 14, 2, '#5e0f16');
-    rb.doors.push({ x: 14 * T, y: (rb.H - 1) * T + 4, w: 32, h: 12, to: 'outside', spawn: 'from_lobby', label: '▼ Back outside' });
-    rb.spawns.from_outside = { x: 15 * T, y: 15 * T + 10, dir: 'up' };
+    rb.doors.push({ x: 14 * T, y: (H - 1) * T + 4, w: 32, h: 12, to: 'outside', spawn: 'from_lobby', label: '▼ Back outside' });
+    rb.spawns.from_outside = { x: 15 * T, y: (H - 2) * T + 10, dir: 'up' };
     rb.spawns.default = rb.spawns.from_outside;
 
-    rb.fill(rb.W - 1, 12, 1, 2, 'e');
+    const ER = LOBBY_EXIT_ROW;
+    rb.fill(W - 1, ER, 1, 2, 'e');
     rb.doors.push({
-      x: (rb.W - 1) * T + 6, y: 12 * T, w: 10, h: 32, to: 'archive', spawn: 'from_lobby',
+      x: (W - 1) * T + 6, y: ER * T, w: 10, h: 32, to: 'archive', spawn: 'from_lobby',
       label: '► EXIT',
     });
-    rb.spawns.from_archive = { x: 28 * T + 4, y: 13 * T + 4, dir: 'left' };
-    rb.add({ type: 'image', key: 'exit-sign', x: 446, y: 189, ox: 0.5, oy: 1, depth: 19000, tag: 'exit-sign' });
-    rb.add(text('EXIT', 441, 183, { color: '#ffffff' }));
+    rb.spawns.from_archive = { x: (W - 2) * T + 4, y: (ER + 1) * T + 4, dir: 'left' };
+    rb.add({ type: 'image', key: 'exit-sign', x: (W - 2) * T + 14, y: ER * T - 3, ox: 0.5, oy: 1, depth: 19000, tag: 'exit-sign' });
+    rb.add(text('EXIT', (W - 2) * T + 9, ER * T - 9, { color: '#ffffff' }));
 
-    // carpet "tree": trunk from the entrance, branches to each door and the exit
-    rb.seg(240, rb.H * T, 240, 120, th.path.trunk);
-    rb.seg(48, 120, 432, 120, th.path.branch);
-    rb.seg(240, 208, (rb.W - 1) * T, 208, th.path.branch);
-    rb.node(240, 120, 6);
+    // carpet "tree": trunk from the entrance to a cross hall, with a spine down each side wall
+    const sideRows = (wall) => rooms.map((r, i) => LOBBY_SLOTS[i]).filter((s) => s.wall === wall).map((s) => (s.row + 1) * T);
+    rb.seg(240, H * T, 240, HALL_Y, th.path.trunk);
+    rb.seg(SPINE_L, HALL_Y, SPINE_R, HALL_Y, th.path.branch);
+    const lRows = sideRows('left');
+    if (lRows.length) rb.seg(SPINE_L, Math.min(HALL_Y, ...lRows), SPINE_L, Math.max(HALL_Y, ...lRows), th.path.branch);
+    const rRows = [...sideRows('right'), (ER + 1) * T];
+    rb.seg(SPINE_R, Math.min(HALL_Y, ...rRows), SPINE_R, Math.max(HALL_Y, ...rRows), th.path.branch);
+    rb.seg(SPINE_R, (ER + 1) * T, W * T, (ER + 1) * T, th.path.branch);
+    rb.node(240, HALL_Y, 6);
 
     // entrance sign (title board)
     const g = data.gallery;
@@ -252,28 +296,30 @@ const Rooms = (() => {
 
     // welcome placard on a stand beside the entrance
     if (data.lobby.welcomePlacard) {
-      rb.add({ type: 'canvas', key: 'welcome-stand', make: () => Sprites.board(28, 18), x: 12 * T + 8, y: 15 * T + 12, ox: 0.5, oy: 1 });
-      rb.block(12, 15);
+      const wy = H - 2;
+      rb.add({ type: 'canvas', key: 'welcome-stand', make: () => Sprites.board(28, 18), x: 12 * T + 8, y: wy * T + 12, ox: 0.5, oy: 1 });
+      rb.block(12, wy);
       rb.interactables.push({
-        x: 12 * T - 6, y: 14 * T + 6, w: 28, h: 22, reach: 12, label: 'read the welcome placard',
+        x: 12 * T - 6, y: (wy - 1) * T + 6, w: 28, h: 22, reach: 12, label: 'read the welcome placard',
         action: { type: 'info', title: g.title, html: `<p>${Common.fmt(data.lobby.welcomePlacard)}</p>` },
       });
     }
 
     // the lobby cat (doesn't count toward the task list)
     if (data.lobby.cat) {
-      rb.block(3, 15);
-      rb.add({ type: 'cat', x: 3 * T + 8, y: 16 * T - 1 });
+      const cx = 19, cy = H - 2;
+      rb.block(cx, cy);
+      rb.add({ type: 'cat', x: cx * T + 8, y: (cy + 1) * T - 1 });
       rb.interactables.push({
-        x: 3 * T, y: 15 * T, w: 16, h: 16, reach: 12, raw: true, label: data.lobby.cat.prompt || '',
+        x: cx * T, y: cy * T, w: 16, h: 16, reach: 12, raw: true, label: data.lobby.cat.prompt || '',
         action: { type: 'cat' },
       });
     }
 
     // furniture
-    [[80, 3], [400, 3]].forEach(([px, ty]) => { rb.block(Math.floor((px - 8) / T), ty, 2, 1); rb.add(img('plant', px, (ty + 1) * T)); });
-    [[24, 15], [456, 15], [24, 3], [456, 3]].forEach(([px, ty]) => { rb.block(Math.floor(px / T), ty); rb.add(img('plant', px, (ty + 1) * T)); });
-    [[5, 10], [23, 10]].forEach(([tx, ty]) => { rb.block(tx, ty, 2, 1); rb.add(img('bench', (tx + 1) * T, (ty + 1) * T)); });
+    [[64, 3], [416, 3]].forEach(([px, ty]) => { rb.block(Math.floor((px - 8) / T), ty, 2, 1); rb.add(img('plant', px, (ty + 1) * T)); });
+    [[24, H - 2], [456, H - 2], [24, 3], [456, 3]].forEach(([px, ty]) => { rb.block(Math.floor(px / T), ty); rb.add(img('plant', px, (ty + 1) * T)); });
+    [[7, 12], [21, 12]].forEach(([tx, ty]) => { rb.block(tx, ty, 2, 1); rb.add(img('bench', (tx + 1) * T, (ty + 1) * T)); });
 
     rb.intro = null;
     return rb.finish();
@@ -285,7 +331,7 @@ const Rooms = (() => {
       <p>${Common.fmt(g.statement || '')}</p>
       ${g.curators ? `<p class="small"><strong>Curated by:</strong> ${Common.fmt(g.curators)}</p>` : ''}
       <h3>The rooms</h3>
-      <ul>${data.rooms.slice(0, 4).map((r) => `<li><strong>${Common.fmt(r.name)}</strong>: ${Common.fmt(r.description || '')}</li>`).join('')}</ul>`;
+      <ul>${data.rooms.map((r) => `<li><strong>${Common.fmt(r.name)}</strong>${r.description ? ': ' + Common.fmt(r.description) : ''}</li>`).join('')}</ul>`;
   }
 
   // ---------------------------------------------------------------------------
@@ -438,6 +484,31 @@ const Rooms = (() => {
       rb.add(img('glow-teal', 10.5 * T, 76, { oy: 0.5, scale: 2, depth: 10001, blend: 'ADD', tween: 'pulse' }));
       rb.add({ type: 'mist', count: 7, depth: 10002 });
       rb.add({ type: 'motes', count: 16, depth: 10003 });
+    },
+    peach(rb, { W, H }) {
+      sideSlots(rb, 3).forEach(([x, y]) => { rb.block(x, y); rb.add(img('plant', x * T + 8, (y + 1) * T)); });
+      [[3, H - 3], [W - 4, H - 3]].forEach(([x, y]) => { if (rb.isFree(x, y)) { rb.block(x, y); rb.add(img('rock', x * T + 8, (y + 1) * T)); } });
+      rb.paint((ctx) => { // a few fallen petals on the pale floor
+        const rr = PX.rng(9);
+        for (let i = 0; i < 40; i++) {
+          ctx.fillStyle = i % 3 ? 'rgba(232,140,150,0.55)' : 'rgba(244,182,184,0.7)';
+          ctx.fillRect(Math.round(20 + rr() * (W * T - 40)), Math.round(56 + rr() * (H * T - 80)), 2, 1);
+        }
+      });
+      rb.add({ type: 'petals', count: 14, depth: 10003 });
+    },
+    sorrow(rb, { W, H }) {
+      rb.add({ type: 'darkness', alpha: rb.theme.darkness || 0.15, depth: 10000 });
+      [3, 7, 13, 17].forEach((tx) => {
+        rb.add(img('lantern', tx * T + 8, 18, { oy: 0, depth: 10, tween: 'sway' }));
+        rb.add(img('glow-warm', tx * T + 8, 26, { oy: 0.5, depth: 10001, blend: 'ADD', tween: 'flicker' }));
+      });
+      sideSlots(rb, 3).forEach(([x, y]) => {
+        rb.block(x, y);
+        rb.add(img('candle', x * T + 8, (y + 1) * T));
+        rb.add(img('glow-warm', x * T + 8, (y + 1) * T - 10, { oy: 0.5, depth: 10001, blend: 'ADD', tween: 'flicker' }));
+      });
+      rb.add(img('glow-gold', 10.5 * T, 76, { oy: 0.5, scale: 2, depth: 10001, blend: 'ADD', tween: 'pulse' }));
     },
   };
 

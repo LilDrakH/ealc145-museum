@@ -384,11 +384,71 @@ const Sprites = (() => {
   ];
   const NIE_PAL = { k: '#2a2a3a', h: '#14121a', s: '#f4e6e0', e: '#1a1020', m: '#c06070', w: '#e8f4f0', W: '#bcd8d2', p: '#e0a0b0' };
 
+  // The fisherman from "Peach Blossom Spring": bamboo hat, plain blue-grey robe, rope belt, fishing rod.
+  const FISHER = [
+    '................',
+    '.......kk.......',
+    '.....kkttkk.....',
+    '...kkttttttkk...',
+    '.kkttttTTttttkk.',
+    'kTTTTTTTTTTTTTTk',
+    '.kkkkhhhhhhkkkk.',
+    '....khsssshk....',
+    '....ksessesk....',
+    '....kssmmssk....',
+    '.....kssssk.....',
+    '...kkBBBBBBkk...',
+    '..kBBBbBBbBBBk..',
+    '.kBBBBBbbBBBBBk.',
+    '.kBBkrrrrrrkBBk.',
+    '.ksskBBBBBBkssk.',
+    '..kkBBBbbBBBkk..',
+    '...kBBBbbBBBk...',
+    '...kBBBbbBBBk...',
+    '....kppkkppk....',
+    '....ksskkssk....',
+    '...kfffkkfffk...',
+    '................',
+    '................',
+  ];
+  const FISHER_PAL = { k: '#1e1418', t: '#d8b86a', T: '#a8843a', h: '#2a1a14', s: '#e8b88a', e: '#1a1010', m: '#a0503a', B: '#5a7a8a', b: '#3e5a68', r: '#c8a060', p: '#6a5a48', f: '#8a6a3a' };
+
+  // Yang Guifei: Tang court style: high bun with gold pins and a peony, high-waisted red dress, pale shawl.
+  const YANG = [
+    '......khhk......',
+    '....kkhhhhkk....',
+    '..gkhhhffhhhkg..',
+    '...khhhhhhhhk...',
+    '...khhhhhhhhk...',
+    '..khhsssssshhk..',
+    '..khsesssseshk..',
+    '..khsssmmssshk..',
+    '...khsssssshk...',
+    '....kSssssSk....',
+    '..kSSRRRRRRSSk..',
+    '.kSSRrRRRRrRSSk.',
+    '.kSRRyyyyyyRRSk.',
+    '.kSRRRRrrRRRRSk.',
+    'kSsRRRRrrRRRRsSk',
+    'kS.kRRRrrRRRk.Sk',
+    '.S.kRRRrrRRRk.S.',
+    '.S.kRRrRRrRRk.S.',
+    '..kRRRrRRrRRRk..',
+    '..kRRrRRRRrRRk..',
+    '.kRRRRRRRRRRRRk.',
+    '.kkkkbbkkbbkkkk.',
+    '................',
+    '................',
+  ];
+  const YANG_PAL = { k: '#1e1418', h: '#140e12', g: '#e3c06a', f: '#e86a8a', s: '#f6dcc8', e: '#1a1010', m: '#c02030', R: '#b82838', r: '#e05a6a', S: '#f0e0c8', y: '#d8a848', b: '#5a1a20' };
+
   const CHARACTERS = {
     mulan: { rows: MULAN, pal: MULAN_PAL, prop: 'spear' },
     journey: { rows: WUKONG, pal: WUKONG_PAL, prop: 'staff' },
     qin: { rows: QIN, pal: QIN_PAL, prop: null },
     ghost: { rows: NIE, pal: NIE_PAL, prop: null, ghost: true },
+    peach: { rows: FISHER, pal: FISHER_PAL, prop: 'rod' },
+    sorrow: { rows: YANG, pal: YANG_PAL, prop: 'fan' },
   };
 
   function character(theme) {
@@ -403,6 +463,16 @@ const Sprites = (() => {
       PX.rect(x, 16, 1, 2, 24, '#6a1818');
       PX.rect(x, 16, 1, 2, 3, '#f2c440'); PX.rect(x, 16, 22, 2, 3, '#f2c440');
       PX.rect(x, 18, 1, 1, 24, '#1e1418');
+    } else if (def.prop === 'rod') {
+      // bamboo rod held in the right hand, rising to the top-right, with the line hanging down
+      for (let i = 0; i < 16; i++) PX.rect(x, 15 + Math.floor(i / 4), 17 - i, 1, 1, i % 5 === 4 ? '#7a6a2a' : '#b8a050');
+      PX.rect(x, 19, 2, 1, 12, '#d8dce0');
+      PX.rect(x, 19, 14, 1, 1, '#c8282a');
+    } else if (def.prop === 'fan') {
+      // small round silk fan in the left hand
+      PX.rect(x, 0, 14, 3, 3, '#f3e0a8'); PX.rect(x, 1, 13, 1, 5, '#f3e0a8');
+      PX.rect(x, 1, 15, 1, 1, '#e86a8a');
+      PX.rect(x, 1, 18, 1, 2, '#7a4a20');
     }
     return c;
   }
@@ -650,17 +720,26 @@ const Sprites = (() => {
     return c;
   }
 
-  function exitSign() {
-    const c = PX.canvas(42, 13), x = c.getContext('2d');
-    PX.rect(x, 0, 0, 42, 13, '#e8f5ea');
-    PX.rect(x, 1, 1, 40, 11, '#1f8a4c');
-    // arrow pointing right
-    PX.rect(x, 33, 6, 5, 1, '#e8f5ea');
-    PX.rect(x, 36, 4, 1, 5, '#e8f5ea');
-    PX.rect(x, 37, 5, 1, 3, '#e8f5ea');
-    PX.rect(x, 38, 6, 1, 1, '#e8f5ea');
+  // Wall-mounted sign with an arrow toward the doorway (the EXIT sign, and the side-wall room signs).
+  function doorSign(w, fill, dir = 'right', edge = '#e8f5ea') {
+    const c = PX.canvas(w, 13), x = c.getContext('2d');
+    PX.rect(x, 0, 0, w, 13, edge);
+    PX.rect(x, 1, 1, w - 2, 11, fill);
+    PX.rect(x, 1, 1, w - 2, 1, PX.shade(fill, 0.18));
+    if (dir === 'right') {
+      PX.rect(x, w - 9, 6, 5, 1, edge);
+      PX.rect(x, w - 6, 4, 1, 5, edge);
+      PX.rect(x, w - 5, 5, 1, 3, edge);
+      PX.rect(x, w - 4, 6, 1, 1, edge);
+    } else {
+      PX.rect(x, 4, 6, 5, 1, edge);
+      PX.rect(x, 5, 4, 1, 5, edge);
+      PX.rect(x, 4, 5, 1, 3, edge);
+      PX.rect(x, 3, 6, 1, 1, edge);
+    }
     return c;
   }
+  const exitSign = () => doorSign(42, '#1f8a4c', 'right');
 
   // Wooden board used for the lobby title sign.
   function board(w, h) {
@@ -840,5 +919,5 @@ const Sprites = (() => {
 
   function portraitURL(theme) { return portrait(theme).toDataURL(); }
 
-  return { T, registerAll, addCanvas, display, DISPLAY, thumbnail, loadImage, board, plaque, portraitURL, characterKey: (t) => 'char-' + (CHARACTERS[t] ? t : 'qin'), isGhost:(t) => !!(CHARACTERS[t] && CHARACTERS[t].ghost) };
+  return { T, registerAll, addCanvas, display, DISPLAY, thumbnail, loadImage, board, plaque, doorSign, portraitURL, characterKey: (t) => 'char-' + (CHARACTERS[t] ? t : 'qin'), isGhost:(t) => !!(CHARACTERS[t] && CHARACTERS[t].ghost) };
 })();

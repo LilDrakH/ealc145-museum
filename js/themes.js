@@ -56,6 +56,27 @@ const THEMES = {
     frame: '#4f8f84',
     darkness: 0.32,
   },
+  peach: {
+    // the lightest room: pale cream stone, peach-pink accents, natural green
+    bg: '#f3e9dc',
+    accent: '#d9777a',
+    floor: { type: 'marble', base: '#f6eee2', alt: '#efe3d2', speck: '#e8c8bf', line: '#e6d6c2' },
+    wall:  { top: '#6f8a5a', face: '#efe0cc', trim: '#7fa063', detail: 'panel', plaster: '#f8efe2' },
+    path:  { fill: '#f2b8b0', edge: '#7fa063', node: '#ffffff', trunk: 6, branch: 4 },
+    pedestal: { top: '#e9dccb', body: '#cdbba4', trim: '#d9777a' },
+    frame: '#a98a62',
+  },
+  sorrow: {
+    // imperial gold, muted black, soft deep red; a little dim and melancholic
+    bg: '#0a0606',
+    accent: '#c9a24a',
+    floor: { type: 'wood', base: '#3a2420', alt: '#33201c', speck: '#4a2e28', line: '#1e1210' },
+    wall:  { top: '#0f0909', face: '#2a1414', trim: '#c9a24a', detail: 'lacquer' },
+    path:  { fill: '#c9a24a', edge: '#5e1a1a', node: '#f3dc96', trunk: 6, branch: 4 },
+    pedestal: { top: '#2a1a16', body: '#160c0a', trim: '#c9a24a' },
+    frame: '#c9a24a',
+    darkness: 0.16,
+  },
   archive: {
     bg: '#120b07',
     accent: '#c99a4a',
