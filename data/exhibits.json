@@ -3,7 +3,7 @@
     "title": "Then and Now: Reimagining Chinese Stories Across Time",
     "museumName": "EALC 145 MUSEUM",
     "course": "EALC 145 · University of Southern California",
-    "curators": "Derek Hua, Aiden Wei, David Flores",
+    "curators": "Derek Hua, Aidan Wei, David Flores",
     "statement": "Stories don't stay the same. Every era retells the classics in its own way, keeping some parts, changing others, and adding new ones. In each room of this museum, you'll find an original work from our course readings at the center, with the modern films and games it inspired branching out from it. As you walk through, notice what each version keeps, what it changes, and what that says about the people who retold it.",
     "welcome": "Welcome to *Then and Now*. Walk up the path and through the doors to enter the museum."
   },
@@ -475,7 +475,8 @@
       "creator": "Illustrated, annotated edition of Liaozhai",
       "date": "1886",
       "medium": "Lithographic book illustration; Shanghai: Tongwen shuju",
-      "image": "images/nie/nie-1886.svg",
+      "image": "images/nie/nie-1886.jpg",
+      "imageCredit": "Illustration to \"Nie Xiaoqian,\" from *Xiangzhu Liaozhai zhiyi tuyong* (Shanghai: Tongwen shuju, 1886). Public domain, via Wikimedia Commons.",
       "relationship": "ILLUSTRATED EDITION",
       "caption": "*Xiangzhu Liaozhai zhiyi tuyong* (Liaozhai, with Detailed Annotations and Illustrated Poems), published in Shanghai by Tongwen shuju in 1886, is a late-Qing illustrated edition of Pu Songling's *Strange Tales from a Chinese Studio*. Printed by lithography, it gave each tale its own illustration accompanied by a short poem, so that readers encountered every story as both text and image.",
       "curatorNote": "Editions like this one show that the visual afterlife of \"Nie Xiaoqian\" began long before cinema. To illustrate the tale, an artist had to decide how a ghost should appear on the page: as a frightening spirit, or as a beautiful young woman. Those choices shaped how readers pictured Xiaoqian, and they anticipated the decisions later filmmakers would face. The edition also reflects new printing technology in late-Qing Shanghai, which made illustrated classics cheaper and more widely available to ordinary readers.",
